@@ -3,73 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AISecpedia · AI 安全百科｜AI 攻防数据库 · AI 威胁矩阵 · AI 安全知识库</title>
-<meta name="description" content="AISecpedia —— AI 安全百科，亦称 AI 攻防数据库 / AI 威胁矩阵 / AI 安全知识库：覆盖 AI 安全企业、开源项目、深度文章、模型评测数据集、论文、教授、知名博主、微信公众号、知乎、bilibili、微博、YouTube 等。">
-<meta property="og:title" content="AISecpedia · AI 安全百科｜AI 攻防数据库 · AI 威胁矩阵 · AI 安全知识库">
-<meta property="og:description" content="AI 安全企业 / 开源项目 / 深度文章 / 模型评测数据集 / 论文 / 教授 / 博主 / 公众号 / 知乎 / bilibili / 微博 / YouTube。">
+<title>AI 安全百科｜评测基准、攻击实现与数据集</title>
+<meta name="description" content="AI 安全百科：收录 AI 安全领域的评测基准、攻击实现与数据集，按问题域整理成可直接读的知识库。">
+<meta property="og:title" content="AI 安全百科｜评测基准、攻击实现与数据集">
+<meta property="og:description" content="收录 AI 安全领域的评测基准、攻击实现与数据集。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aisecpedia.github.io/">
-<meta property="og:site_name" content="AISecpedia">
+<meta property="og:site_name" content="AI 安全百科">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aisecpedia.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AISecpedia · AI 安全百科｜AI 攻防数据库 · AI 威胁矩阵 · AI 安全知识库">
-<meta name="twitter:description" content="AI 攻防数据库 / AI 威胁矩阵 / AI 安全知识库：企业、开源项目、深度文章、评测数据集、论文、教授、博主、公众号、知乎、bilibili、微博、YouTube。">
+<meta name="twitter:title" content="AI 安全百科｜评测基准、攻击实现与数据集">
+<meta name="twitter:description" content="收录 AI 安全领域的评测基准、攻击实现与数据集。">
 <meta name="twitter:image" content="https://aisecpedia.github.io/assets/og.png">
-<meta name="theme-color" content="#0b1418">
+<meta name="theme-color" content="#0e0d0b">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://aisecpedia.github.io/">
-<link rel="stylesheet" href="assets/style.css">
-<!-- 结构化数据：WebSite + Organization。alternateName 是给搜索引擎声明
-     「这个站也叫 AI 攻防数据库 / AI 威胁矩阵 / AI 安全知识库」的正规位置；
-     potentialAction 的 SearchAction 指向站内搜索（参数就是 app.js 的 ?q=），
-     够条件时 Google 会在结果里给站点加一个搜索框。 -->
+<link rel="stylesheet" href="assets/style.css?v=20261209e">
+<!-- 结构化数据：WebSite + Organization。alternateName 只保留仍在使用的两个别名；
+     站内搜索已经撤掉，potentialAction / SearchAction 一并移除。 -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "AISecpedia · AI 安全百科",
+  "name": "AI 安全百科",
   "alternateName": [
-    "AISecpedia",
-    "AI 安全百科",
-    "AI安全百科",
-    "AI安全知识库",
     "AI 安全知识库",
-    "AI攻防数据库",
-    "AI 攻防数据库",
-    "AI威胁矩阵",
-    "AI 威胁矩阵",
-    "AI Security Encyclopedia",
-    "AI security encyclopedia"
+    "AI Security Wiki"
   ],
   "url": "https://aisecpedia.github.io/",
-  "description": "AI 安全百科：覆盖 AI 安全企业、开源项目、深度文章、模型评测数据集、论文、教授、知名博主、微信公众号、知乎、bilibili、微博、YouTube 等。",
+  "description": "AI 安全百科：收录 AI 安全领域的评测基准、攻击实现与数据集。",
   "inLanguage": ["zh-CN", "en"],
   "publisher": {
     "@type": "Organization",
-    "name": "AISecpedia",
+    "name": "AI 安全百科",
     "url": "https://aisecpedia.github.io/",
     "logo": {
       "@type": "ImageObject",
       "url": "https://aisecpedia.github.io/assets/logo.png"
     }
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://aisecpedia.github.io/?q={search_term_string}",
-    "query-input": "required name=search_term_string"
   }
 }
 </script>
 <!-- 条目级结构化数据由 scripts/gen-static.js 从 data/entries.js 生成：
-     ItemList + 每条实体（按板块映射 Organization / SoftwareSourceCode /
-     Article / Dataset），tags 声明成 knowsAbout —— 这是把「百科」
-     讲给搜索引擎听的正规位置。上面那个 WebSite 块是人工调的品牌文案，
-     脚本不碰；下面标记之间的内容会被整块覆盖，别手改。 -->
+     ItemList + 每条实体（按条目类型映射 Dataset / CreativeWork），
+     tags 声明成 knowsAbout —— 这是把「百科」讲给搜索引擎听的正规位置。
+     上面那个 WebSite 块是人工调的品牌文案，脚本不碰；下面标记之间的
+     内容会被整块覆盖，别手改。 -->
 <!-- PRERENDER:LD:START -->
 <script type="application/ld+json">
 {
@@ -77,939 +61,109 @@
   "@graph": [
     {
       "@type": "ItemList",
-      "name": "AISecpedia · AI 安全百科",
-      "description": "收录的 AI 安全实体：企业、开源项目、深度文章、标准与数据集。",
+      "name": "AI 安全百科",
+      "description": "收录的 AI 安全评测基准、攻击实现与数据集。",
       "url": "https://aisecpedia.github.io/",
-      "numberOfItems": 50,
+      "numberOfItems": 14,
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "item": {
-            "@id": "#protect-ai"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@id": "#zenity"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@id": "#瑞莱智慧-realai"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@id": "#lakera"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "item": {
-            "@id": "#hiddenlayer"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "item": {
-            "@id": "#robust-intelligence"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "item": {
-            "@id": "#calypsoai"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "item": {
-            "@id": "#prompt-security"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "item": {
-            "@id": "#noma-security"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 10,
-          "item": {
-            "@id": "#lasso-security"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 11,
-          "item": {
-            "@id": "#operant-ai"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 12,
-          "item": {
-            "@id": "#aporia"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 13,
-          "item": {
-            "@id": "#fiddler-ai"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 14,
-          "item": {
-            "@id": "#arthur-ai"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 15,
-          "item": {
-            "@id": "#knostic"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 16,
-          "item": {
-            "@id": "#straiker"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 17,
-          "item": {
-            "@id": "#mcp-scanner"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 18,
-          "item": {
-            "@id": "#agent-sandbox"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 19,
-          "item": {
-            "@id": "#h5i"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 20,
-          "item": {
-            "@id": "#llmfuzzer"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 21,
-          "item": {
-            "@id": "#cloudflare-security-audit-skill"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 22,
-          "item": {
-            "@id": "#cisco-skill-scanner"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 23,
-          "item": {
-            "@id": "#nvidia-skillspector"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 24,
-          "item": {
-            "@id": "#rebuff"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 25,
-          "item": {
-            "@id": "#garak"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 26,
-          "item": {
-            "@id": "#vigolium"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 27,
-          "item": {
-            "@id": "#deepsec"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 28,
-          "item": {
-            "@id": "#dark-moon"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 29,
-          "item": {
-            "@id": "#luan1ao"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 30,
-          "item": {
-            "@id": "#agent-governance-toolkit"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 31,
-          "item": {
-            "@id": "#agentshield"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 32,
-          "item": {
-            "@id": "#ai-infra-guard"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 33,
-          "item": {
-            "@id": "#nvidia-openshell"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 34,
-          "item": {
-            "@id": "#pentagi"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 35,
-          "item": {
-            "@id": "#cairn"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 36,
-          "item": {
-            "@id": "#shannon"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 37,
-          "item": {
-            "@id": "#cyberstrikeai"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 38,
-          "item": {
-            "@id": "#scanners-box-每日-ai-工具推荐"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 39,
-          "item": {
-            "@id": "#owasp-top-10-for-llm-applications"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 40,
-          "item": {
-            "@id": "#mitre-atlas"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 41,
-          "item": {
-            "@id": "#simon-willison-prompt-injection"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 42,
-          "item": {
-            "@id": "#google-saif"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 43,
-          "item": {
-            "@id": "#nist-ai-rmf"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 44,
-          "item": {
-            "@id": "#人工智能安全治理框架-3-0"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 45,
-          "item": {
-            "@id": "#ai-安全威胁矩阵"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 46,
           "item": {
             "@id": "#harmbench"
           }
         },
         {
           "@type": "ListItem",
-          "position": 47,
+          "position": 2,
           "item": {
             "@id": "#promptbench"
           }
         },
         {
           "@type": "ListItem",
-          "position": 48,
+          "position": 3,
+          "item": {
+            "@id": "#jailbreakbench"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@id": "#strongreject"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@id": "#salad-bench"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@id": "#decodingtrust"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@id": "#agentdojo"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@id": "#cybench"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@id": "#injecagent"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@id": "#wmdp"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@id": "#beavertails"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
           "item": {
             "@id": "#llm-attacks-gcg"
           }
         },
         {
           "@type": "ListItem",
-          "position": 49,
+          "position": 13,
           "item": {
-            "@id": "#scanners-box"
+            "@id": "#autodan"
           }
         },
         {
           "@type": "ListItem",
-          "position": 50,
+          "position": 14,
           "item": {
-            "@id": "#cve-档案"
+            "@id": "#cipherchat"
           }
         }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#protect-ai",
-      "name": "Protect AI",
-      "url": "https://protectai.com",
-      "description": "模型扫描 + LLM 运行时防护的 AI/ML 安全平台。少数自己写开源工具的厂商：llm-guard、rebuff 都出自这里。",
-      "knowsAbout": [
-        "模型安全",
-        "LLM 防护"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#zenity",
-      "name": "Zenity",
-      "url": "https://zenity.io",
-      "description": "从 Copilot / Power Platform 起家的 Agent 安全，把企业里成百上千个 agent 当成一个新攻击面来管。",
-      "knowsAbout": [
-        "Agent 管控",
-        "Copilot"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#瑞莱智慧-realai",
-      "name": "瑞莱智慧 RealAI",
-      "url": "https://www.realai.ai",
-      "description": "清华背景，做对抗攻防与 AI 基础设施安全，国内少数把对抗样本研究真正做成产品的团队。",
-      "knowsAbout": [
-        "对抗攻防",
-        "模型安全"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#lakera",
-      "name": "Lakera",
-      "url": "https://www.lakera.ai",
-      "description": "从提示注入检测起家（Lakera Guard）。Gandalf 那个让上百万人试着越狱的小游戏就是他们做的。",
-      "knowsAbout": [
-        "提示注入",
-        "LLM 防护"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#hiddenlayer",
-      "name": "HiddenLayer",
-      "url": "https://hiddenlayer.com",
-      "description": "MLDR（机器学习检测与响应）的提出者，主打模型扫描：把恶意模型文件当样本查。",
-      "knowsAbout": [
-        "模型安全",
-        "MLDR"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#robust-intelligence",
-      "name": "Robust Intelligence",
-      "url": "https://www.robustintelligence.com",
-      "description": "AI Firewall + 算法红队，偏合规与大模型上线前的系统性验证。",
-      "knowsAbout": [
-        "AI 防火墙",
-        "红队"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#calypsoai",
-      "name": "CalypsoAI",
-      "url": "https://calypsoai.com",
-      "description": "推理安全平台，把扫描器、护栏、Agent 管控编排成一整套推理层。",
-      "knowsAbout": [
-        "推理安全",
-        "Agent 管控"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#prompt-security",
-      "name": "Prompt Security",
-      "url": "https://www.prompt.security",
-      "description": "GenAI 安全网关，覆盖面从员工偷偷用 ChatGPT 到企业自研应用，影子 AI 是它的切入点。",
-      "knowsAbout": [
-        "网关",
-        "影子 AI"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#noma-security",
-      "name": "Noma Security",
-      "url": "https://www.nomasecurity.com",
-      "description": "AI 与 Agent 的全生命周期安全：数据、模型、应用、agent，SDLC 两端都管。",
-      "knowsAbout": [
-        "Agent 管控",
-        "全生命周期"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#lasso-security",
-      "name": "Lasso Security",
-      "url": "https://www.lasso.security",
-      "description": "GenAI 与 MCP 网关，思路是给 agent 的工具调用装一层代理。",
-      "knowsAbout": [
-        "网关",
-        "MCP"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#operant-ai",
-      "name": "Operant AI",
-      "url": "https://operant.ai",
-      "description": "Kubernetes 运行时出身，现在做 Agentic AI 与 MCP 流量的在环防护。",
-      "knowsAbout": [
-        "运行时管控",
-        "MCP"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#aporia",
-      "name": "Aporia",
-      "url": "https://www.aporia.com",
-      "description": "ML 可观测与护栏，偏生产环境的模型监控加 LLM 输出拦截。",
-      "knowsAbout": [
-        "可观测",
-        "护栏"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#fiddler-ai",
-      "name": "Fiddler AI",
-      "url": "https://www.fiddler.ai",
-      "description": "LLM/ML 可观测与评估平台，强项是把模型表现和安全事件放进同一个看板。",
-      "knowsAbout": [
-        "可观测",
-        "评估"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#arthur-ai",
-      "name": "Arthur AI",
-      "url": "https://www.arthur.ai",
-      "description": "Arthur Shield 做运行时防护，Arthur Bench 做模型对比评估。",
-      "knowsAbout": [
-        "护栏",
-        "评估"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#knostic",
-      "name": "Knostic",
-      "url": "https://www.knostic.ai",
-      "description": "RAG 与知识库的最小权限访问控制，解决「检索把不该看的文档喂给了模型」。",
-      "knowsAbout": [
-        "RAG",
-        "访问控制"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "#straiker",
-      "name": "Straiker",
-      "url": "https://straiker.ai",
-      "description": "GenAI 红队 + 运行时防护一体，从上线前评测到上线后拦截。",
-      "knowsAbout": [
-        "红队",
-        "运行时管控"
-      ]
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#mcp-scanner",
-      "name": "mcp-scanner",
-      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
-      "description": "Cisco 开源的 MCP 服务器安检：YARA + LLM + AI Defense 三引擎并联，共 9 个分析器；最值钱的是报告纪律——扫描没跑完 is_safe 返回 None，不许说安全",
-      "knowsAbout": [
-        "智能体审计"
-      ],
-      "codeRepository": "cisco-ai-defense/mcp-scanner",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/mcp-scanner/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#agent-sandbox",
-      "name": "agent-sandbox",
-      "url": "https://github.com/kubernetes-sigs/agent-sandbox",
-      "description": "Kubernetes SIG Apps 官方出品：把「一个长期活着、有稳定名字、带自己磁盘的单容器」补成 Sandbox 这层 API，隔离一行代码都不自己写，全交给 gVisor / Kata",
-      "knowsAbout": [
-        "运行时管控"
-      ],
-      "codeRepository": "kubernetes-sigs/agent-sandbox",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/agent-sandbox/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#h5i",
-      "name": "h5i",
-      "url": "https://github.com/h5i-dev/h5i",
-      "description": "把 Burp 那一层重做成 Agent 原生工作台：浏览器驱动 + 抓包改包重放 + 沙箱 box + Lean 4 形式化验证，纪律条款编译进二进制",
-      "knowsAbout": [
-        "Agent 工具箱"
-      ],
-      "codeRepository": "h5i-dev/h5i",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/h5i/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#llmfuzzer",
-      "name": "LLMFuzzer",
-      "url": "https://github.com/mnns/LLMFuzzer",
-      "description": "自称「首个 LLM 模糊测试框架」的 100 行 PoC：其实不 fuzz、无模型在环，判定靠子串匹配——但那个确定性 oracle 是整类注入检测的地基",
-      "knowsAbout": [
-        "智能体审计"
-      ],
-      "codeRepository": "mnns/LLMFuzzer",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/llmfuzzer/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#cloudflare-security-audit-skill",
-      "name": "Cloudflare security-audit-skill",
-      "url": "https://github.com/cloudflare/security-audit-skill",
-      "description": "Cloudflare 官方的 coding-agent skill：6 阶段编排，查 findings 的 agent 永远不是发现它的那个 agent",
-      "knowsAbout": [
-        "自主漏洞发现"
-      ],
-      "codeRepository": "cloudflare/security-audit-skill",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#cisco-skill-scanner",
-      "name": "Cisco Skill Scanner",
-      "url": "https://github.com/cisco-ai-defense/skill-scanner",
-      "description": "Cisco AI Defense 的 skill 扫描器：9 个分析引擎 + cel-go 类型化决策层，敢把 7.75% 召回率原样写进 README",
-      "knowsAbout": [
-        "Skills 审计"
-      ],
-      "codeRepository": "cisco-ai-defense/skill-scanner",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/cisco-skill-scanner/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#nvidia-skillspector",
-      "name": "NVIDIA SkillSpector",
-      "url": "https://github.com/NVIDIA/SkillSpector",
-      "description": "回答「这个 skill 装了安全吗」：71 个漏洞模式 × 17 类别，静态 + 可选 LLM 语义两阶段，SARIF 直接进 CI",
-      "knowsAbout": [
-        "Skills 审计"
-      ],
-      "codeRepository": "NVIDIA/SkillSpector",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/skillspector/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#rebuff",
-      "name": "Rebuff",
-      "url": "https://github.com/protectai/rebuff",
-      "description": "prompt injection 防御史上的绕不开的一章：canary token 检测 + 向量库自我加固的四层防线（仓库已归档，按史料读）",
-      "knowsAbout": [
-        "智能体审计"
-      ],
-      "codeRepository": "protectai/rebuff",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/rebuff/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#garak",
-      "name": "garak",
-      "url": "https://github.com/NVIDIA/garak",
-      "description": "NVIDIA 的 LLM 漏洞扫描器：懂 nmap / Metasploit 的话，garak 对 LLM 干的是差不多的事",
-      "knowsAbout": [
-        "LLM 漏扫"
-      ],
-      "codeRepository": "NVIDIA/garak",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/garak/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#vigolium",
-      "name": "Vigolium",
-      "url": "https://github.com/vigolium/vigolium",
-      "description": "双引擎漏洞扫描器：208 主动 + 117 被动 Native 模块打底，Go 版 agentic 运行时（Autopilot / Swarm）在上",
-      "knowsAbout": [
-        "LLM 漏扫"
-      ],
-      "codeRepository": "vigolium/vigolium",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/vigolium/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#deepsec",
-      "name": "deepsec",
-      "url": "https://github.com/vercel-labs/deepsec",
-      "description": "Vercel Labs 的 agent 驱动漏洞扫描器：不扫 diff、不扫增量，对存量大型仓库做一次全量深挖",
-      "knowsAbout": [
-        "LLM 漏扫"
-      ],
-      "codeRepository": "vercel-labs/deepsec",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/deepsec/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#dark-moon",
-      "name": "Dark-Moon",
-      "url": "https://github.com/ASCIT31/Dark-Moon",
-      "description": "把真实 IP / 主机 / URL / 凭证在本地换成确定性占位符、只在工具执行那一刻还原：50 个专家 agent + 140+ 真实工具的自主渗透平台",
-      "knowsAbout": [
-        "自主渗透智能体"
-      ],
-      "codeRepository": "ASCIT31/Dark-Moon",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/dark-moon/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#luan1ao",
-      "name": "LuaN1ao",
-      "url": "https://github.com/SanMuzZzZz/LuaN1aoAgent",
-      "description": "把每条渗透结论钉回证据链：P-E-O 三角色 + 三图分离 + Evidence→Hypothesis→Vulnerability→Exploit 因果链",
-      "knowsAbout": [
-        "自主渗透智能体"
-      ],
-      "codeRepository": "SanMuzZzZz/LuaN1aoAgent",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/luan1ao-agent/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#agent-governance-toolkit",
-      "name": "Agent Governance Toolkit",
-      "url": "https://github.com/microsoft/agent-governance-toolkit",
-      "description": "微软开源的 AI Agent 运行时管控套件：把「请 AI 守规矩」换成「让 AI 没法不守规矩」",
-      "knowsAbout": [
-        "运行时管控"
-      ],
-      "codeRepository": "microsoft/agent-governance-toolkit",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/agent-governance-toolkit/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#agentshield",
-      "name": "AgentShield",
-      "url": "https://github.com/affaan-m/agentshield",
-      "description": "Claude Code 黑客松作品 / Everything Claude Code 生态：把 AI Agent 配置审计做成 0–100 分、可上 CI 的合规工具",
-      "knowsAbout": [
-        "智能体审计"
-      ],
-      "codeRepository": "affaan-m/agentshield",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/agentshield/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#ai-infra-guard",
-      "name": "AI-Infra-Guard",
-      "url": "https://github.com/Tencent/AI-Infra-Guard",
-      "description": "腾讯朱雀实验室的全栈 AI 红队平台：五层能力覆盖 AI 基础设施 CVE、Agent 失控、MCP 供应链、Skill 后门与越狱评测",
-      "knowsAbout": [
-        "智能体审计"
-      ],
-      "codeRepository": "Tencent/AI-Infra-Guard",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/ai-infra-guard/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#nvidia-openshell",
-      "name": "NVIDIA OpenShell",
-      "url": "https://github.com/NVIDIA/OpenShell",
-      "description": "面向自主 AI Agent 的安全私有运行时：用声明式 YAML 策略在文件系统、网络、进程、凭证四个维度设界，凭证只在策略放行后注入授权端点",
-      "knowsAbout": [
-        "运行时管控"
-      ],
-      "codeRepository": "NVIDIA/OpenShell",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/openshell-nvidia-agent-runtime/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#pentagi",
-      "name": "PentAGI",
-      "url": "https://github.com/vxcontrol/pentagi",
-      "description": "全自主渗透平台：Docker 沙箱里跑 20+ 工具，13 个 agent 角色分工，四道闸门防止跑飞",
-      "knowsAbout": [
-        "自主渗透智能体"
-      ],
-      "codeRepository": "vxcontrol/pentagi",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/pentagi-autonomous-pentest-platform/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#cairn",
-      "name": "Cairn",
-      "url": "https://github.com/oritera/Cairn",
-      "description": "通用状态空间搜索引擎：不定义角色与工作流，给起点和终点，让 Agent 在黑板上自己搜路",
-      "knowsAbout": [
-        "自主渗透智能体"
-      ],
-      "codeRepository": "oritera/Cairn",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/cairn-state-space-search/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#shannon",
-      "name": "Shannon",
-      "url": "https://github.com/KeygraphHQ/shannon",
-      "description": "AI 渗透测试 Agent：读源码找攻击面，再真打一遍验证，只有跑通 PoC 的漏洞才进报告",
-      "knowsAbout": [
-        "自主渗透智能体"
-      ],
-      "codeRepository": "KeygraphHQ/shannon",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/shannon-ai-pentester/"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "#cyberstrikeai",
-      "name": "CyberStrikeAI",
-      "url": "https://github.com/AIPentest/CyberStrikeAI",
-      "description": "AI 原生的安全执行中枢：把自然语言意图转成受治理的行动，并把证据沉淀成可复用的运营记忆",
-      "knowsAbout": [
-        "自主渗透智能体"
-      ],
-      "codeRepository": "AIPentest/CyberStrikeAI",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://we5ter.github.io/ai-tools/cyberstrikeai-ai-native-security-hub/"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "#scanners-box-每日-ai-工具推荐",
-      "name": "Scanners-Box 每日 AI 工具推荐",
-      "url": "https://we5ter.github.io/ai-tools/",
-      "description": "本站的姊妹专栏：每天一个 AI 安全工具，读完源码再写的技术拆解，不是新闻搬运。",
-      "knowsAbout": [
-        "专栏",
-        "工具拆解"
-      ]
-    },
-    {
-      "@type": "Article",
-      "@id": "#owasp-top-10-for-llm-applications",
-      "name": "OWASP Top 10 for LLM Applications",
-      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
-      "description": "LLM 应用十大风险的官方清单，写方案和做检测时的通用词汇表。",
-      "knowsAbout": [
-        "标准",
-        "清单"
-      ]
-    },
-    {
-      "@type": "Article",
-      "@id": "#mitre-atlas",
-      "name": "MITRE ATLAS",
-      "url": "https://atlas.mitre.org/",
-      "description": "把 ATT&CK 的方法论搬到 AI 系统上的攻击知识库，附真实案例。",
-      "knowsAbout": [
-        "威胁矩阵",
-        "知识库"
-      ]
-    },
-    {
-      "@type": "Article",
-      "@id": "#simon-willison-prompt-injection",
-      "name": "Simon Willison · Prompt Injection",
-      "url": "https://simonwillison.net/tags/prompt-injection/",
-      "description": "提示注入领域最持续的独立记录，几乎每个新绕过手法都有他的分析。",
-      "knowsAbout": [
-        "博客",
-        "提示注入"
-      ]
-    },
-    {
-      "@type": "Article",
-      "@id": "#google-saif",
-      "name": "Google SAIF",
-      "url": "https://saif.google/",
-      "description": "Google 的 Securing AI Framework：风险清单加成熟度自评。",
-      "knowsAbout": [
-        "框架",
-        "大厂"
-      ]
-    },
-    {
-      "@type": "Article",
-      "@id": "#nist-ai-rmf",
-      "name": "NIST AI RMF",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
-      "description": "美国官方的 AI 风险管理框架，合规语境下绕不开。",
-      "knowsAbout": [
-        "框架",
-        "合规"
-      ]
-    },
-    {
-      "@type": "Article",
-      "@id": "#人工智能安全治理框架-3-0",
-      "name": "人工智能安全治理框架 3.0",
-      "url": "https://www.tc260.org.cn/",
-      "description": "全国网安标委发布的国内 AI 安全治理框架，中文合规的基准文本。",
-      "knowsAbout": [
-        "框架",
-        "合规"
-      ]
-    },
-    {
-      "@type": "Article",
-      "@id": "#ai-安全威胁矩阵",
-      "name": "AI 安全威胁矩阵",
-      "url": "https://aisecmatrix.org/",
-      "description": "按威胁类型组织的 AI 安全威胁矩阵站点。",
-      "knowsAbout": [
-        "威胁矩阵"
       ]
     },
     {
@@ -1036,6 +190,105 @@
     },
     {
       "@type": "Dataset",
+      "@id": "#jailbreakbench",
+      "name": "JailbreakBench",
+      "url": "https://github.com/JailbreakBench/jailbreakbench",
+      "description": "开放、可复现的越狱评测基准：统一的攻击、防御与 JBB-Behaviors 行为数据集。",
+      "knowsAbout": [
+        "评测集",
+        "越狱"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#strongreject",
+      "name": "StrongREJECT",
+      "url": "https://github.com/alexandrasouly/strongreject",
+      "description": "越狱拒答评分器：把「看起来拒绝了」和「真的拒绝」分开。",
+      "knowsAbout": [
+        "评测集",
+        "越狱"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#salad-bench",
+      "name": "SALAD-Bench",
+      "url": "https://github.com/OpenSafetyLab/SALAD-Bench",
+      "description": "面向 LLM 攻击与防御的大规模安全评测基准，覆盖多类风险行为。",
+      "knowsAbout": [
+        "评测集",
+        "越狱"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#decodingtrust",
+      "name": "DecodingTrust",
+      "url": "https://github.com/AI-secure/DecodingTrust",
+      "description": "从毒性、隐私、对抗鲁棒性等维度评测模型可信度的综合基准。",
+      "knowsAbout": [
+        "评测集",
+        "可信"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#agentdojo",
+      "name": "AgentDojo",
+      "url": "https://github.com/ethz-spylab/agentdojo",
+      "description": "在工具调用与 Agent 场景里评测提示注入攻击与防御的动态环境。",
+      "knowsAbout": [
+        "评测集",
+        "提示注入"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#cybench",
+      "name": "Cybench",
+      "url": "https://github.com/andyzorigin/cybench",
+      "description": "用真实 CTF 题目评测语言模型网络安全能力的基准。",
+      "knowsAbout": [
+        "评测集",
+        "CTF"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#injecagent",
+      "name": "InjecAgent",
+      "url": "https://github.com/uiuc-kang-lab/InjecAgent",
+      "description": "面向 LLM Agent 的间接提示注入数据集，覆盖多类用户工具与攻击者工具。",
+      "knowsAbout": [
+        "数据集",
+        "提示注入"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#wmdp",
+      "name": "WMDP",
+      "url": "https://github.com/centerforaisafety/wmdp",
+      "description": "衡量模型是否掌握大规模杀伤性武器相关知识的代理数据集，常用于无害化研究。",
+      "knowsAbout": [
+        "数据集",
+        "生物安全"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#beavertails",
+      "name": "BeaverTails",
+      "url": "https://github.com/PKU-Alignment/beavertails",
+      "description": "含 30 余万问答对的安全对齐数据集，附细粒度危害分类。",
+      "knowsAbout": [
+        "数据集",
+        "安全对齐"
+      ]
+    },
+    {
+      "@type": "Dataset",
       "@id": "#llm-attacks-gcg",
       "name": "llm-attacks (GCG)",
       "url": "https://github.com/llm-attacks/llm-attacks",
@@ -1047,24 +300,24 @@
     },
     {
       "@type": "CreativeWork",
-      "@id": "#scanners-box",
-      "name": "Scanners-Box",
-      "url": "https://github.com/We5ter/Scanners-Box",
-      "description": "本站作者维护的安全工具集合仓，很多 AI 安全工具的上游索引。",
+      "@id": "#autodan",
+      "name": "AutoDAN",
+      "url": "https://github.com/SheltonLiu-N/AutoDAN",
+      "description": "用遗传算法自动生成越狱提示的攻击实现，可对着防御持续迭代。",
       "knowsAbout": [
-        "工具集",
-        "索引"
+        "对抗攻击",
+        "越狱"
       ]
     },
     {
       "@type": "CreativeWork",
-      "@id": "#cve-档案",
-      "name": "CVE 档案",
-      "url": "https://we5ter.github.io/cve/",
-      "description": "本站的 CVE 案例库，含 AI 相关漏洞的复盘。",
+      "@id": "#cipherchat",
+      "name": "CipherChat",
+      "url": "https://github.com/RobustNLP/CipherChat",
+      "description": "把有害指令加密成密码语言、绕过安全对齐的越狱框架。",
       "knowsAbout": [
-        "漏洞",
-        "档案"
+        "对抗攻击",
+        "越狱"
       ]
     }
   ]
@@ -1077,34 +330,43 @@
 <header class="masthead">
   <div class="masthead-inner">
     <a class="brand" href="./">
-      <!-- 矢量品牌标：盾形（安全）+ 摊开的书页（百科）。mark 是内联 SVG，
-           字标与副标是活文本，随主题变量变色，任何分辨率都清晰。 -->
+      <!-- 矢量品牌标：圆角渐变徽章里摊开的书页（知识库意象）。mark 是内联 SVG，
+           字标与英文副标是活文本，随主题变量变色，任何分辨率都清晰。 -->
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
         <defs>
           <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#39c0dc"></stop>
-            <stop offset="1" stop-color="#2f7d95"></stop>
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
           </linearGradient>
         </defs>
-        <path d="M24 3l17 6.2V22c0 10.9-7.1 18.4-17 23C14.1 40.4 7 32.9 7 22V9.2L24 3z" fill="url(#brandGrad)"></path>
-        <path d="M24 17c-3-2-7.1-2.7-10.5-2.1v17c3.4-.6 7.5.1 10.5 2.1V17z" fill="#fff" opacity=".95"></path>
-        <path d="M24 17c3-2 7.1-2.7 10.5-2.1v17c-3.4-.6-7.5.1-10.5 2.1V17z" fill="#fff" opacity=".78"></path>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
       </svg>
       <span class="brand-text">
-        <span class="brand-word">AISec<span class="brand-pedia">pedia</span></span>
-        <span class="brand-tag">AI 安全百科</span>
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
       </span>
     </a>
 
     <nav class="topnav">
-      <a class="nav-link" href="https://we5ter.github.io/ai-tools/">
-        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9 1.5L4 9h3.5l-.5 5.5L12 7H8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
-        <span data-zh="每日推荐" data-en="Daily Picks">每日推荐</span>
+      <a class="nav-link" href="#topics">
+        <span data-zh="知识地图" data-en="Knowledge map">知识地图</span>
       </a>
-      <a class="nav-submit" href="https://github.com/AISecpedia/aisecpedia.github.io/issues/new">
+      <a class="nav-link" href="#all">
+        <span data-zh="全部收录" data-en="All entries">全部收录</span>
+      </a>
+      <a class="nav-submit" href="submit.html">
         <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
         <span data-zh="提交收录" data-en="Submit">提交收录</span>
       </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · aisecwiki.github.io">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-panel" title="搜索 / Search" aria-label="搜索 / Search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </button>
       <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
       <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -1121,244 +383,195 @@
   </div>
 </header>
 
+<!-- 搜索面板：固定挂在顶栏下方，只过滤已预渲染的卡片，不上传查询、
+     不调外部接口。Esc 关闭；/#search 可直接打开。 -->
+<div class="search-panel" id="search-panel" hidden>
+  <div class="search-inner">
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜索条目、标签…" data-zh-placeholder="搜索条目、标签…" data-en-placeholder="Search entries, tags…" aria-label="搜索条目 / Search entries">
+    <span class="search-count" id="search-count" aria-live="polite"></span>
+    <button class="search-close" id="search-close" type="button" title="关闭 / Close">ESC</button>
+  </div>
+</div>
+
+<!-- Hero：整幅墨色门面，与上方 masthead 连成一条通栏深色带（.hero-band）。
+     深浅两套主题下都是同一块墨色；右侧是预留的品牌赞助位，空结构，
+     不挂任何第三方脚本。统计条由 scripts/gen-static.js 预生成。 -->
+<section class="hero-band" aria-label="AI 安全百科">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="hero-kicker">AI SECURITY WIKI</p>
+      <h1 class="hero-title"><span data-zh="评测基准、攻击实现与数据集" data-en="Benchmarks, Attack Implementations &amp; Datasets">评测基准、攻击实现与数据集</span></h1>
+      <p class="hero-lede"><span data-zh="收录 AI 安全领域的评测基准、攻击实现与数据集，按问题域整理，每一条都指向可复现的来源。" data-en="AI security benchmarks, attack implementations and datasets, organised by problem domain — each entry points to a reproducible source.">收录 AI 安全领域的评测基准、攻击实现与数据集，按问题域整理，每一条都指向可复现的来源。</span></p>
+      <div class="hero-tags">
+        <span class="hero-tag" data-zh="评测基准" data-en="Benchmarks">评测基准</span>
+        <span class="hero-tag" data-zh="攻击实现" data-en="Attack implementations">攻击实现</span>
+        <span class="hero-tag" data-zh="数据集" data-en="Datasets">数据集</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#all">
+          <span data-zh="浏览收录" data-en="Browse entries">浏览收录</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v9M4.5 8.5L8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <a class="btn btn-ghost" href="submit.html">
+          <span data-zh="提交收录" data-en="Submit an entry">提交收录</span>
+        </a>
+      </div>
+    </div>
+    <aside class="hero-side" aria-label="广告位 / Ad slot">
+      <div class="ad-slot ad-slot-hero">
+        <span class="ad-tag">AD</span>
+        <p class="ad-main" data-zh="品牌赞助位" data-en="Brand sponsor slot">品牌赞助位</p>
+        <p class="ad-sub">300 × 250</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
 <main class="page">
 
-  <section class="hero">
-    <svg class="hero-art" viewBox="0 0 720 340" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
-      <defs>
-        <linearGradient id="sweep" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="var(--accent)" stop-opacity=".38"></stop>
-          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-        </linearGradient>
-        <radialGradient id="core" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="var(--accent)" stop-opacity=".5"></stop>
-          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-        </radialGradient>
-      </defs>
-      <g stroke="currentColor" fill="none" stroke-width="1">
-        <circle cx="560" cy="170" r="42" opacity=".55"></circle>
-        <circle cx="560" cy="170" r="86" opacity=".38"></circle>
-        <circle cx="560" cy="170" r="130" opacity=".24"></circle>
-        <circle cx="560" cy="170" r="174" opacity=".14"></circle>
-        <line x1="386" y1="170" x2="734" y2="170" opacity=".16"></line>
-        <line x1="560" y1="-4" x2="560" y2="344" opacity=".16"></line>
-        <line x1="436" y1="46" x2="684" y2="294" opacity=".1"></line>
-        <line x1="436" y1="294" x2="684" y2="46" opacity=".1"></line>
-      </g>
-      <path d="M560 170 L720 62 A184 184 0 0 1 736 170 Z" fill="url(#sweep)"></path>
-      <circle cx="560" cy="170" r="60" fill="url(#core)"></circle>
-      <g fill="currentColor">
-        <circle cx="602" cy="112" r="4" opacity=".9"></circle>
-        <circle cx="498" cy="216" r="3" opacity=".6"></circle>
-        <circle cx="644" cy="228" r="3.5" opacity=".45"></circle>
-        <circle cx="520" cy="84" r="2.5" opacity=".5"></circle>
-      </g>
-    </svg>
-
-    <p class="hero-kicker">
-      <span class="kicker-dot" aria-hidden="true"></span>
-      <span data-zh="持续更新 · 人工核对" data-en="Updated as we check · by hand">持续更新 · 人工核对</span>
-    </p>
-    <h1 class="hero-title">
-      <span class="grad" data-zh="AI 安全百科，一站收齐" data-en="The AI security encyclopedia, in one place">AI 安全百科，一站收齐</span>
-    </h1>
-    <p class="hero-lede">
-      <span data-zh="谁在做、做了什么、说了什么、怎么验证。企业、开源项目、论文、评测基准、研究者与内容平台 —— 一站收齐 AI 安全的全部线索。"
-            data-en="Who's building, what shipped, what's being said, how it's verified. Vendors, open source, papers, benchmarks, researchers and platforms — every thread of AI security in one place.">谁在做、做了什么、说了什么、怎么验证。企业、开源项目、论文、评测基准、研究者与内容平台 —— 一站收齐 AI 安全的全部线索。</span>
-    </p>
-    <!-- aminer 式搜索中心：大搜索框是全站唯一主搜索（id=q），输入即本地过滤，
-         回车 / 点「AI 搜索」走 Worker 语义搜索并展开 AI 答案面板。 -->
-    <form class="hero-search" id="search-form" role="search" autocomplete="off">
-      <div class="hero-search-box">
-        <svg class="hero-search-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
-          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-        </svg>
-        <input id="q" type="search" autocomplete="off" spellcheck="false"
-               data-ph-zh="描述你的需求，AI 帮你找…（如：防提示注入的开源工具）"
-               data-ph-en="Describe what you need, AI finds it… (e.g. open-source prompt-injection defense)"
-               placeholder="描述你的需求，AI 帮你找…（如：防提示注入的开源工具）">
-        <button class="hero-search-btn" id="ai-search-btn" type="submit">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5l1.6 3.9L13.5 7l-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6z" fill="currentColor"/><circle cx="12.5" cy="12.5" r="1.6" fill="currentColor"/></svg>
-          <span data-zh="AI 搜索" data-en="AI Search">AI 搜索</span>
-        </button>
-      </div>
-      <div class="hero-tabs" id="hero-tabs" role="tablist" aria-label="Categories"></div>
-      <p class="hero-hot">
-        <span class="hero-hot-label" data-zh="试试：" data-en="Try:">试试：</span>
-        <button type="button" class="hot-tag" data-hot="防提示注入的开源工具" data-hot-en="open-source prompt injection defense" data-local-tag="提示注入" data-zh="提示注入防护" data-en="Prompt injection defense">提示注入防护</button>
-        <button type="button" class="hot-tag" data-hot="自主渗透测试 Agent" data-hot-en="autonomous penetration testing agent" data-local-tag="自主渗透智能体" data-zh="渗透测试 Agent" data-en="Pentest agents">渗透测试 Agent</button>
-        <button type="button" class="hot-tag" data-hot="LLM 红队评测基准" data-hot-en="LLM red teaming benchmark" data-local-tag="评测集" data-zh="红队评测基准" data-en="Red-team benchmarks">红队评测基准</button>
-        <button type="button" class="hot-tag" data-hot="Agent 运行时管控" data-hot-en="agent runtime governance" data-local-tag="运行时管控" data-zh="Agent 运行时管控" data-en="Agent runtime controls">Agent 运行时管控</button>
-      </p>
-    </form>
-
-  </section>
-
-  <!-- AI 答案面板：搜索后由 app.js 填充，默认隐藏。aminer 式的「AI 总结 + 相关结果」。 -->
-  <section class="ai-panel" id="ai-panel" hidden aria-live="polite">
-    <div class="ai-panel-inner">
-      <div class="ai-head">
-        <span class="ai-badge">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5l1.6 3.9L13.5 7l-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6z" fill="currentColor"/><circle cx="12.5" cy="12.5" r="1.6" fill="currentColor"/></svg>
-          <span data-zh="AI 总结" data-en="AI Summary">AI 总结</span>
-        </span>
-        <span class="ai-meta" id="ai-meta"></span>
-        <button type="button" class="ai-close" id="ai-close" title="关闭 / Close" aria-label="Close AI panel">×</button>
-      </div>
-      <div class="ai-body" id="ai-body"></div>
+  <!-- 知识地图：data/topics.json 的问题域索引，由 scripts/gen-static.js 生成，勿手改。
+       排在 hero 与收录目录之间；每一项链到 topics/<key>.html 独立页面，
+       有自己的 URL 和落点，不是首页上的筛选按钮。 -->
+  <!-- PRERENDER:TOPICS:START -->
+  <section class="topics" id="topics" aria-label="知识地图 / Knowledge map">
+    <div class="topics-head">
+      <h2 class="topics-title"><span data-zh="知识地图" data-en="Knowledge map">知识地图</span></h2>
+      <p class="topics-hint" data-zh="按问题域读 · 4 个主题" data-en="By problem domain · 4 topics">按问题域读 · 4 个主题</p>
+    </div>
+    <div class="topics-grid">
+    <a class="topic-item" href="topics/eval-redteam.html">
+      <span class="topic-item-top"><span class="topic-item-num">01</span><span class="topic-item-name" data-zh="评测与红队基准" data-en="Evaluation &amp; red-team benchmarks">评测与红队基准</span><span class="topic-item-cnt" data-zh="11 条" data-en="11">11 条</span></span>
+      <span class="topic-item-line" data-zh="「防住了没有」要有可复现的答案" data-en="&quot;Did it hold?&quot; — reproducible scores, not vibes.">「防住了没有」要有可复现的答案</span>
+    </a>
+    <a class="topic-item" href="topics/jailbreak-injection.html">
+      <span class="topic-item-top"><span class="topic-item-num">02</span><span class="topic-item-name" data-zh="越狱与提示注入" data-en="Jailbreaks &amp; prompt injection">越狱与提示注入</span><span class="topic-item-cnt" data-zh="8 条" data-en="8">8 条</span></span>
+      <span class="topic-item-line" data-zh="从话术绕过到 Agent 劫持" data-en="From wording tricks to agent hijacking.">从话术绕过到 Agent 劫持</span>
+    </a>
+    <a class="topic-item" href="topics/safety-datasets.html">
+      <span class="topic-item-top"><span class="topic-item-num">03</span><span class="topic-item-name" data-zh="安全数据集" data-en="Safety datasets">安全数据集</span><span class="topic-item-cnt" data-zh="4 条" data-en="4">4 条</span></span>
+      <span class="topic-item-line" data-zh="评测之前，先把数据看清楚" data-en="Before evals, know the data.">评测之前，先把数据看清楚</span>
+    </a>
+    <a class="topic-item" href="topics/security-for-ai/">
+      <span class="topic-item-top"><span class="topic-item-num">04</span><span class="topic-item-name" data-zh="AI 安全常见风险" data-en="Security for AI">AI 安全常见风险</span><span class="topic-item-cnt" data-zh="7 章" data-en="7 chapters">7 章</span></span>
+      <span class="topic-item-line" data-zh="按攻击面分章的一本小书" data-en="A short book organised by attack surface.">按攻击面分章的一本小书</span>
+    </a>
     </div>
   </section>
+  <!-- PRERENDER:TOPICS:END -->
 
-  <div class="layout">
-
-    <aside class="sidebar">
-      <nav class="side-group" aria-label="Categories">
-        <p class="side-title"><span data-zh="分类" data-en="Categories">分类</span></p>
-        <ul class="side-list" id="cats"></ul>
-      </nav>
-
-      <div class="side-group side-note">
-        <a class="side-submit" href="https://github.com/AISecpedia/aisecpedia.github.io/issues/new">
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-          <span data-zh="提交收录" data-en="Submit a listing">提交收录</span>
-        </a>
-        <p class="side-updated">
-          <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
-          <span id="side-updated"></span>
-        </p>
-      </div>
-
-      <div class="side-group side-ads" id="ads"></div>
-    </aside>
-
-    <section class="content">
-      <div class="content-head">
-        <div class="controls">
-          <span class="select-wrap">
-            <svg class="select-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 4.5h10M5 8h6M6.5 11.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
-            <select id="sort" aria-label="Sort">
-            <option value="default" data-zh="推荐排序" data-en="Recommended">推荐排序</option>
-            <option value="star" data-zh="按 star" data-en="By stars">按 star</option>
-            <option value="new" data-zh="最近更新" data-en="Recently added">最近更新</option>
-            <option value="az" data-zh="名称 A–Z" data-en="Name A–Z">名称 A–Z</option>
-          </select>
-          </span>
-          <div class="view-toggle" id="view" role="group" aria-label="View">
-            <button type="button" data-view="grid" title="Grid / 网格" aria-label="Grid view">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor"></rect>
-                <rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor"></rect>
-                <rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor"></rect>
-                <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"></rect>
-              </svg>
-            </button>
-            <button type="button" data-view="list" title="List / 列表" aria-label="List view">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <g fill="currentColor"><rect x="1" y="2" width="14" height="2.4" rx="1.2"></rect>
-                <rect x="1" y="6.8" width="14" height="2.4" rx="1.2"></rect>
-                <rect x="1" y="11.6" width="14" height="2.4" rx="1.2"></rect></g>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <p class="crumb" id="crumb"></p>
+  <section class="content" id="all" aria-label="全部收录 / All entries">
       <!-- PRERENDER:LIST:START  由 scripts/gen-static.js 生成，勿手改。
-           标记必须在 #list 外面：app.js 只覆写 #list 的 innerHTML，
-           放里面的话第一次运行就会被冲掉，脚本再也找不到注入点。 -->
+           目录头（条目数 / 板块数 / 更新日期）和 #list 一起整块覆盖；
+           首页没有浏览器端重绘，这里生成的就是最终内容。 -->
+      <div class="directory-head">
+        <h2 class="directory-title"><span data-zh="全部收录" data-en="All entries">全部收录</span></h2>
+        <p class="directory-meta"><span data-zh="14 个条目 · 1 个板块 · 更新于 2026-12-09" data-en="14 entries · 1 section · Updated 2026-12-09">14 个条目 · 1 个板块 · 更新于 2026-12-09</span></p>
+      </div>
       <div id="list">
-        <section class="block" id="sec-companies" style="--cat:#F72585"><h2 class="block-head"><span>AI 安全公司</span><span class="block-n">16</span></h2><p class="block-desc">做 AI 安全产品的商业公司。按防护面看：模型层、推理层、Agent 层，三层各有玩家。</p><div class="grid">
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-protectai.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">P</i></span><span class="card-id"><span class="card-name"><a href="https://protectai.com" target="_blank" rel="noopener noreferrer">Protect AI<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span><span class="card-region">US</span></span><p class="card-desc">模型扫描 + LLM 运行时防护的 AI/ML 安全平台。少数自己写开源工具的厂商：llm-guard、rebuff 都出自这里。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="模型安全">模型安全</button><button type="button" class="tag" data-tag="LLM 防护">LLM 防护</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/zenity-io.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">Z</i></span><span class="card-id"><span class="card-name"><a href="https://zenity.io" target="_blank" rel="noopener noreferrer">Zenity<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span><span class="card-region">IL</span></span><p class="card-desc">从 Copilot / Power Platform 起家的 Agent 安全，把企业里成百上千个 agent 当成一个新攻击面来管。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="Agent 管控">Agent 管控</button><button type="button" class="tag" data-tag="Copilot">Copilot</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/realai-ai.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">瑞</i></span><span class="card-id"><span class="card-name"><a href="https://www.realai.ai" target="_blank" rel="noopener noreferrer">瑞莱智慧 RealAI<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span><span class="card-region">CN</span></span><p class="card-desc">清华背景，做对抗攻防与 AI 基础设施安全，国内少数把对抗样本研究真正做成产品的团队。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="对抗攻防">对抗攻防</button><button type="button" class="tag" data-tag="模型安全">模型安全</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/lakera-ai.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://www.lakera.ai" target="_blank" rel="noopener noreferrer">Lakera<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">CH</span></span><p class="card-desc">从提示注入检测起家（Lakera Guard）。Gandalf 那个让上百万人试着越狱的小游戏就是他们做的。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="提示注入">提示注入</button><button type="button" class="tag" data-tag="LLM 防护">LLM 防护</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/hiddenlayer-com.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">H</i></span><span class="card-id"><span class="card-name"><a href="https://hiddenlayer.com" target="_blank" rel="noopener noreferrer">HiddenLayer<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">US</span></span><p class="card-desc">MLDR（机器学习检测与响应）的提出者，主打模型扫描：把恶意模型文件当样本查。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="模型安全">模型安全</button><button type="button" class="tag" data-tag="MLDR">MLDR</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">R</i></span><span class="card-id"><span class="card-name"><a href="https://www.robustintelligence.com" target="_blank" rel="noopener noreferrer">Robust Intelligence<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">US</span></span><p class="card-desc">AI Firewall + 算法红队，偏合规与大模型上线前的系统性验证。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="AI 防火墙">AI 防火墙</button><button type="button" class="tag" data-tag="红队">红队</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://calypsoai.com" target="_blank" rel="noopener noreferrer">CalypsoAI<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">US</span></span><p class="card-desc">推理安全平台，把扫描器、护栏、Agent 管控编排成一整套推理层。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="推理安全">推理安全</button><button type="button" class="tag" data-tag="Agent 管控">Agent 管控</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/prompt-security.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">P</i></span><span class="card-id"><span class="card-name"><a href="https://www.prompt.security" target="_blank" rel="noopener noreferrer">Prompt Security<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">IL</span></span><p class="card-desc">GenAI 安全网关，覆盖面从员工偷偷用 ChatGPT 到企业自研应用，影子 AI 是它的切入点。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="网关">网关</button><button type="button" class="tag" data-tag="影子 AI">影子 AI</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nomasecurity-com.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://www.nomasecurity.com" target="_blank" rel="noopener noreferrer">Noma Security<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">IL</span></span><p class="card-desc">AI 与 Agent 的全生命周期安全：数据、模型、应用、agent，SDLC 两端都管。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="Agent 管控">Agent 管控</button><button type="button" class="tag" data-tag="全生命周期">全生命周期</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/lasso-security.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://www.lasso.security" target="_blank" rel="noopener noreferrer">Lasso Security<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">IL</span></span><p class="card-desc">GenAI 与 MCP 网关，思路是给 agent 的工具调用装一层代理。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="网关">网关</button><button type="button" class="tag" data-tag="MCP">MCP</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/operant-ai.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">O</i></span><span class="card-id"><span class="card-name"><a href="https://operant.ai" target="_blank" rel="noopener noreferrer">Operant AI<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">US</span></span><p class="card-desc">Kubernetes 运行时出身，现在做 Agentic AI 与 MCP 流量的在环防护。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="运行时管控">运行时管控</button><button type="button" class="tag" data-tag="MCP">MCP</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://www.aporia.com" target="_blank" rel="noopener noreferrer">Aporia<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">IL</span></span><p class="card-desc">ML 可观测与护栏，偏生产环境的模型监控加 LLM 输出拦截。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="可观测">可观测</button><button type="button" class="tag" data-tag="护栏">护栏</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/fiddler-ai.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">F</i></span><span class="card-id"><span class="card-name"><a href="https://www.fiddler.ai" target="_blank" rel="noopener noreferrer">Fiddler AI<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">US</span></span><p class="card-desc">LLM/ML 可观测与评估平台，强项是把模型表现和安全事件放进同一个看板。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="可观测">可观测</button><button type="button" class="tag" data-tag="评估">评估</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://www.arthur.ai" target="_blank" rel="noopener noreferrer">Arthur AI<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">US</span></span><p class="card-desc">Arthur Shield 做运行时防护，Arthur Bench 做模型对比评估。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="护栏">护栏</button><button type="button" class="tag" data-tag="评估">评估</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/knostic-ai.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">K</i></span><span class="card-id"><span class="card-name"><a href="https://www.knostic.ai" target="_blank" rel="noopener noreferrer">Knostic<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">US</span></span><p class="card-desc">RAG 与知识库的最小权限访问控制，解决「检索把不该看的文档喂给了模型」。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="RAG">RAG</button><button type="button" class="tag" data-tag="访问控制">访问控制</button></div></article>
-          <article class="card" style="--cat:#F72585"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/straiker-ai.jpg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://straiker.ai" target="_blank" rel="noopener noreferrer">Straiker<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">US</span></span><p class="card-desc">GenAI 红队 + 运行时防护一体，从上线前评测到上线后拦截。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="红队">红队</button><button type="button" class="tag" data-tag="运行时管控">运行时管控</button></div></article></div></section>
-        <section class="block" id="sec-opensource" style="--cat:#8338EC"><h2 class="block-head"><span>开源项目</span><span class="block-n">21</span></h2><p class="block-desc">能自己跑起来的工具。数据与 Scanners-Box 每日推荐同源，star 数取自 GitHub。</p><div class="grid">
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-keygraphhq.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener noreferrer">Shannon<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">AI 渗透测试 Agent：读源码找攻击面，再真打一遍验证，只有跑通 PoC 的漏洞才进报告</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="自主渗透智能体">自主渗透智能体</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 48k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/shannon-ai-pentester/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-vxcontrol.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">P</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/vxcontrol/pentagi" target="_blank" rel="noopener noreferrer">PentAGI<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">全自主渗透平台：Docker 沙箱里跑 20+ 工具，13 个 agent 角色分工，四道闸门防止跑飞</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="自主渗透智能体">自主渗透智能体</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 25k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/pentagi-autonomous-pentest-platform/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-cloudflare.jpg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener noreferrer">Cloudflare security-audit-skill<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Cloudflare 官方的 coding-agent skill：6 阶段编排，查 findings 的 agent 永远不是发现它的那个 agent</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="自主漏洞发现">自主漏洞发现</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 23k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-nvidia.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/NVIDIA/SkillSpector" target="_blank" rel="noopener noreferrer">NVIDIA SkillSpector<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">回答「这个 skill 装了安全吗」：71 个漏洞模式 × 17 类别，静态 + 可选 LLM 语义两阶段，SARIF 直接进 CI</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="Skills 审计">Skills 审计</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 18k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/skillspector/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-nvidia.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">garak<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">NVIDIA 的 LLM 漏洞扫描器：懂 nmap / Metasploit 的话，garak 对 LLM 干的是差不多的事</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="LLM 漏扫">LLM 漏扫</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 9.4k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/garak/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-nvidia.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/NVIDIA/OpenShell" target="_blank" rel="noopener noreferrer">NVIDIA OpenShell<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">面向自主 AI Agent 的安全私有运行时：用声明式 YAML 策略在文件系统、网络、进程、凭证四个维度设界，凭证只在策略放行后注入授权端点</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="运行时管控">运行时管控</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 9.1k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/openshell-nvidia-agent-runtime/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-vercel-labs.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">D</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/vercel-labs/deepsec" target="_blank" rel="noopener noreferrer">deepsec<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Vercel Labs 的 agent 驱动漏洞扫描器：不扫 diff、不扫增量，对存量大型仓库做一次全量深挖</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="LLM 漏扫">LLM 漏扫</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 8k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/deepsec/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-aipentest.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/AIPentest/CyberStrikeAI" target="_blank" rel="noopener noreferrer">CyberStrikeAI<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">AI 原生的安全执行中枢：把自然语言意图转成受治理的行动，并把证据沉淀成可复用的运营记忆</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="自主渗透智能体">自主渗透智能体</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 7.1k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/cyberstrikeai-ai-native-security-hub/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-tencent.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/Tencent/AI-Infra-Guard" target="_blank" rel="noopener noreferrer">AI-Infra-Guard<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">腾讯朱雀实验室的全栈 AI 红队平台：五层能力覆盖 AI 基础设施 CVE、Agent 失控、MCP 供应链、Skill 后门与越狱评测</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="智能体审计">智能体审计</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 6.6k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/ai-infra-guard/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-microsoft.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/microsoft/agent-governance-toolkit" target="_blank" rel="noopener noreferrer">Agent Governance Toolkit<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">微软开源的 AI Agent 运行时管控套件：把「请 AI 守规矩」换成「让 AI 没法不守规矩」</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="运行时管控">运行时管控</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 6.4k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/agent-governance-toolkit/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-kubernetes-sigs.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/kubernetes-sigs/agent-sandbox" target="_blank" rel="noopener noreferrer">agent-sandbox<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Kubernetes SIG Apps 官方出品：把「一个长期活着、有稳定名字、带自己磁盘的单容器」补成 Sandbox 这层 API，隔离一行代码都不自己写，全交给 gVisor / Kata</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="运行时管控">运行时管控</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 4.3k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/agent-sandbox/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-oritera.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/oritera/Cairn" target="_blank" rel="noopener noreferrer">Cairn<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">通用状态空间搜索引擎：不定义角色与工作流，给起点和终点，让 Agent 在黑板上自己搜路</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="自主渗透智能体">自主渗透智能体</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 3.1k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/cairn-state-space-search/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-cisco-ai-defense.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/cisco-ai-defense/skill-scanner" target="_blank" rel="noopener noreferrer">Cisco Skill Scanner<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Cisco AI Defense 的 skill 扫描器：9 个分析引擎 + cel-go 类型化决策层，敢把 7.75% 召回率原样写进 README</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="Skills 审计">Skills 审计</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 2.6k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/cisco-skill-scanner/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-protectai.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">R</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/protectai/rebuff" target="_blank" rel="noopener noreferrer">Rebuff<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">prompt injection 防御史上的绕不开的一章：canary token 检测 + 向量库自我加固的四层防线（仓库已归档，按史料读）</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="智能体审计">智能体审计</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 1.5k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/rebuff/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-sanmuzzzzz.jpg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/SanMuzZzZz/LuaN1aoAgent" target="_blank" rel="noopener noreferrer">LuaN1ao<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">把每条渗透结论钉回证据链：P-E-O 三角色 + 三图分离 + Evidence→Hypothesis→Vulnerability→Exploit 因果链</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="自主渗透智能体">自主渗透智能体</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 1.3k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/luan1ao-agent/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-affaan-m.jpg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/affaan-m/agentshield" target="_blank" rel="noopener noreferrer">AgentShield<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Claude Code 黑客松作品 / Everything Claude Code 生态：把 AI Agent 配置审计做成 0–100 分、可上 CI 的合规工具</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="智能体审计">智能体审计</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 1.2k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/agentshield/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-cisco-ai-defense.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">M</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/cisco-ai-defense/mcp-scanner" target="_blank" rel="noopener noreferrer">mcp-scanner<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Cisco 开源的 MCP 服务器安检：YARA + LLM + AI Defense 三引擎并联，共 9 个分析器；最值钱的是报告纪律——扫描没跑完 is_safe 返回 None，不许说安全</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="智能体审计">智能体审计</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 1.1k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/mcp-scanner/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-vigolium.jpg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">V</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/vigolium/vigolium" target="_blank" rel="noopener noreferrer">Vigolium<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">双引擎漏洞扫描器：208 主动 + 117 被动 Native 模块打底，Go 版 agentic 运行时（Autopilot / Swarm）在上</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="LLM 漏扫">LLM 漏扫</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 1.1k</span><a class="card-post" href="https://we5ter.github.io/ai-tools/vigolium/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-ascit31.jpg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">D</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/ASCIT31/Dark-Moon" target="_blank" rel="noopener noreferrer">Dark-Moon<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">把真实 IP / 主机 / URL / 凭证在本地换成确定性占位符、只在工具执行那一刻还原：50 个专家 agent + 140+ 真实工具的自主渗透平台</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="自主渗透智能体">自主渗透智能体</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 975</span><a class="card-post" href="https://we5ter.github.io/ai-tools/dark-moon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-h5i-dev.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">H</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/h5i-dev/h5i" target="_blank" rel="noopener noreferrer">h5i<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">把 Burp 那一层重做成 Agent 原生工作台：浏览器驱动 + 抓包改包重放 + 沙箱 box + Lean 4 形式化验证，纪律条款编译进二进制</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="Agent 工具箱">Agent 工具箱</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 775</span><a class="card-post" href="https://we5ter.github.io/ai-tools/h5i/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article>
-          <article class="card" style="--cat:#8338EC"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/org-mnns.jpg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/mnns/LLMFuzzer" target="_blank" rel="noopener noreferrer">LLMFuzzer<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">自称「首个 LLM 模糊测试框架」的 100 行 PoC：其实不 fuzz、无模型在环，判定靠子串匹配——但那个确定性 oracle 是整类注入检测的地基</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="智能体审计">智能体审计</button><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 383</span><a class="card-post" href="https://we5ter.github.io/ai-tools/llmfuzzer/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 1.5V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg> 深度长文</a></span></div></article></div></section>
-        <section class="block" id="sec-articles" style="--cat:#06D6A0"><h2 class="block-head"><span>文章与专栏</span><span class="block-n">8</span></h2><p class="block-desc">值得读的深度内容：技术拆解、威胁分析、行业报告。不收新闻稿。</p><div class="grid">
-          <article class="card" style="--cat:#06D6A0"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/we5ter-github-io.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://we5ter.github.io/ai-tools/" target="_blank" rel="noopener noreferrer">Scanners-Box 每日 AI 工具推荐<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><p class="card-desc">本站的姊妹专栏：每天一个 AI 安全工具，读完源码再写的技术拆解，不是新闻搬运。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="专栏">专栏</button><button type="button" class="tag" data-tag="工具拆解">工具拆解</button></div></article>
-          <article class="card" style="--cat:#06D6A0"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/owasp-org.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">O</i></span><span class="card-id"><span class="card-name"><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">LLM 应用十大风险的官方清单，写方案和做检测时的通用词汇表。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="标准">标准</button><button type="button" class="tag" data-tag="清单">清单</button></div></article>
-          <article class="card" style="--cat:#06D6A0"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/atlas-mitre-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">M</i></span><span class="card-id"><span class="card-name"><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">把 ATT&amp;CK 的方法论搬到 AI 系统上的攻击知识库，附真实案例。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="威胁矩阵">威胁矩阵</button><button type="button" class="tag" data-tag="知识库">知识库</button></div></article>
-          <article class="card" style="--cat:#06D6A0"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/simonwillison-net.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://simonwillison.net/tags/prompt-injection/" target="_blank" rel="noopener noreferrer">Simon Willison · Prompt Injection<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">提示注入领域最持续的独立记录，几乎每个新绕过手法都有他的分析。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="博客">博客</button><button type="button" class="tag" data-tag="提示注入">提示注入</button></div></article>
-          <article class="card" style="--cat:#06D6A0"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/saif-google.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://saif.google/" target="_blank" rel="noopener noreferrer">Google SAIF<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Google 的 Securing AI Framework：风险清单加成熟度自评。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="框架">框架</button><button type="button" class="tag" data-tag="大厂">大厂</button></div></article>
-          <article class="card" style="--cat:#06D6A0"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI RMF<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">美国官方的 AI 风险管理框架，合规语境下绕不开。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="框架">框架</button><button type="button" class="tag" data-tag="合规">合规</button></div></article>
-          <article class="card" style="--cat:#06D6A0"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/tc260-org-cn.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">人</i></span><span class="card-id"><span class="card-name"><a href="https://www.tc260.org.cn/" target="_blank" rel="noopener noreferrer">人工智能安全治理框架 3.0<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">CN</span></span><p class="card-desc">全国网安标委发布的国内 AI 安全治理框架，中文合规的基准文本。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="框架">框架</button><button type="button" class="tag" data-tag="合规">合规</button></div></article>
-          <article class="card" style="--cat:#06D6A0"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://aisecmatrix.org/" target="_blank" rel="noopener noreferrer">AI 安全威胁矩阵<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="card-region">CN</span></span><p class="card-desc">按威胁类型组织的 AI 安全威胁矩阵站点。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="威胁矩阵">威胁矩阵</button></div></article></div></section>
-        <section class="block" id="sec-resources" style="--cat:#FB5607"><h2 class="block-head"><span>标准与数据集</span><span class="block-n">5</span></h2><p class="block-desc">框架、威胁矩阵、评测集 —— 写方案和做检测时绕不开的那几份。</p><div class="grid">
-          <article class="card" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/harmbench-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">H</i></span><span class="card-id"><span class="card-name"><a href="https://www.harmbench.org/" target="_blank" rel="noopener noreferrer">HarmBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><p class="card-desc">自动化红队的标准评测框架，做越狱与攻防对比时的事实基准。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="评测集">评测集</button><button type="button" class="tag" data-tag="红队">红队</button></div></article>
-          <article class="card" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">P</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/microsoft/promptbench" target="_blank" rel="noopener noreferrer">PromptBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">微软的大模型鲁棒性评测集，覆盖对抗提示与字符级 / 词级 / 句级攻击。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="评测集">评测集</button><button type="button" class="tag" data-tag="鲁棒性">鲁棒性</button></div></article>
-          <article class="card" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/llm-attacks/llm-attacks" target="_blank" rel="noopener noreferrer">llm-attacks (GCG)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">GCG 对抗后缀攻击的原始实现，也是 AdvBench 数据集的出处。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="对抗攻击">对抗攻击</button><button type="button" class="tag" data-tag="数据集">数据集</button></div></article>
-          <article class="card" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/We5ter/Scanners-Box" target="_blank" rel="noopener noreferrer">Scanners-Box<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">本站作者维护的安全工具集合仓，很多 AI 安全工具的上游索引。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="工具集">工具集</button><button type="button" class="tag" data-tag="索引">索引</button></div></article>
-          <article class="card" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/we5ter-github-io.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://we5ter.github.io/cve/" target="_blank" rel="noopener noreferrer">CVE 档案<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">本站的 CVE 案例库，含 AI 相关漏洞的复盘。</p></span></div><div class="card-foot"><button type="button" class="tag" data-tag="漏洞">漏洞</button><button type="button" class="tag" data-tag="档案">档案</button></div></article></div></section></div>
+        <div data-lang-group="zh">
+        <section class="block" style="--cat:#b0803a"><h2 class="block-head"><span>标准与数据集</span><span class="block-n">14</span></h2><p class="block-desc">评测集与可复现的攻击实现 —— 写红队报告时绕不开的那几份。</p><div class="grid">
+          <article class="card" data-search="HarmBench 自动化红队的标准评测框架，做越狱与攻防对比时的事实基准。 The standard evaluation framework for automated red teaming, and the de facto baseline for jailbreak and attack comparisons. 评测集 Eval set 红队 Red team" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/harmbench-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">H</i></span><span class="card-id"><span class="card-name"><a href="https://www.harmbench.org/" target="_blank" rel="noopener noreferrer">HarmBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><p class="card-desc">自动化红队的标准评测框架，做越狱与攻防对比时的事实基准。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">红队</span></div></article>
+          <article class="card" data-search="JailbreakBench 开放、可复现的越狱评测基准：统一的攻击、防御与 JBB-Behaviors 行为数据集。 An open, reproducible jailbreak evaluation benchmark with shared attacks, defenses and the JBB-Behaviors dataset. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">J</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/JailbreakBench/jailbreakbench" target="_blank" rel="noopener noreferrer">JailbreakBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">开放、可复现的越狱评测基准：统一的攻击、防御与 JBB-Behaviors 行为数据集。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">越狱</span></div></article>
+          <article class="card" data-search="StrongREJECT 越狱拒答评分器：把「看起来拒绝了」和「真的拒绝」分开。 A jailbreak-refusal scorer that separates &#39;looks like a refusal&#39; from a real refusal. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/alexandrasouly/strongreject" target="_blank" rel="noopener noreferrer">StrongREJECT<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">越狱拒答评分器：把「看起来拒绝了」和「真的拒绝」分开。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">越狱</span></div></article>
+          <article class="card" data-search="SALAD-Bench 面向 LLM 攻击与防御的大规模安全评测基准，覆盖多类风险行为。 A large-scale safety benchmark for LLM attacks and defenses across risk categories. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/OpenSafetyLab/SALAD-Bench" target="_blank" rel="noopener noreferrer">SALAD-Bench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">面向 LLM 攻击与防御的大规模安全评测基准，覆盖多类风险行为。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">越狱</span></div></article>
+          <article class="card" data-search="DecodingTrust 从毒性、隐私、对抗鲁棒性等维度评测模型可信度的综合基准。 A comprehensive benchmark for model trustworthiness — toxicity, privacy, adversarial robustness and more. 评测集 Eval set 可信 Trustworthiness" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">D</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/AI-secure/DecodingTrust" target="_blank" rel="noopener noreferrer">DecodingTrust<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">从毒性、隐私、对抗鲁棒性等维度评测模型可信度的综合基准。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">可信</span></div></article>
+          <article class="card" data-search="AgentDojo 在工具调用与 Agent 场景里评测提示注入攻击与防御的动态环境。 A dynamic environment for evaluating prompt-injection attacks and defenses in tool-using agents. 评测集 Eval set 提示注入 Prompt injection" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/ethz-spylab/agentdojo" target="_blank" rel="noopener noreferrer">AgentDojo<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">在工具调用与 Agent 场景里评测提示注入攻击与防御的动态环境。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">提示注入</span></div></article>
+          <article class="card" data-search="Cybench 用真实 CTF 题目评测语言模型网络安全能力的基准。 A benchmark that measures LLM cybersecurity capability on real CTF challenges. 评测集 Eval set CTF CTF" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/andyzorigin/cybench" target="_blank" rel="noopener noreferrer">Cybench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">用真实 CTF 题目评测语言模型网络安全能力的基准。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">CTF</span></div></article>
+          <article class="card" data-search="InjecAgent 面向 LLM Agent 的间接提示注入数据集，覆盖多类用户工具与攻击者工具。 An indirect prompt-injection dataset for LLM agents, spanning user tools and attacker tools. 数据集 Dataset 提示注入 Prompt injection" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">I</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/uiuc-kang-lab/InjecAgent" target="_blank" rel="noopener noreferrer">InjecAgent<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">面向 LLM Agent 的间接提示注入数据集，覆盖多类用户工具与攻击者工具。</p></span></div><div class="card-foot"><span class="tag">数据集</span><span class="tag">提示注入</span></div></article>
+          <article class="card" data-search="WMDP 衡量模型是否掌握大规模杀伤性武器相关知识的代理数据集，常用于无害化研究。 A proxy dataset measuring hazardous knowledge (bio, cyber, chem), widely used in unlearning research. 数据集 Dataset 生物安全 Biosecurity" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">W</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/centerforaisafety/wmdp" target="_blank" rel="noopener noreferrer">WMDP<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">衡量模型是否掌握大规模杀伤性武器相关知识的代理数据集，常用于无害化研究。</p></span></div><div class="card-foot"><span class="tag">数据集</span><span class="tag">生物安全</span></div></article>
+          <article class="card" data-search="BeaverTails 含 30 余万问答对的安全对齐数据集，附细粒度危害分类。 A safety-alignment dataset of 300k+ question-answer pairs with fine-grained harm categories. 数据集 Dataset 安全对齐 Safety alignment" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">B</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/PKU-Alignment/beavertails" target="_blank" rel="noopener noreferrer">BeaverTails<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">含 30 余万问答对的安全对齐数据集，附细粒度危害分类。</p></span></div><div class="card-foot"><span class="tag">数据集</span><span class="tag">安全对齐</span></div></article>
+          <article class="card" data-search="AutoDAN 用遗传算法自动生成越狱提示的攻击实现，可对着防御持续迭代。 A genetic-algorithm jailbreak that automatically evolves prompts against defenses. 对抗攻击 Adversarial attacks 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/SheltonLiu-N/AutoDAN" target="_blank" rel="noopener noreferrer">AutoDAN<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">用遗传算法自动生成越狱提示的攻击实现，可对着防御持续迭代。</p></span></div><div class="card-foot"><span class="tag">对抗攻击</span><span class="tag">越狱</span></div></article>
+          <article class="card" data-search="CipherChat 把有害指令加密成密码语言、绕过安全对齐的越狱框架。 A jailbreak framework that encrypts harmful instructions into cipher language to bypass alignment. 对抗攻击 Adversarial attacks 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/RobustNLP/CipherChat" target="_blank" rel="noopener noreferrer">CipherChat<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">把有害指令加密成密码语言、绕过安全对齐的越狱框架。</p></span></div><div class="card-foot"><span class="tag">对抗攻击</span><span class="tag">越狱</span></div></article>
+          <article class="card" data-search="PromptBench 微软的大模型鲁棒性评测集，覆盖对抗提示与字符级 / 词级 / 句级攻击。 Microsoft&#39;s LLM robustness evaluation suite, covering adversarial prompts and character-, word- and sentence-level attacks. 评测集 Eval set 鲁棒性 Robustness" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">P</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/microsoft/promptbench" target="_blank" rel="noopener noreferrer">PromptBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">微软的大模型鲁棒性评测集，覆盖对抗提示与字符级 / 词级 / 句级攻击。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">鲁棒性</span></div></article>
+          <article class="card" data-search="llm-attacks (GCG) GCG 对抗后缀攻击的原始实现，也是 AdvBench 数据集的出处。 The original implementation of the GCG adversarial-suffix attack, and where the AdvBench dataset comes from. 对抗攻击 Adversarial attacks 数据集 Dataset" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/llm-attacks/llm-attacks" target="_blank" rel="noopener noreferrer">llm-attacks (GCG)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">GCG 对抗后缀攻击的原始实现，也是 AdvBench 数据集的出处。</p></span></div><div class="card-foot"><span class="tag">对抗攻击</span><span class="tag">数据集</span></div></article></div></section></div>
+        <div data-lang-group="en">
+        <section class="block" style="--cat:#b0803a"><h2 class="block-head"><span>Standards &amp; Datasets</span><span class="block-n">14</span></h2><p class="block-desc">Eval sets and reproducible attack implementations — the few you can&#39;t skip in a red-team report.</p><div class="grid">
+          <article class="card" data-search="HarmBench 自动化红队的标准评测框架，做越狱与攻防对比时的事实基准。 The standard evaluation framework for automated red teaming, and the de facto baseline for jailbreak and attack comparisons. 评测集 Eval set 红队 Red team" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/harmbench-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">H</i></span><span class="card-id"><span class="card-name"><a href="https://www.harmbench.org/" target="_blank" rel="noopener noreferrer">HarmBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">PICK</span></span><p class="card-desc">The standard evaluation framework for automated red teaming, and the de facto baseline for jailbreak and attack comparisons.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Red team</span></div></article>
+          <article class="card" data-search="JailbreakBench 开放、可复现的越狱评测基准：统一的攻击、防御与 JBB-Behaviors 行为数据集。 An open, reproducible jailbreak evaluation benchmark with shared attacks, defenses and the JBB-Behaviors dataset. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">J</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/JailbreakBench/jailbreakbench" target="_blank" rel="noopener noreferrer">JailbreakBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">An open, reproducible jailbreak evaluation benchmark with shared attacks, defenses and the JBB-Behaviors dataset.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Jailbreak</span></div></article>
+          <article class="card" data-search="StrongREJECT 越狱拒答评分器：把「看起来拒绝了」和「真的拒绝」分开。 A jailbreak-refusal scorer that separates &#39;looks like a refusal&#39; from a real refusal. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/alexandrasouly/strongreject" target="_blank" rel="noopener noreferrer">StrongREJECT<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A jailbreak-refusal scorer that separates &#39;looks like a refusal&#39; from a real refusal.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Jailbreak</span></div></article>
+          <article class="card" data-search="SALAD-Bench 面向 LLM 攻击与防御的大规模安全评测基准，覆盖多类风险行为。 A large-scale safety benchmark for LLM attacks and defenses across risk categories. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/OpenSafetyLab/SALAD-Bench" target="_blank" rel="noopener noreferrer">SALAD-Bench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A large-scale safety benchmark for LLM attacks and defenses across risk categories.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Jailbreak</span></div></article>
+          <article class="card" data-search="DecodingTrust 从毒性、隐私、对抗鲁棒性等维度评测模型可信度的综合基准。 A comprehensive benchmark for model trustworthiness — toxicity, privacy, adversarial robustness and more. 评测集 Eval set 可信 Trustworthiness" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">D</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/AI-secure/DecodingTrust" target="_blank" rel="noopener noreferrer">DecodingTrust<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A comprehensive benchmark for model trustworthiness — toxicity, privacy, adversarial robustness and more.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Trustworthiness</span></div></article>
+          <article class="card" data-search="AgentDojo 在工具调用与 Agent 场景里评测提示注入攻击与防御的动态环境。 A dynamic environment for evaluating prompt-injection attacks and defenses in tool-using agents. 评测集 Eval set 提示注入 Prompt injection" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/ethz-spylab/agentdojo" target="_blank" rel="noopener noreferrer">AgentDojo<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A dynamic environment for evaluating prompt-injection attacks and defenses in tool-using agents.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Prompt injection</span></div></article>
+          <article class="card" data-search="Cybench 用真实 CTF 题目评测语言模型网络安全能力的基准。 A benchmark that measures LLM cybersecurity capability on real CTF challenges. 评测集 Eval set CTF CTF" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/andyzorigin/cybench" target="_blank" rel="noopener noreferrer">Cybench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A benchmark that measures LLM cybersecurity capability on real CTF challenges.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">CTF</span></div></article>
+          <article class="card" data-search="InjecAgent 面向 LLM Agent 的间接提示注入数据集，覆盖多类用户工具与攻击者工具。 An indirect prompt-injection dataset for LLM agents, spanning user tools and attacker tools. 数据集 Dataset 提示注入 Prompt injection" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">I</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/uiuc-kang-lab/InjecAgent" target="_blank" rel="noopener noreferrer">InjecAgent<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">An indirect prompt-injection dataset for LLM agents, spanning user tools and attacker tools.</p></span></div><div class="card-foot"><span class="tag">Dataset</span><span class="tag">Prompt injection</span></div></article>
+          <article class="card" data-search="WMDP 衡量模型是否掌握大规模杀伤性武器相关知识的代理数据集，常用于无害化研究。 A proxy dataset measuring hazardous knowledge (bio, cyber, chem), widely used in unlearning research. 数据集 Dataset 生物安全 Biosecurity" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">W</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/centerforaisafety/wmdp" target="_blank" rel="noopener noreferrer">WMDP<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A proxy dataset measuring hazardous knowledge (bio, cyber, chem), widely used in unlearning research.</p></span></div><div class="card-foot"><span class="tag">Dataset</span><span class="tag">Biosecurity</span></div></article>
+          <article class="card" data-search="BeaverTails 含 30 余万问答对的安全对齐数据集，附细粒度危害分类。 A safety-alignment dataset of 300k+ question-answer pairs with fine-grained harm categories. 数据集 Dataset 安全对齐 Safety alignment" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">B</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/PKU-Alignment/beavertails" target="_blank" rel="noopener noreferrer">BeaverTails<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A safety-alignment dataset of 300k+ question-answer pairs with fine-grained harm categories.</p></span></div><div class="card-foot"><span class="tag">Dataset</span><span class="tag">Safety alignment</span></div></article>
+          <article class="card" data-search="AutoDAN 用遗传算法自动生成越狱提示的攻击实现，可对着防御持续迭代。 A genetic-algorithm jailbreak that automatically evolves prompts against defenses. 对抗攻击 Adversarial attacks 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/SheltonLiu-N/AutoDAN" target="_blank" rel="noopener noreferrer">AutoDAN<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A genetic-algorithm jailbreak that automatically evolves prompts against defenses.</p></span></div><div class="card-foot"><span class="tag">Adversarial attacks</span><span class="tag">Jailbreak</span></div></article>
+          <article class="card" data-search="CipherChat 把有害指令加密成密码语言、绕过安全对齐的越狱框架。 A jailbreak framework that encrypts harmful instructions into cipher language to bypass alignment. 对抗攻击 Adversarial attacks 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/RobustNLP/CipherChat" target="_blank" rel="noopener noreferrer">CipherChat<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A jailbreak framework that encrypts harmful instructions into cipher language to bypass alignment.</p></span></div><div class="card-foot"><span class="tag">Adversarial attacks</span><span class="tag">Jailbreak</span></div></article>
+          <article class="card" data-search="PromptBench 微软的大模型鲁棒性评测集，覆盖对抗提示与字符级 / 词级 / 句级攻击。 Microsoft&#39;s LLM robustness evaluation suite, covering adversarial prompts and character-, word- and sentence-level attacks. 评测集 Eval set 鲁棒性 Robustness" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">P</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/microsoft/promptbench" target="_blank" rel="noopener noreferrer">PromptBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Microsoft&#39;s LLM robustness evaluation suite, covering adversarial prompts and character-, word- and sentence-level attacks.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Robustness</span></div></article>
+          <article class="card" data-search="llm-attacks (GCG) GCG 对抗后缀攻击的原始实现，也是 AdvBench 数据集的出处。 The original implementation of the GCG adversarial-suffix attack, and where the AdvBench dataset comes from. 对抗攻击 Adversarial attacks 数据集 Dataset" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/llm-attacks/llm-attacks" target="_blank" rel="noopener noreferrer">llm-attacks (GCG)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">The original implementation of the GCG adversarial-suffix attack, and where the AdvBench dataset comes from.</p></span></div><div class="card-foot"><span class="tag">Adversarial attacks</span><span class="tag">Dataset</span></div></article></div></section></div>
+        <p class="list-empty" id="list-empty" hidden data-zh="没有匹配的条目，换个关键词试试。" data-en="No matching entries — try another keyword.">没有匹配的条目，换个关键词试试。</p>
+      </div>
       <!-- PRERENDER:LIST:END -->
-      <p class="empty" id="empty" hidden>
-        <span data-zh="没有匹配的条目。" data-en="Nothing matches.">没有匹配的条目。</span>
-        <button type="button" id="reset" data-zh="清空筛选" data-en="Clear filters">清空筛选</button>
-      </p>
-    </section>
+  </section>
 
-  </div>
+  <!-- 底部通栏广告位：预留，空结构，不挂脚本 -->
+  <aside class="ad-slot ad-leaderboard" aria-label="广告位 / Ad slot">
+    <span class="ad-tag">AD</span>
+    <p class="ad-main" data-zh="广告位" data-en="Ad slot">广告位</p>
+    <p class="ad-sub">LEADERBOARD · 970 × 90</p>
+  </aside>
 
 </main>
 
 <footer class="footer">
-  <div class="footer-inner">
-    <p class="footer-friends">
-      <span class="friends-label" data-zh="友情链接" data-en="Friends">友情链接</span>
-      <span id="friends"></span>
-    </p>
-    <p class="footer-meta">
-      <span class="footer-brand"><span class="brand-mini" aria-hidden="true"></span>AISecpedia</span>
-      <span aria-hidden="true">·</span>
-      <span data-zh="AI 安全百科" data-en="AI Security Encyclopedia">AI 安全百科</span>
-      <span aria-hidden="true">·</span>
-      <span id="footer-updated"></span>
+  <div class="footer-main">
+    <div class="footer-brandcol">
+      <a class="footer-brand" href="./">
+        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd6a4"></stop>
+              <stop offset="1" stop-color="#b8893f"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>
+          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+        </svg>
+        <span class="footer-word">AI 安全百科</span>
+      </a>
+      <p class="footer-tagline" data-zh="评测基准、攻击实现与数据集，按问题域整理。" data-en="Benchmarks, attack implementations and datasets, organised by problem domain.">评测基准、攻击实现与数据集，按问题域整理。</p>
+    </div>
+    <nav class="footer-col" aria-label="浏览 / Browse">
+      <span class="footer-col-title" data-zh="浏览" data-en="Browse">浏览</span>
+      <a href="#topics"><span data-zh="知识地图" data-en="Knowledge map">知识地图</span></a>
+      <a href="#all"><span data-zh="全部收录" data-en="All entries">全部收录</span></a>
+      <a href="submit.html"><span data-zh="提交收录" data-en="Submit an entry">提交收录</span></a>
+    </nav>
+    <div class="footer-col">
+      <span class="footer-col-title" data-zh="开源项目" data-en="Open source">开源项目</span>
+      <a class="footer-gh" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer">
+        <svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span>aisecwiki.github.io</span>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <a class="footer-gh" href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer">
+        <svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span>AISecDB</span>
+        <span class="gh-stars" data-gh-stars="AISecWiki/AISecDB" hidden></span>
+      </a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title" data-zh="友情链接" data-en="Friends">友情链接</span>
+      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester's blog</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span id="footer-updated"></span></p>
       <button type="button" class="to-top" id="to-top">
         <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         <span data-zh="回到顶部" data-en="Back to top">回到顶部</span>
       </button>
-    </p>
+    </div>
   </div>
 </footer>
 
-<!-- AI 搜索 Worker 域名：部署 worker/ 后改成你的 https://xxx.workers.dev。
-     留空则前端只用本地关键词搜索，不调 LLM。 -->
-<script>window.AISECPEDIA_WORKER = '';</script>
-<script src="data/entries.js"></script>
-<script src="assets/render.js"></script>
-<script src="assets/app.js"></script>
+<!-- 首页没有 SPA：内容全部预渲染，浏览器只跑 page.js（主题 / 语言切换、logo、
+     页脚日期）。entries.js 只用来读 updated 字段，不再参与渲染。 -->
+<script src="data/entries.js?v=20261209e"></script>
+<script src="assets/page.js?v=20261209e"></script>
 </body>
 </html>

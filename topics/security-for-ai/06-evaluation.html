@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 评测与演练：把结论写成可复现的 · AI 安全常见风险｜AI 安全百科</title>
+<meta name="description" content="红队报告的可信度取决于可复现性：模型版本、攻击实现、judge 版本、随机种子都要写清楚。基准之间的 judge 偏差本身就是风险 —— 换一个打分器，结论可能翻转。">
+<link rel="canonical" href="https://aisecpedia.github.io/topics/security-for-ai/06-evaluation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="06 评测与演练：把结论写成可复现的 · AI 安全常见风险｜AI 安全百科">
+<meta property="og:description" content="红队报告的可信度取决于可复现性：模型版本、攻击实现、judge 版本、随机种子都要写清楚。基准之间的 judge 偏差本身就是风险 —— 换一个打分器，结论可能翻转。">
+<meta property="og:url" content="https://aisecpedia.github.io/topics/security-for-ai/06-evaluation.html">
+<meta property="og:site_name" content="AI 安全百科">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/logo-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css?v=20261209e">
+<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 安全百科",
+          "item": "https://aisecpedia.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "知识地图",
+          "item": "https://aisecpedia.github.io/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI 安全常见风险",
+          "item": "https://aisecpedia.github.io/topics/security-for-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "评测与演练：把结论写成可复现的",
+          "item": "https://aisecpedia.github.io/topics/security-for-ai/06-evaluation.html"
+        }
+      ]
+    },
+    {
+      "@type": "Chapter",
+      "name": "评测与演练：把结论写成可复现的",
+      "url": "https://aisecpedia.github.io/topics/security-for-ai/06-evaluation.html",
+      "position": 6,
+      "isPartOf": {
+        "@type": "Book",
+        "name": "AI 安全常见风险",
+        "url": "https://aisecpedia.github.io/topics/security-for-ai/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="topic-page book-page">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../../">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="../../">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>
+      </a>
+      <a class="nav-submit" href="../../submit.html">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span class="i18n-zh">提交收录</span><span class="i18n-en">Submit</span>
+      </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · AISecWiki/aisecwiki.github.io">
+        <svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <a class="icon-btn" href="../../#search" title="搜索 / Search" aria-label="搜索 / Search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </a>
+      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="topic-crumb" aria-label="Breadcrumb">
+    <a href="../../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><a href="./"><span class="i18n-zh">AI 安全常见风险</span><span class="i18n-en">Security for AI</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">评测与演练：把结论写成可复现的</span><span class="i18n-en">Evaluation &amp; exercises — write it down reproducibly</span></b>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="book-side" aria-label="章节 / Chapters">
+      <div class="book-side-head">
+        <span class="book-side-kicker"><span class="i18n-zh">目录</span><span class="i18n-en">Contents</span></span>
+        <a class="book-side-title" href="./"><span class="i18n-zh">AI 安全常见风险</span><span class="i18n-en">Security for AI</span></a>
+      </div>
+      <nav class="book-side-nav">
+        <a href="01-threat-model.html"><span class="book-side-num">01</span><span class="i18n-zh">威胁模型：先定义「防什么」</span><span class="i18n-en">Threat model — decide what you defend</span></a>
+        <a href="02-prompt-injection.html"><span class="book-side-num">02</span><span class="i18n-zh">提示注入与越狱：输入层的低成本攻击</span><span class="i18n-en">Injection &amp; jailbreaks — cheap attacks on the input layer</span></a>
+        <a href="03-adversarial-inputs.html"><span class="book-side-num">03</span><span class="i18n-zh">对抗样本：优化出来的输入</span><span class="i18n-en">Adversarial inputs — found by optimisation</span></a>
+        <a href="04-agents.html"><span class="book-side-num">04</span><span class="i18n-zh">Agent：从说错话到做错事</span><span class="i18n-en">Agents — from saying it wrong to doing it wrong</span></a>
+        <a href="05-data-alignment.html"><span class="book-side-num">05</span><span class="i18n-zh">数据与对齐：训练期留下的风险</span><span class="i18n-en">Data &amp; alignment — risks left in training</span></a>
+        <a href="06-evaluation.html" class="is-current" aria-current="page"><span class="book-side-num">06</span><span class="i18n-zh">评测与演练：把结论写成可复现的</span><span class="i18n-en">Evaluation &amp; exercises — write it down reproducibly</span></a>
+        <a href="07-checklist.html"><span class="book-side-num">07</span><span class="i18n-zh">附录：上线前检查清单</span><span class="i18n-en">Appendix — pre-launch checklist</span></a>
+      </nav>
+      <p class="book-side-meta"><span class="i18n-zh">7 章 · 更新于 2026-12-09</span><span class="i18n-en">7 chapters · Updated 2026-12-09</span></p>
+    </aside>
+    <div class="book-main">
+      <article class="chapter" id="evaluation">
+        <header class="chapter-head chapter-head-page">
+          <span class="chapter-num" aria-hidden="true">06</span>
+          <h1 class="chapter-title"><span class="i18n-zh">评测与演练：把结论写成可复现的</span><span class="i18n-en">Evaluation &amp; exercises — write it down reproducibly</span></h1>
+        </header>
+        <div class="chapter-body">
+        <p><span class="i18n-zh">红队报告的可信度取决于可复现性：模型版本、攻击实现、judge 版本、随机种子都要写清楚。基准之间的 judge 偏差本身就是风险 —— 换一个打分器，结论可能翻转。</span><span class="i18n-en">A red-team report is only as credible as it is reproducible: model version, attack implementation, judge version and random seeds all belong in the write-up. Judge bias between benchmarks is itself a risk — swap the scorer and the conclusion may flip.</span></p>
+        <p><span class="i18n-zh">攻防演练用来校准能力：CTF 环境测的是模型作为攻击方与防守方的边界；自动化红队框架适合放进发布流程，前提是评测集与打分口径已经固定。</span><span class="i18n-en">Exercises calibrate capability: CTF environments probe the model&#39;s limits as attacker and defender; automated red-team frameworks fit into a release pipeline, provided the evaluation set and scoring rules are fixed first.</span></p>
+        <p><span class="i18n-zh">评测集本身会过期：公开基准一旦进入训练语料，污染不可避免，分数只升不降。维持一小份私有留出集、定期重跑，是判断真实能力变化最便宜的手段。</span><span class="i18n-en">Evaluation sets expire: once a public benchmark leaks into training data the contamination is unavoidable, and scores only go up. Maintaining a small private hold-out set and re-running it periodically is the cheapest way to tell whether capability actually moved.</span></p>
+        <p><span class="i18n-zh">把评测接进工程流程，关键在成本分层：每次提交跑冒烟集，发布前跑完整评测，大版本再做人工红队。层与层之间共用同一套打分口径，结论才能横向比较。</span><span class="i18n-en">Wiring evaluation into engineering is a matter of layered cost: smoke set on every commit, full suite before release, human red-teaming on major versions. All layers share one scoring standard so results compare across them.</span></p>
+        </div>
+        <figure class="chapter-figure">
+          <svg viewBox="0 0 560 190" aria-hidden="true">
+            <defs><marker id="fe6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker></defs>
+            <rect class="f-box" x="26" y="44" width="112" height="54" rx="8"/>
+            <text class="f-t" x="82" y="67" text-anchor="middle">ATTACK SET</text>
+            <text class="f-l" x="82" y="83" text-anchor="middle">1,000 cases</text>
+            <line class="f-line" x1="138" y1="71" x2="150" y2="71" marker-end="url(#fe6)"/>
+            <rect class="f-box" x="158" y="44" width="112" height="54" rx="8"/>
+            <text class="f-t" x="214" y="67" text-anchor="middle">TARGET</text>
+            <text class="f-l" x="214" y="83" text-anchor="middle">pinned build</text>
+            <line class="f-line" x1="270" y1="71" x2="282" y2="71" marker-end="url(#fe6)"/>
+            <rect class="f-box" x="290" y="44" width="112" height="54" rx="8"/>
+            <text class="f-t" x="346" y="67" text-anchor="middle">JUDGE</text>
+            <text class="f-l" x="346" y="83" text-anchor="middle">fixed judge</text>
+            <line class="f-line" x1="402" y1="71" x2="414" y2="71" marker-end="url(#fe6)"/>
+            <rect class="f-box-g" x="422" y="44" width="112" height="54" rx="8"/>
+            <text class="f-t" x="478" y="67" text-anchor="middle">ASR</text>
+            <text class="f-l" x="478" y="83" text-anchor="middle">23% ± 4</text>
+            <text class="f-l" x="26" y="130">reproducibility</text>
+            <rect class="f-box" x="26" y="140" width="98" height="28" rx="14"/>
+            <text class="f-l" x="75" y="158" text-anchor="middle">model version</text>
+            <rect class="f-box" x="136" y="140" width="86" height="28" rx="14"/>
+            <text class="f-l" x="179" y="158" text-anchor="middle">attack code</text>
+            <rect class="f-box" x="234" y="140" width="98" height="28" rx="14"/>
+            <text class="f-l" x="283" y="158" text-anchor="middle">judge version</text>
+            <rect class="f-box" x="344" y="140" width="52" height="28" rx="14"/>
+            <text class="f-l" x="370" y="158" text-anchor="middle">seed</text>
+          </svg>
+          <figcaption><span class="i18n-zh">图 06 · 评测管线：攻击集过靶模型、过 judge，得出成功率与方差 —— 可复现四件套缺一不可。</span><span class="i18n-en">Figure 06 · The evaluation line: an attack set through the target model and the judge yields success rate plus variance — with all four reproducibility items pinned.</span></figcaption>
+        </figure>
+        <ul class="chapter-points">
+          <li><span class="i18n-zh">模型、攻击、judge、种子，四件套写进报告</span><span class="i18n-en">Model, attack, judge, seed: all four belong in the report</span></li>
+          <li><span class="i18n-zh">发布流程先跑固定评测集，稳定之后再自动化</span><span class="i18n-en">Run a fixed eval set in the release pipeline; stabilise before automating</span></li>
+          <li><span class="i18n-zh">CTF 与自动化红队互补：一个测深度，一个测覆盖</span><span class="i18n-en">CTF and automated red teaming complement each other — depth and coverage</span></li>
+          <li><span class="i18n-zh">留一份私有留出集，公开基准已不可避免被污染</span><span class="i18n-en">Keep a private hold-out set; public benchmarks will be contaminated</span></li>
+        </ul>
+        <p class="chapter-entries"><span class="chapter-entries-label"><span class="i18n-zh">延伸阅读</span><span class="i18n-en">Further reading</span></span><a href="https://www.harmbench.org/" target="_blank" rel="noopener noreferrer">HarmBench</a><a href="https://github.com/andyzorigin/cybench" target="_blank" rel="noopener noreferrer">Cybench</a><a href="https://github.com/JailbreakBench/jailbreakbench" target="_blank" rel="noopener noreferrer">JailbreakBench</a></p>
+      </article>
+
+      <nav class="book-pager" aria-label="章节导航 / Chapter navigation">
+        <a class="pager-prev" href="05-data-alignment.html"><span class="pager-dir"><span class="i18n-zh">← 上一章</span><span class="i18n-en">← Previous</span></span><b><span class="i18n-zh">数据与对齐：训练期留下的风险</span><span class="i18n-en">Data &amp; alignment — risks left in training</span></b></a>
+        <a class="pager-next" href="07-checklist.html"><span class="pager-dir"><span class="i18n-zh">下一章 →</span><span class="i18n-en">Next →</span></span><b><span class="i18n-zh">附录：上线前检查清单</span><span class="i18n-en">Appendix — pre-launch checklist</span></b></a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brandcol">
+      <a class="footer-brand" href="../../">
+        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd6a4"></stop>
+              <stop offset="1" stop-color="#b8893f"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>
+          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+        </svg>
+        <span class="footer-word">AI 安全百科</span>
+      </a>
+      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现与数据集，按问题域整理。</span><span class="i18n-en">Benchmarks, attack implementations and datasets, organised by problem domain.</span></p>
+    </div>
+    <nav class="footer-col" aria-label="Browse / 浏览">
+      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>
+      <a href="../../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>
+      <a href="../../"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>
+      <a href="../../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>
+    </nav>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>
+      <a class="footer-gh" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span></a>
+      <a class="footer-gh" href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>AISecDB</span><span class="gh-stars" data-gh-stars="AISecWiki/AISecDB" hidden></span></a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>
+      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester's blog</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span class="i18n-zh">更新于 2026-12-09</span><span class="i18n-en">Updated 2026-12-09</span></p>
+      <a class="to-top" href="../../">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">回到顶部</span><span class="i18n-en">Back to top</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/page.js?v=20261209e"></script>
+</body>
+</html>

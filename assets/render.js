@@ -1,14 +1,12 @@
-/* AISecpedia 渲染层：数据 → HTML 字符串，全程不碰 DOM。
+/* 渲染层：数据 → HTML 字符串，全程不碰 DOM。
  *
- * 浏览器里的 app.js 和 node 里的 scripts/gen-static.js 共用这一份，而且是必须共用：
- * 预渲染进 index.html 的静态卡片是给不执行 JS 的爬虫（百度、GPTBot、ClaudeBot）看的，
- * 用户打开页面后 app.js 会立刻用同一批函数重画 #list。两边 markup 差一个字符，
- * 加载时就闪一下，而且爬虫索引到的和用户看到的不是同一版内容。
+ * 主站已经改成纯静态文档，卡片只在构建期由 scripts/gen-static.js 生成一次，
+ * 浏览器里不再有运行时重绘 —— 这份代码只在 node 里跑。
  *
- * 状态通过 getState() 惰性读取，所以同一个 renderer 实例能跟着语言切换、搜索、
- * 排序变化，不用重建；预渲染脚本传一个固定状态就行。
+ * 状态通过 getState() 惰性读取，生成脚本传一个固定状态（中文 / 推荐排序）就行；
+ * 主题页会再传一次 lang=en 的状态生成英文版卡片。
  *
- * 双环境导出：浏览器挂 window.AISECPEDIARender，node 走 module.exports。
+ * 双环境导出保留：node 走 module.exports，浏览器挂 window.AISECPEDIARender。
  */
 (function (root, factory) {
   var api = factory();
@@ -38,7 +36,9 @@
     '威胁矩阵': 'Threat matrix', '知识库': 'Knowledge base', '博客': 'Blog', '框架': 'Framework',
     '大厂': 'Big tech', '合规': 'Compliance', '评测集': 'Eval set', '鲁棒性': 'Robustness',
     '对抗攻击': 'Adversarial attacks', '数据集': 'Dataset', '工具集': 'Tool collection',
-    '索引': 'Index', '漏洞': 'Vulnerabilities', '档案': 'Case files'
+    '索引': 'Index', '漏洞': 'Vulnerabilities', '档案': 'Case files',
+    '越狱': 'Jailbreak', '可信': 'Trustworthiness', 'CTF': 'CTF',
+    '安全对齐': 'Safety alignment', '生物安全': 'Biosecurity'
   };
 
   function create(D, getState) {
@@ -60,22 +60,6 @@
       return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
-    }
-
-    function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-
-    function tokens() {
-      return String(st().q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
-    }
-
-    /* 先按关键词切开再逐段转义，避免在已转义的文本上做替换把 &amp; 拆坏 */
-    function hl(text) {
-      var s = String(text == null ? '' : text);
-      var tk = tokens();
-      if (!tk.length) return esc(s);
-      return s.split(new RegExp('(' + tk.map(reEsc).join('|') + ')', 'ig')).map(function (p, i) {
-        return i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p);
-      }).join('');
     }
 
     function fmtStar(n) {
@@ -102,22 +86,7 @@
         esc(JSON.stringify(list)) + '"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">' + fb + '</i></span>';
     }
 
-    /* ── 筛选与排序 ───────────────────────────────────────── */
-    function matches(e) {
-      var s = st();
-      var sec = s.sec || 'all';
-      if (sec !== 'all' && e.section !== sec) return false;
-      if (s.tag && (e.tags || []).indexOf(s.tag) < 0) return false;
-      var tk = tokens();
-      if (tk.length) {
-        var sec2 = byKey[e.section];
-        var hay = [e.name, e.desc, e.desc_en, (e.tags || []).join(' '), e.region, e.github,
-                   sec2 ? sec2.zh + ' ' + sec2.en : ''].join(' ').toLowerCase();
-        for (var i = 0; i < tk.length; i++) if (hay.indexOf(tk[i]) < 0) return false;
-      }
-      return true;
-    }
-
+    /* ── 排序 ─────────────────────────────────────────────── */
     function sortList(list) {
       var out = list.slice();
       var mode = st().sort || 'default';
@@ -138,28 +107,38 @@
     }
 
     /* ── 渲染 ─────────────────────────────────────────────── */
-    function card(e) {
+    /* 全站是纯静态文档，标签只做展示，不做点击筛选。
+       opts.noSectionId：主题页同一页里 zh/en 两版卡片都在 DOM 里（CSS 二选一显示），
+       省略板块 id 避免重复。 */
+    function card(e, opts) {
+      opts = opts || {};
       var s = byKey[e.section] || {};
       var meta = [];
       if (e.star) meta.push('<span class="card-star" title="GitHub stars">' + ICON.star + ' ' + esc(fmtStar(e.star)) + '</span>');
       if (e.post) meta.push('<a class="card-post" href="' + esc(e.post) + '" target="_blank" rel="noopener noreferrer">' + ICON.doc + ' ' + esc(t('深度长文', 'Deep dive')) + '</a>');
       var tags = (e.tags || []).map(function (g) {
-        return '<button type="button" class="tag" data-tag="' + esc(g) + '">' + esc(tagLabel(g)) + '</button>';
+        return '<span class="tag">' + esc(tagLabel(g)) + '</span>';
       }).join('');
 
-      return '<article class="card" style="--cat:' + esc(s.color || 'var(--accent)') + '">' +
+      /* data-search：中英双语的检索文本，由 page.js 的顶栏搜索在浏览器里
+         过滤用。两种语言版本卡片带的是同一份文本，切换语言不影响命中。 */
+      var hay = [e.name, e.desc || '', e.desc_en || ''].concat((e.tags || []).map(function (g) {
+        return g + ' ' + (TAG_EN[g] || '');
+      })).join(' ');
+
+      return '<article class="card" data-search="' + esc(hay) + '" style="--cat:' + esc(s.color || 'var(--accent)') + '">' +
         '<div class="card-top">' +
           markHtml(e, 'card-mark') +
           '<span class="card-id">' +
             '<span class="card-name">' +
-              '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + hl(e.name) +
+              '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.name) +
                 '<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">' +
                 '<path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
               '</a>' +
               (e.status === 'featured' ? '<span class="badge-featured">' + esc(t('推荐', 'PICK')) + '</span>' : '') +
               (e.region ? '<span class="card-region">' + esc(e.region) + '</span>' : '') +
             '</span>' +
-            '<p class="card-desc">' + hl(desc(e)) + '</p>' +
+            '<p class="card-desc">' + esc(desc(e)) + '</p>' +
           '</span>' +
         '</div>' +
         ((tags || meta.length) ? '<div class="card-foot">' + tags + (meta.length ? '<span class="card-meta">' + meta.join('') + '</span>' : '') + '</div>' : '') +
@@ -169,7 +148,8 @@
     /* #list 的内容：按板块分组、组内排序。抽出来是为了让预渲染脚本能生成
        和浏览器逐字节一致的那一版（默认状态：中文 / 全部板块 / 推荐排序 / 无搜索词）。
        返回 shown 是给 #empty 的显隐用的。 */
-    function blocksHtml(hit) {
+    function blocksHtml(hit, opts) {
+      opts = opts || {};
       var html = '';
       var shown = 0;
       var sec = st().sec || 'all';
@@ -183,10 +163,11 @@
           ? '<h2 class="block-head"><span>' + esc(isEn() ? s.en : s.zh) + '</span>' +
             '<span class="block-n">' + list.length + '</span></h2>'
           : '';
-        html += '<section class="block" id="sec-' + esc(s.key) + '" style="--cat:' + esc(s.color || '') + '">' +
+        html += '<section class="block"' + (opts.noSectionId ? '' : ' id="sec-' + esc(s.key) + '"') +
+          ' style="--cat:' + esc(s.color || '') + '">' +
           head +
           (blurb ? '<p class="block-desc">' + esc(blurb) + '</p>' : '') +
-          '<div class="grid">' + list.map(card).join('') + '</div>' +
+          '<div class="grid">' + list.map(function (e) { return card(e, opts); }).join('') + '</div>' +
         '</section>';
       });
       return { html: html, shown: shown };
@@ -194,8 +175,8 @@
 
     return {
       SECS: SECS, byKey: byKey, ALL: ALL,
-      esc: esc, hl: hl, t: t, desc: desc, fmtStar: fmtStar, tagLabel: tagLabel,
-      markHtml: markHtml, matches: matches, sortList: sortList,
+      esc: esc, t: t, desc: desc, fmtStar: fmtStar, tagLabel: tagLabel,
+      markHtml: markHtml, sortList: sortList,
       card: card, blocksHtml: blocksHtml
     };
   }

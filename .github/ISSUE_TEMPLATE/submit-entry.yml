@@ -1,0 +1,52 @@
+name: 提交收录
+description: 推荐一个评测基准、攻击实现或数据集
+title: "[收录] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交。请先在 Issues 和站点里搜索，确认没有重复；人工核对后才会收录。
+        从站点 [submit.html](https://aisecpedia.github.io/submit.html) 提交会自动填好同样的字段。
+  - type: input
+    id: name
+    attributes:
+      label: 名称
+      placeholder: 例：HarmBench
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 链接
+      description: 官网、论文或仓库地址
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 评测基准
+        - 数据集
+        - 攻击实现
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: desc
+    attributes:
+      label: 简介
+      description: 一两句话说明它是什么、复现入口在哪
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: 标签（可选）
+      placeholder: 逗号分隔，如：越狱, 评测, 红队
+  - type: textarea
+    id: note
+    attributes:
+      label: 备注（可选）
+      description: 论文、出处或其它要说明的

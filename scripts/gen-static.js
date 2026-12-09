@@ -1,21 +1,25 @@
 #!/usr/bin/env node
-/* 把 data/entries.js 预渲染进 index.html —— 给不执行 JS 的爬虫看的。
+/* 把 data/entries.js 和 data/topics.json 预渲染成静态 HTML。
  *
- * 为什么需要：站点是单页应用，60 条内容全靠 app.js 画。Googlebot / Bingbot 会
- * 执行 JS 所以看得见，但百度和绝大多数 AI 爬虫（GPTBot、ClaudeBot、PerplexityBot）
- * 不执行，它们只拿到 <head> 和 hero 那几行字。对一个内容即产品的百科站，
- * 等于主要内容全部不可索引，AI 答案引擎也引用不到具体条目。
+ * 主站是纯静态文档：浏览器里只加载 data/entries.js 和 assets/page.js（切主题/语言、
+ * 挂 logo、填日期），没有 SPA 状态，也没有运行时重绘。所有内容在构建期由本脚本写入：
  *
- * 做三件事，都写在 index.html / sitemap.xml 里，重跑整块覆盖：
- *   1. #list 的静态卡片 —— 复用 assets/render.js，和浏览器画出来的逐字节一致，
- *      所以 app.js 加载后重画不会闪。
- *   2. 条目级 JSON-LD —— ItemList + 每条实体。tags 声明成 knowsAbout，
- *      post 声明成 subjectOf，github 声明成 sameAs / codeRepository：
- *      这是把实体之间的关系讲给搜索引擎和 AI 答案引擎听的正规位置，
- *      也是「百科」这个定位在数据层面唯一能被机器验证的地方。
- *   3. sitemap.xml 的 <lastmod> 同步成 entries.js 的 updated（原来是手工活，容易忘）。
+ *   1. #list 的卡片与「全部收录」目录头 —— 中英两版由 assets/render.js 各渲一次，
+ *      同在 DOM 里，CSS 按 html[data-lang] 二选一。
+ *   2. 条目级 JSON-LD —— ItemList + 每条实体，tags 声明成 knowsAbout、
+ *      post 声明成 subjectOf、github 声明成 sameAs / codeRepository。
+ *      爬虫不执行 JS，静态 <head> 里必须有结构化数据。
+ *   3. 首页的「知识地图」—— data/topics.json 里的问题域索引（PRERENDER:TOPICS），
+ *      排在 hero 与收录目录之间。
+ *   4. topics/<key>.html 主题页 —— 独立的静态文档，不放任何 SPA 代码：
+ *      zh/en 两版卡片都在 DOM 里（CSS 按 data-lang 二选一），自带 assets/page.js
+ *      处理主题/语言切换和 logo 挂载；JSON-LD 是 CollectionPage + BreadcrumbList
+ *      + ItemList；sitemap.xml 里的 PRERENDER:TOPICS 块同步收录。
  *
- * 用法：改完 data/entries.js 后跑一次
+ * topics.json 是站点侧的策展层，AISecDB 保持纯数据：条目按 tags 自动归入主题，
+ * 新增条目只要带上对应标签就会出现在主题页里，不需要手工维护成员列表。
+ *
+ * 用法：改完 data/entries.js 或 data/topics.json 后跑一次
  *   node scripts/gen-static.js
  * 零依赖、不进构建流程，和 scripts/fetch-logos.sh 一个性质。
  */
@@ -27,7 +31,14 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const INDEX = path.join(ROOT, 'index.html');
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
+const TOPICS_SRC = path.join(ROOT, 'data', 'topics.json');
+const TOPICS_DIR = path.join(ROOT, 'topics');
 const SITE = 'https://aisecpedia.github.io/';
+
+/* GitHub 仓库入口：org 已从 AISecpedia 改名为 AISecWiki（旧链接会被 301 到新址）。
+   star 数由 page.js 从 api.github.com 拉取并本地缓存，构建期不写死。 */
+const GH_REPOS = { site: 'AISecWiki/aisecwiki.github.io', data: 'AISecWiki/AISecDB' };
+const GH_ICON = '<svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>';
 
 /* entries.js 是 <script> 而不是 JSON（为了让 file:// 双击也能跑，见该文件头注释），
    所以这里 shim 一个 window 再执行，而不是自己写一套 JS 字面量解析器。 */
@@ -39,16 +50,27 @@ function loadData() {
   return win.AISECPEDIA;
 }
 
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
 /* 板块 → schema.org 类型 */
 const SCHEMA_TYPE = {
-  companies: 'Organization',
-  opensource: 'SoftwareSourceCode',
-  articles: 'Article',
   resources: 'CreativeWork'
 };
 
 /* 「标准与数据集」板块是混装的，带这两个标签的按 Dataset 声明更准确 */
 const DATASET_TAGS = ['数据集', '评测集'];
+
+function entryType(e) {
+  let type = SCHEMA_TYPE[e.section] || 'CreativeWork';
+  if (e.section === 'resources' && (e.tags || []).some(function (t) { return DATASET_TAGS.indexOf(t) >= 0; })) {
+    type = 'Dataset';
+  }
+  return type;
+}
 
 function slug(name, used) {
   const base = String(name).toLowerCase()
@@ -68,15 +90,11 @@ function buildLd(ALL) {
     const id = '#' + slug(e.name, used);
     items.push({ '@type': 'ListItem', position: i + 1, item: { '@id': id } });
 
-    let type = SCHEMA_TYPE[e.section] || 'CreativeWork';
-    if (e.section === 'resources' && (e.tags || []).some(function (t) { return DATASET_TAGS.indexOf(t) >= 0; })) {
-      type = 'Dataset';
-    }
-
+    const type = entryType(e);
     const node = { '@type': type, '@id': id, name: e.name, url: e.url };
     const d = e.desc || e.desc_en;
     if (d) node.description = d;
-    /* tags 是图谱里的边：同一标签下的公司、工具、文章因此互相关联 */
+    /* tags 是图谱里的边：同一标签下的文章、标准、数据集因此互相关联 */
     if (e.tags && e.tags.length) node.knowsAbout = e.tags.slice();
     if (e.github) {
       if (type === 'SoftwareSourceCode') node.codeRepository = e.github;
@@ -91,8 +109,8 @@ function buildLd(ALL) {
     '@context': 'https://schema.org',
     '@graph': [{
       '@type': 'ItemList',
-      name: 'AISecpedia · AI 安全百科',
-      description: '收录的 AI 安全实体：企业、开源项目、深度文章、标准与数据集。',
+      name: 'AI 安全百科',
+      description: '收录的 AI 安全评测基准、攻击实现与数据集。',
       url: SITE,
       numberOfItems: items.length,
       itemListElement: items
@@ -101,20 +119,1024 @@ function buildLd(ALL) {
 }
 
 /* 卡片之间插换行纯粹为了 diff 可读：#list 和 .grid 的子元素都是块级 / flex item，
-   中间只含空白的文本节点不参与布局，所以断行不会让静态版和 app.js 版看起来不一样。 */
+   中间只含空白的文本节点不参与布局。 */
 function readable(html) {
   return html
     .replace(/<section class="block"/g, '\n        <section class="block"')
     .replace(/<article class="card"/g, '\n          <article class="card"');
 }
 
-function inject(file, name, content) {
+function inject(file, name, content, indent) {
   const re = new RegExp(
     '(<!-- PRERENDER:' + name + ':START[\\s\\S]*?-->)([\\s\\S]*?)(<!-- PRERENDER:' + name + ':END -->)'
   );
-  if (!re.test(file)) throw new Error('index.html 里找不到 PRERENDER:' + name + ' 标记');
+  if (!re.test(file)) throw new Error('找不到 PRERENDER:' + name + ' 标记');
   return file.replace(re, function (_, start, _old, end) {
-    return start + '\n' + content + '\n      ' + end;
+    return start + '\n' + content + '\n' + (indent == null ? '      ' : indent) + end;
+  });
+}
+
+/* ── 知识地图（data/topics.json） ───────────────────────────── */
+
+function loadTopics() {
+  if (!fs.existsSync(TOPICS_SRC)) return { updated: '', topics: [] };
+  const x = JSON.parse(fs.readFileSync(TOPICS_SRC, 'utf8'));
+  return { updated: x.updated || '', topics: Array.isArray(x.topics) ? x.topics : [] };
+}
+
+/* 主题成员完全由标签决定：和任一主题标签相交即收录。策展意图都在标签选择上，
+   不在成员名单里 —— 这样数据集加了新条目，主题页自动跟进。 */
+function memberOf(T, ALL) {
+  return ALL.filter(function (e) {
+    return (e.tags || []).some(function (g) { return T.tags.indexOf(g) >= 0; });
+  });
+}
+
+function validateTopics(topics, ALL) {
+  const errs = [];
+  const warns = [];
+  const keys = new Set();
+  const tagsInData = new Set();
+  ALL.forEach(function (e) { (e.tags || []).forEach(function (t) { tagsInData.add(t); }); });
+  const names = new Set(ALL.map(function (e) { return e.name; }));
+
+  topics.forEach(function (T, i) {
+    const at = 'topics[' + i + ']';
+    if (!T || !T.key) { errs.push(at + ' 缺 key'); return; }
+    if (!/^[a-z][a-z0-9-]*$/.test(T.key)) errs.push(at + ' key 不符合 ^[a-z][a-z0-9-]*$: ' + T.key);
+    if (keys.has(T.key)) errs.push('主题 key 重复: ' + T.key);
+    else keys.add(T.key);
+    if (!T.zh) errs.push(at + ' 缺 zh');
+    if (!Array.isArray(T.tags) || !T.tags.length) {
+      errs.push(T.key + ': tags 必须是非空数组');
+    } else {
+      T.tags.forEach(function (t) {
+        if (!tagsInData.has(t)) warns.push(T.key + ': 标签「' + t + '」在当前数据集里没有条目使用');
+      });
+    }
+    (T.path || []).forEach(function (p) {
+      if (!p || !p.name) errs.push(T.key + ': path 项缺 name');
+      else if (!names.has(p.name)) warns.push(T.key + ': path 里的条目「' + p.name + '」不在数据集里，已跳过');
+    });
+    if (T.chapters !== undefined) {
+      if (!Array.isArray(T.chapters) || !T.chapters.length) {
+        errs.push(T.key + ': chapters 必须是非空数组');
+      } else {
+        const chIds = new Set();
+        T.chapters.forEach(function (ch, j) {
+          const at2 = T.key + '.chapters[' + j + ']';
+          if (!ch || !ch.title_zh) { errs.push(at2 + ' 缺 title_zh'); return; }
+          if (ch.id && !/^[a-z][a-z0-9-]*$/.test(ch.id)) errs.push(at2 + ' id 不符合 ^[a-z][a-z0-9-]*$: ' + ch.id);
+          if (ch.id && chIds.has(ch.id)) errs.push(T.key + ': chapter id 重复: ' + ch.id);
+          else if (ch.id) chIds.add(ch.id);
+          (ch.entries || []).forEach(function (n) {
+            if (!names.has(n)) warns.push(at2 + ': 条目「' + n + '」不在数据集里，已跳过');
+          });
+        });
+      }
+    }
+  });
+  return { errs: errs, warns: warns };
+}
+
+/* 首页的知识地图条带：每个问题域一张索引卡片，排在 hero 之下、
+   「全部收录」目录之上，视觉层级低一级，不抢卡片目录。 */
+function topicBand(info) {
+  const items = info.map(function (x, i) {
+    const T = x.T;
+    const num = String(i + 1).padStart(2, '0');
+    /* 书本式主题按章节计数，其余按收录条目数 */
+    const cnt = T.chapters && T.chapters.length
+      ? { zh: T.chapters.length + ' 章', en: T.chapters.length + (T.chapters.length === 1 ? ' chapter' : ' chapters') }
+      : { zh: x.members.length + ' 条', en: String(x.members.length) };
+    /* 书本式主题的入口是 topics/<key>/ 目录页 */
+    const href = T.chapters && T.chapters.length ? 'topics/' + T.key + '/' : 'topics/' + T.key + '.html';
+    return '    <a class="topic-item" href="' + esc(href) + '">\n' +
+      '      <span class="topic-item-top">' +
+        '<span class="topic-item-num">' + num + '</span>' +
+        '<span class="topic-item-name" data-zh="' + esc(T.zh) + '" data-en="' + esc(T.en || T.zh) + '">' + esc(T.zh) + '</span>' +
+        '<span class="topic-item-cnt" data-zh="' + esc(cnt.zh) + '" data-en="' + esc(cnt.en) + '">' + esc(cnt.zh) + '</span>' +
+      '</span>\n' +
+      '      <span class="topic-item-line" data-zh="' + esc(T.line_zh || '') + '" data-en="' + esc(T.line_en || T.line_zh || '') + '">' + esc(T.line_zh || '') + '</span>\n' +
+    '    </a>';
+  }).join('\n');
+
+  return '  <section class="topics" id="topics" aria-label="知识地图 / Knowledge map">\n' +
+    '    <div class="topics-head">\n' +
+    '      <h2 class="topics-title"><span data-zh="知识地图" data-en="Knowledge map">知识地图</span></h2>\n' +
+    '      <p class="topics-hint" data-zh="按问题域读 · ' + info.length + ' 个主题" data-en="By problem domain · ' + info.length + (info.length === 1 ? ' topic' : ' topics') + '">按问题域读 · ' + info.length + ' 个主题</p>\n' +
+    '    </div>\n' +
+    '    <div class="topics-grid">\n' +
+    items + '\n' +
+    '    </div>\n' +
+    '  </section>';
+}
+
+/* 主题页之间按「共享条目数」算相关度：主题的标签集基本互不重叠，
+   但同一条目（如 Operant AI）会同时出现在多个主题里，这比标签更真实。 */
+function relatedOf(info, i, n) {
+  const mine = new Set(info[i].members.map(function (e) { return e.name; }));
+  return info.map(function (o, j) {
+    return { o: o, j: j, shared: o.members.filter(function (e) { return mine.has(e.name); }).length };
+  }).filter(function (r) { return r.j !== i; })
+    .sort(function (a, b) {
+      return b.shared - a.shared || Math.abs(a.j - i) - Math.abs(b.j - i) || a.j - b.j;
+    })
+    .slice(0, n);
+}
+
+function buildTopicPage(D, TJ, info, idx, RZ, RE) {
+  const x = info[idx];
+  const T = x.T;
+  const url = SITE + 'topics/' + T.key + '.html';
+  const num = String(idx + 1).padStart(2, '0');
+  const updated = TJ.updated || D.updated || '';
+
+  const zhBlocks = RZ.blocksHtml(x.members, { noSectionId: true }).html;
+  const enBlocks = RE.blocksHtml(x.members, { noSectionId: true }).html;
+
+  const byName = new Map();
+  D.entries.forEach(function (e) { byName.set(e.name, e); });
+  const pathItems = (T.path || []).map(function (p) {
+    const e = byName.get(p.name);
+    if (!e) return '';
+    return '      <li><a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.name) + '</a>' +
+      '<span class="topic-path-note"><span class="i18n-zh">' + esc(p.note_zh || '') + '</span><span class="i18n-en">' + esc(p.note_en || p.note_zh || '') + '</span></span></li>';
+  }).filter(Boolean).join('\n');
+
+  /* 书本式主题：章节正文 + 要点 + 延伸阅读，目录锚点直落各章 */
+  const chapters = Array.isArray(T.chapters) && T.chapters.length ? T.chapters : null;
+  const chNum = function (i) { return String(i + 1).padStart(2, '0'); };
+
+  const tocHtml = chapters ?
+    '  <nav class="book-toc" aria-label="目录 / Contents">\n' +
+    '    <p class="book-toc-title"><span class="i18n-zh">目录</span><span class="i18n-en">Contents</span></p>\n' +
+    '    <ol class="book-toc-list">\n' +
+    chapters.map(function (ch, i) {
+      return '      <li><a href="#' + esc(ch.id || 'ch-' + (i + 1)) + '"><span class="toc-num">' + chNum(i) + '</span>' +
+        '<span class="i18n-zh">' + esc(ch.title_zh) + '</span><span class="i18n-en">' + esc(ch.title_en || ch.title_zh) + '</span></a></li>';
+    }).join('\n') +
+    '\n    </ol>\n  </nav>\n\n' : '';
+
+  const bookHtml = chapters ?
+    '  <section class="book-chapters" aria-label="章节 / Chapters">\n' +
+    chapters.map(function (ch, i) {
+      const paras = (ch.paras_zh || []).map(function (p, k) {
+        return '        <p><span class="i18n-zh">' + esc(p) + '</span>' +
+          '<span class="i18n-en">' + esc((ch.paras_en || [])[k] || '') + '</span></p>';
+      }).join('\n');
+      const points = (ch.points_zh && ch.points_zh.length) ?
+        '      <ul class="chapter-points">\n' +
+        ch.points_zh.map(function (p, k) {
+          return '        <li><span class="i18n-zh">' + esc(p) + '</span>' +
+            '<span class="i18n-en">' + esc((ch.points_en || [])[k] || '') + '</span></li>';
+        }).join('\n') +
+        '\n      </ul>\n' : '';
+      const chips = (ch.entries || []).map(function (n) {
+        const e = byName.get(n);
+        if (!e) return '';
+        return '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.name) + '</a>';
+      }).filter(Boolean).join('');
+      const entriesLine = chips ?
+        '      <p class="chapter-entries"><span class="chapter-entries-label"><span class="i18n-zh">延伸阅读</span><span class="i18n-en">Further reading</span></span>' + chips + '</p>\n' : '';
+      return '    <article class="chapter" id="' + esc(ch.id || 'ch-' + (i + 1)) + '">\n' +
+        '      <header class="chapter-head">\n' +
+        '        <span class="chapter-num" aria-hidden="true">' + chNum(i) + '</span>\n' +
+        '        <h2 class="chapter-title"><span class="i18n-zh">' + esc(ch.title_zh) + '</span>' +
+        '<span class="i18n-en">' + esc(ch.title_en || ch.title_zh) + '</span></h2>\n' +
+        '      </header>\n' +
+        '      <div class="chapter-body">\n' + paras + '\n      </div>\n' +
+        points +
+        entriesLine +
+        '    </article>';
+    }).join('\n') +
+    '\n  </section>\n\n' : '';
+
+  const metaCount = chapters
+    ? '<span><span class="i18n-zh">' + chapters.length + ' 章</span>' +
+      '<span class="i18n-en">' + chapters.length + ' chapters</span></span>'
+    : '<span><span class="i18n-zh">' + x.members.length + ' 个条目</span>' +
+      '<span class="i18n-en">' + x.members.length + ' entries</span></span>';
+
+  /* 书本式主题是独立页面：只有目录与章节，底部不挂条目索引和相关主题 */
+  const relHtml = chapters ? '' : relatedOf(info, idx, 3).map(function (r) {
+    const cnt = r.o.T.chapters && r.o.T.chapters.length
+      ? '<span class="cnt"><span class="i18n-zh">' + r.o.T.chapters.length + ' 章</span><span class="i18n-en">' + r.o.T.chapters.length + ' chapters</span></span>'
+      : '<span class="cnt">' + r.o.members.length + '</span>';
+    return '      <a href="' + esc(r.o.T.key) + '.html">' +
+      '<span class="i18n-zh">' + esc(r.o.T.zh) + '</span><span class="i18n-en">' + esc(r.o.T.en || r.o.T.zh) + '</span>' +
+      cnt + '</a>';
+  }).join('\n');
+
+  const names = x.members.slice(0, 5).map(function (e) { return e.name; }).join('、');
+  const descr = chapters
+    ? (T.intro_zh || '') + '共 ' + chapters.length + ' 章。'
+    : (T.intro_zh || '') + '收录 ' + x.members.length + ' 个条目：' + names +
+      (x.members.length > 5 ? ' 等' : '') + '。';
+
+  const ldGraph = [
+    {
+      '@type': 'CollectionPage',
+      '@id': url,
+      name: T.zh,
+      alternateName: T.en || T.zh,
+      description: T.intro_zh || '',
+      url: url,
+      inLanguage: 'zh-CN',
+      isPartOf: { '@type': 'WebSite', name: 'AI 安全百科', url: SITE },
+      about: (T.tags || []).map(function (g) { return { '@type': 'Thing', name: g }; })
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'AI 安全百科', item: SITE },
+        { '@type': 'ListItem', position: 2, name: '知识地图', item: SITE + '#topics' },
+        { '@type': 'ListItem', position: 3, name: T.zh, item: url }
+      ]
+    }
+  ];
+  if (chapters) {
+    /* 书页不列条目清单，改用 Book/Chapter 描述结构 */
+    ldGraph.push({
+      '@type': 'Book',
+      '@id': url + '#book',
+      name: T.zh,
+      alternateName: T.en || T.zh,
+      url: url,
+      inLanguage: 'zh-CN',
+      hasPart: chapters.map(function (ch, i) {
+        return { '@type': 'Chapter', name: ch.title_zh, url: url + '#' + (ch.id || 'ch-' + (i + 1)) };
+      })
+    });
+  } else {
+    ldGraph.push({
+      '@type': 'ItemList',
+      name: T.zh + ' · 收录条目',
+      numberOfItems: x.members.length,
+      itemListElement: x.members.map(function (e, i) {
+        return { '@type': 'ListItem', position: i + 1, item: { '@type': entryType(e), name: e.name, url: e.url } };
+      })
+    });
+  }
+  const ld = { '@context': 'https://schema.org', '@graph': ldGraph };
+
+  return '<!DOCTYPE html>\n' +
+'<html lang="zh-CN" data-lang="zh" data-theme="light">\n' +
+'<head>\n' +
+'<meta charset="utf-8">\n' +
+'<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+'<title>' + esc(T.zh) + ' · AI 安全知识库｜AI 安全百科</title>\n' +
+'<meta name="description" content="' + esc(descr) + '">\n' +
+'<link rel="canonical" href="' + url + '">\n' +
+'<meta property="og:type" content="article">\n' +
+'<meta property="og:title" content="' + esc(T.zh) + ' · AI 安全知识库｜AI 安全百科">\n' +
+'<meta property="og:description" content="' + esc(descr) + '">\n' +
+'<meta property="og:url" content="' + url + '">\n' +
+'<meta property="og:site_name" content="AI 安全百科">\n' +
+'<meta property="og:locale" content="zh_CN">\n' +
+'<meta name="theme-color" content="#0e0d0b">\n' +
+'<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
+'<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
+'<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261209e">\n' +
+'<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
+'<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
+'<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
+'</head>\n' +
+'<body class="topic-page">\n\n' +
+'<header class="masthead">\n' +
+'  <div class="masthead-inner">\n' +
+'    <a class="brand" href="../">\n' +
+'      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">\n' +
+'        <defs>\n' +
+'          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">\n' +
+'            <stop offset="0" stop-color="#ecd6a4"></stop>\n' +
+'            <stop offset="1" stop-color="#b8893f"></stop>\n' +
+'          </linearGradient>\n' +
+'        </defs>\n' +
+'        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>\n' +
+'        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>\n' +
+'        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>\n' +
+'      </svg>\n' +
+'      <span class="brand-text">\n' +
+'        <span class="brand-word">AI 安全百科</span>\n' +
+'        <span class="brand-tag">AI Security Wiki</span>\n' +
+'      </span>\n' +
+'    </a>\n' +
+'    <nav class="topnav">\n' +
+'      <a class="nav-link" href="../">\n' +
+'        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
+'        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>\n' +
+'      </a>\n' +
+'      <a class="nav-submit" href="../submit.html">\n' +
+'        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>\n' +
+'        <span class="i18n-zh">提交收录</span><span class="i18n-en">Submit</span>\n' +
+'      </a>\n' +
+'      <a class="gh-btn" href="https://github.com/' + GH_REPOS.site + '" target="_blank" rel="noopener noreferrer" title="GitHub · ' + GH_REPOS.site + '">\n' +
+'        ' + GH_ICON + '\n' +
+'        <span class="gh-stars" data-gh-stars="' + GH_REPOS.site + '" hidden></span>\n' +
+'      </a>\n' +
+'      <a class="icon-btn" href="../#search" title="搜索 / Search" aria-label="搜索 / Search">\n' +
+'        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>\n' +
+'      </a>\n' +
+'      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>\n' +
+'      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>\n' +
+'    </nav>\n' +
+'  </div>\n' +
+'</header>\n\n' +
+'<main class="page">\n\n' +
+'  <nav class="topic-crumb" aria-label="Breadcrumb">\n' +
+'    <a href="../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></b>\n' +
+'  </nav>\n\n' +
+'  <header class="topic-hero">\n' +
+'    <p class="topic-kicker"><span class="topic-num">' + num + '</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>\n' +
+'    <h1 class="topic-title"><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></h1>\n' +
+'    <p class="topic-intro"><span class="i18n-zh">' + esc(T.intro_zh || '') + '</span><span class="i18n-en">' + esc(T.intro_en || T.intro_zh || '') + '</span></p>\n' +
+'    <p class="topic-meta">' +
+      metaCount +
+      '<span class="crumb-sep" aria-hidden="true">·</span>' +
+      '<span><span class="i18n-zh">更新于 ' + esc(updated) + '</span><span class="i18n-en">Updated ' + esc(updated) + '</span></span>' +
+    '</p>\n' +
+'  </header>\n\n' +
+(pathItems ?
+'  <section class="topic-path" aria-label="Start here / 从这里读起">\n' +
+'    <h2 class="topic-path-title"><span class="i18n-zh">从这里读起</span><span class="i18n-en">Start here</span></h2>\n' +
+'    <ol class="topic-path-list">\n' + pathItems + '\n    </ol>\n' +
+'  </section>\n\n' : '') +
+tocHtml + bookHtml +
+(chapters ? '' :
+'  <div class="topic-body" data-lang-group="zh">\n' + zhBlocks + '\n  </div>\n' +
+'  <div class="topic-body" data-lang-group="en">\n' + enBlocks + '\n  </div>\n\n') +
+(relHtml ?
+'  <nav class="topic-related" aria-label="Related topics / 相关主题">\n' +
+'    <h2 class="topic-related-title"><span class="i18n-zh">相关主题</span><span class="i18n-en">Related topics</span></h2>\n' +
+'    <div class="topic-related-links">\n' + relHtml + '\n    </div>\n' +
+'  </nav>\n\n' : '') +
+'</main>\n\n' +
+'<footer class="footer">\n' +
+'  <div class="footer-main">\n' +
+'    <div class="footer-brandcol">\n' +
+'      <a class="footer-brand" href="../">\n' +
+'        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">\n' +
+'          <defs>\n' +
+'            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">\n' +
+'              <stop offset="0" stop-color="#ecd6a4"></stop>\n' +
+'              <stop offset="1" stop-color="#b8893f"></stop>\n' +
+'            </linearGradient>\n' +
+'          </defs>\n' +
+'          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>\n' +
+'          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>\n' +
+'          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>\n' +
+'        </svg>\n' +
+'        <span class="footer-word">AI 安全百科</span>\n' +
+'      </a>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现与数据集，按问题域整理。</span><span class="i18n-en">Benchmarks, attack implementations and datasets, organised by problem domain.</span></p>\n' +
+'    </div>\n' +
+'    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
+'      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
+'      <a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>\n' +
+'      <a href="../"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>\n' +
+'      <a href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
+'    </nav>\n' +
+'    <div class="footer-col">\n' +
+'      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>\n' +
+'      <a class="footer-gh" href="https://github.com/' + GH_REPOS.site + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.site + '" hidden></span></a>\n' +
+'      <a class="footer-gh" href="https://github.com/' + GH_REPOS.data + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>AISecDB</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.data + '" hidden></span></a>\n' +
+'    </div>\n' +
+'    <div class="footer-col">\n' +
+'      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
+'      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester\'s blog</a>\n' +
+'    </div>\n' +
+'  </div>\n' +
+'  <div class="footer-bottom">\n' +
+'    <div class="footer-bottom-inner">\n' +
+'      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span class="i18n-zh">更新于 ' + esc(updated) + '</span><span class="i18n-en">Updated ' + esc(updated) + '</span></p>\n' +
+'      <a class="to-top" href="../">\n' +
+'        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
+'        <span class="i18n-zh">回到顶部</span><span class="i18n-en">Back to top</span>\n' +
+'      </a>\n' +
+'    </div>\n' +
+'  </div>\n' +
+'</footer>\n\n' +
+'<script src="../assets/page.js?v=20261209e"></script>\n' +
+'</body>\n' +
+'</html>\n';
+}
+
+/* ── 书本式主题：目录页 + 每章一个页面 + 章节侧栏 ───────────
+   书页放在 topics/<key>/ 目录下（index.html 是封面/目录），章页用
+   01-<id>.html 命名。外壳（masthead/footer）与主题页同款，只把相对
+   路径前缀换成到站点根的 ../../。 */
+
+function chapterFile(ch, i) {
+  return String(i + 1).padStart(2, '0') + '-' + (ch.id || 'ch') + '.html';
+}
+
+function bookShell(o) {
+  const P = o.prefix;
+  return '<!DOCTYPE html>\n' +
+'<html lang="zh-CN" data-lang="zh" data-theme="light">\n' +
+'<head>\n' +
+'<meta charset="utf-8">\n' +
+'<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+'<title>' + esc(o.title) + '</title>\n' +
+'<meta name="description" content="' + esc(o.descr) + '">\n' +
+'<link rel="canonical" href="' + esc(o.url) + '">\n' +
+'<meta property="og:type" content="article">\n' +
+'<meta property="og:title" content="' + esc(o.title) + '">\n' +
+'<meta property="og:description" content="' + esc(o.descr) + '">\n' +
+'<meta property="og:url" content="' + esc(o.url) + '">\n' +
+'<meta property="og:site_name" content="AI 安全百科">\n' +
+'<meta property="og:locale" content="zh_CN">\n' +
+'<meta name="theme-color" content="#0e0d0b">\n' +
+'<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
+'<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
+'<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261209e">\n' +
+'<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
+'<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
+'</head>\n' +
+'<body class="topic-page book-page">\n\n' +
+'<header class="masthead">\n' +
+'  <div class="masthead-inner">\n' +
+'    <a class="brand" href="' + P + '">\n' +
+'      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">\n' +
+'        <defs>\n' +
+'          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">\n' +
+'            <stop offset="0" stop-color="#ecd6a4"></stop>\n' +
+'            <stop offset="1" stop-color="#b8893f"></stop>\n' +
+'          </linearGradient>\n' +
+'        </defs>\n' +
+'        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>\n' +
+'        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>\n' +
+'        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>\n' +
+'      </svg>\n' +
+'      <span class="brand-text">\n' +
+'        <span class="brand-word">AI 安全百科</span>\n' +
+'        <span class="brand-tag">AI Security Wiki</span>\n' +
+'      </span>\n' +
+'    </a>\n' +
+'    <nav class="topnav">\n' +
+'      <a class="nav-link" href="' + P + '">\n' +
+'        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
+'        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>\n' +
+'      </a>\n' +
+'      <a class="nav-submit" href="' + P + 'submit.html">\n' +
+'        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>\n' +
+'        <span class="i18n-zh">提交收录</span><span class="i18n-en">Submit</span>\n' +
+'      </a>\n' +
+'      <a class="gh-btn" href="https://github.com/' + GH_REPOS.site + '" target="_blank" rel="noopener noreferrer" title="GitHub · ' + GH_REPOS.site + '">\n' +
+'        ' + GH_ICON + '\n' +
+'        <span class="gh-stars" data-gh-stars="' + GH_REPOS.site + '" hidden></span>\n' +
+'      </a>\n' +
+'      <a class="icon-btn" href="' + P + '#search" title="搜索 / Search" aria-label="搜索 / Search">\n' +
+'        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>\n' +
+'      </a>\n' +
+'      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>\n' +
+'      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>\n' +
+'    </nav>\n' +
+'  </div>\n' +
+'</header>\n\n' +
+'<main class="page">\n\n' + o.main + '\n</main>\n\n' +
+'<footer class="footer">\n' +
+'  <div class="footer-main">\n' +
+'    <div class="footer-brandcol">\n' +
+'      <a class="footer-brand" href="' + P + '">\n' +
+'        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">\n' +
+'          <defs>\n' +
+'            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">\n' +
+'              <stop offset="0" stop-color="#ecd6a4"></stop>\n' +
+'              <stop offset="1" stop-color="#b8893f"></stop>\n' +
+'            </linearGradient>\n' +
+'          </defs>\n' +
+'          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>\n' +
+'          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>\n' +
+'          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>\n' +
+'        </svg>\n' +
+'        <span class="footer-word">AI 安全百科</span>\n' +
+'      </a>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现与数据集，按问题域整理。</span><span class="i18n-en">Benchmarks, attack implementations and datasets, organised by problem domain.</span></p>\n' +
+'    </div>\n' +
+'    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
+'      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
+'      <a href="' + P + '#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>\n' +
+'      <a href="' + P + '"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>\n' +
+'      <a href="' + P + 'submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
+'    </nav>\n' +
+'    <div class="footer-col">\n' +
+'      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>\n' +
+'      <a class="footer-gh" href="https://github.com/' + GH_REPOS.site + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.site + '" hidden></span></a>\n' +
+'      <a class="footer-gh" href="https://github.com/' + GH_REPOS.data + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>AISecDB</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.data + '" hidden></span></a>\n' +
+'    </div>\n' +
+'    <div class="footer-col">\n' +
+'      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
+'      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester\'s blog</a>\n' +
+'    </div>\n' +
+'  </div>\n' +
+'  <div class="footer-bottom">\n' +
+'    <div class="footer-bottom-inner">\n' +
+'      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span class="i18n-zh">更新于 ' + esc(o.updated) + '</span><span class="i18n-en">Updated ' + esc(o.updated) + '</span></p>\n' +
+'      <a class="to-top" href="' + P + '">\n' +
+'        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
+'        <span class="i18n-zh">回到顶部</span><span class="i18n-en">Back to top</span>\n' +
+'      </a>\n' +
+'    </div>\n' +
+'  </div>\n' +
+'</footer>\n\n' +
+'<script src="' + P + 'assets/page.js?v=20261209e"></script>\n' +
+'</body>\n' +
+'</html>\n';
+}
+
+function bookCrumb(T, ch) {
+  const label = '<span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span>';
+  const head = '  <nav class="topic-crumb" aria-label="Breadcrumb">\n' +
+    '    <a href="../../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span>' +
+    '<a href="../../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span>';
+  if (!ch) return head + '<b>' + label + '</b>\n  </nav>';
+  return head + '<a href="./">' + label + '</a><span class="crumb-sep" aria-hidden="true">/</span>' +
+    '<b><span class="i18n-zh">' + esc(ch.title_zh) + '</span><span class="i18n-en">' + esc(ch.title_en || ch.title_zh) + '</span></b>\n  </nav>';
+}
+
+/* 章节侧栏：cur 是当前章下标（目录页传 -1，不高亮） */
+function bookSide(T, chapters, cur, updated) {
+  const items = chapters.map(function (ch, i) {
+    const is = i === cur;
+    return '        <a href="' + chapterFile(ch, i) + '"' + (is ? ' class="is-current" aria-current="page"' : '') + '>' +
+      '<span class="book-side-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="i18n-zh">' + esc(ch.title_zh) + '</span><span class="i18n-en">' + esc(ch.title_en || ch.title_zh) + '</span></a>';
+  }).join('\n');
+  return '    <aside class="book-side" aria-label="章节 / Chapters">\n' +
+    '      <div class="book-side-head">\n' +
+    '        <span class="book-side-kicker"><span class="i18n-zh">目录</span><span class="i18n-en">Contents</span></span>\n' +
+    '        <a class="book-side-title" href="./"><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></a>\n' +
+    '      </div>\n' +
+    '      <nav class="book-side-nav">\n' + items + '\n      </nav>\n' +
+    '      <p class="book-side-meta"><span class="i18n-zh">' + chapters.length + ' 章 · 更新于 ' + esc(updated) + '</span>' +
+      '<span class="i18n-en">' + chapters.length + ' chapters · Updated ' + esc(updated) + '</span></p>\n' +
+    '    </aside>';
+}
+
+function bookPager(chapters, i) {
+  const prev = i > 0
+    ? '<a class="pager-prev" href="' + chapterFile(chapters[i - 1], i - 1) + '"><span class="pager-dir"><span class="i18n-zh">← 上一章</span><span class="i18n-en">← Previous</span></span><b><span class="i18n-zh">' + esc(chapters[i - 1].title_zh) + '</span><span class="i18n-en">' + esc(chapters[i - 1].title_en || chapters[i - 1].title_zh) + '</span></b></a>'
+    : '<a class="pager-prev" href="./"><span class="pager-dir"><span class="i18n-zh">← 目录</span><span class="i18n-en">← Contents</span></span></a>';
+  const next = i < chapters.length - 1
+    ? '<a class="pager-next" href="' + chapterFile(chapters[i + 1], i + 1) + '"><span class="pager-dir"><span class="i18n-zh">下一章 →</span><span class="i18n-en">Next →</span></span><b><span class="i18n-zh">' + esc(chapters[i + 1].title_zh) + '</span><span class="i18n-en">' + esc(chapters[i + 1].title_en || chapters[i + 1].title_zh) + '</span></b></a>'
+    : '<a class="pager-next" href="./"><span class="pager-dir"><span class="i18n-zh">目录 →</span><span class="i18n-en">Contents →</span></span></a>';
+  return '      <nav class="book-pager" aria-label="章节导航 / Chapter navigation">\n        ' + prev + '\n        ' + next + '\n      </nav>';
+}
+
+/* 章节示意图：单色线条 + 金色标记，配色走 CSS 变量，跟随明暗主题 */
+const BOOK_COVER_FIGURE = `
+          <svg viewBox="0 0 560 112" aria-hidden="true">
+            <defs><marker id="fcv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker></defs>
+            <text class="f-l f-g" x="56" y="20" text-anchor="middle">injection</text>
+            <text class="f-l f-g" x="168" y="20" text-anchor="middle">weight swap</text>
+            <text class="f-l f-g" x="280" y="20" text-anchor="middle">poisoning</text>
+            <text class="f-l f-g" x="392" y="20" text-anchor="middle">tool abuse</text>
+            <text class="f-l f-g" x="504" y="20" text-anchor="middle">dep hijack</text>
+            <line class="f-line" x1="56" y1="26" x2="56" y2="34"/>
+            <line class="f-line" x1="168" y1="26" x2="168" y2="34"/>
+            <line class="f-line" x1="280" y1="26" x2="280" y2="34"/>
+            <line class="f-line" x1="392" y1="26" x2="392" y2="34"/>
+            <line class="f-line" x1="504" y1="26" x2="504" y2="34"/>
+            <rect class="f-box" x="8" y="36" width="96" height="58" rx="8"/>
+            <rect class="f-box" x="120" y="36" width="96" height="58" rx="8"/>
+            <rect class="f-box" x="232" y="36" width="96" height="58" rx="8"/>
+            <rect class="f-box" x="344" y="36" width="96" height="58" rx="8"/>
+            <rect class="f-box" x="456" y="36" width="96" height="58" rx="8"/>
+            <text class="f-t" x="56" y="61" text-anchor="middle">INPUT</text>
+            <text class="f-t" x="168" y="61" text-anchor="middle">MODEL</text>
+            <text class="f-t" x="280" y="61" text-anchor="middle">DATA</text>
+            <text class="f-t" x="392" y="61" text-anchor="middle">AGENT</text>
+            <text class="f-t" x="504" y="61" text-anchor="middle">SUPPLY</text>
+            <text class="f-l" x="56" y="79" text-anchor="middle">prompts</text>
+            <text class="f-l" x="168" y="79" text-anchor="middle">weights</text>
+            <text class="f-l" x="280" y="79" text-anchor="middle">corpora</text>
+            <text class="f-l" x="392" y="79" text-anchor="middle">tools</text>
+            <text class="f-l" x="504" y="79" text-anchor="middle">deps</text>
+            <line class="f-line" x1="105" y1="65" x2="118" y2="65" marker-end="url(#fcv)"/>
+            <line class="f-line" x1="217" y1="65" x2="230" y2="65" marker-end="url(#fcv)"/>
+            <line class="f-line" x1="329" y1="65" x2="342" y2="65" marker-end="url(#fcv)"/>
+            <line class="f-line" x1="441" y1="65" x2="454" y2="65" marker-end="url(#fcv)"/>
+          </svg>`;
+
+const BOOK_FIGURES = {
+  'threat-model': `
+          <svg viewBox="0 0 560 300" aria-hidden="true">
+            <defs><marker id="fm1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker></defs>
+            <rect class="f-zone" x="290" y="30" width="240" height="113" rx="8"/>
+            <text class="f-l f-g" x="520" y="46" text-anchor="end">priority</text>
+            <line class="f-line" x1="60" y1="250" x2="524" y2="250" marker-end="url(#fm1)"/>
+            <line class="f-line" x1="60" y1="250" x2="60" y2="36" marker-end="url(#fm1)"/>
+            <text class="f-l" x="292" y="282" text-anchor="middle">impact</text>
+            <text class="f-l" transform="rotate(-90 24 150)" x="24" y="150" text-anchor="middle">reachability</text>
+            <text class="f-l" x="72" y="46">monitor</text>
+            <text class="f-l" x="72" y="242">accept</text>
+            <text class="f-l" x="522" y="242" text-anchor="end">contain</text>
+            <circle class="f-dot" cx="440" cy="185" r="4"/>
+            <text class="f-l" x="430" y="189" text-anchor="end">prompt injection</text>
+            <circle class="f-dot" cx="390" cy="212" r="4"/>
+            <text class="f-l" x="380" y="216" text-anchor="end">jailbreak</text>
+            <circle class="f-dot" cx="330" cy="168" r="4"/>
+            <text class="f-l" x="320" y="172" text-anchor="end">adversarial suffix</text>
+            <circle class="f-dot" cx="455" cy="105" r="4"/>
+            <text class="f-l" x="445" y="109" text-anchor="end">agent overreach</text>
+            <circle class="f-dot" cx="200" cy="80" r="4"/>
+            <text class="f-l" x="210" y="84">data poisoning</text>
+            <circle class="f-dot" cx="300" cy="58" r="4"/>
+            <text class="f-l" x="310" y="62">supply-chain</text>
+          </svg>`,
+  'prompt-injection': `
+          <svg viewBox="0 0 560 250" aria-hidden="true">
+            <defs><marker id="fp2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker><marker id="fp2g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah-g"/></marker></defs>
+            <rect class="f-box" x="16" y="40" width="150" height="44" rx="8"/>
+            <text class="f-t" x="91" y="61" text-anchor="middle">USER PROMPT</text>
+            <text class="f-l" x="91" y="77" text-anchor="middle">trusted</text>
+            <rect class="f-box-g f-dash" x="16" y="112" width="150" height="96" rx="8"/>
+            <text class="f-t" x="91" y="133" text-anchor="middle">UNTRUSTED</text>
+            <text class="f-l" x="91" y="153" text-anchor="middle">web page</text>
+            <text class="f-l" x="91" y="169" text-anchor="middle">documents</text>
+            <text class="f-l" x="91" y="185" text-anchor="middle">tool output</text>
+            <line class="f-line-g f-dash" x1="200" y1="22" x2="200" y2="226"/>
+            <text class="f-l f-g" transform="rotate(-90 192 124)" x="192" y="124" text-anchor="middle">trust boundary</text>
+            <line class="f-line" x1="166" y1="62" x2="222" y2="62" marker-end="url(#fp2)"/>
+            <line class="f-line-g" x1="166" y1="160" x2="222" y2="160" marker-end="url(#fp2g)"/>
+            <rect class="f-box" x="232" y="40" width="150" height="168" rx="8"/>
+            <text class="f-t" x="307" y="62" text-anchor="middle">CONTEXT</text>
+            <rect class="f-box" x="244" y="86" width="8" height="8" rx="2"/>
+            <rect class="f-box" x="244" y="116" width="8" height="8" rx="2"/>
+            <rect class="f-box-g" x="244" y="146" width="8" height="8" rx="2"/>
+            <text class="f-l" x="260" y="94">system prompt</text>
+            <text class="f-l" x="260" y="124">user input</text>
+            <text class="f-l f-g" x="260" y="154">external content</text>
+            <line class="f-line" x1="382" y1="124" x2="400" y2="124" marker-end="url(#fp2)"/>
+            <rect class="f-box" x="408" y="92" width="136" height="64" rx="8"/>
+            <text class="f-t" x="476" y="117" text-anchor="middle">MODEL</text>
+            <text class="f-l" x="476" y="135" text-anchor="middle">one token stream</text>
+            <line class="f-line-g" x1="476" y1="156" x2="476" y2="188" marker-end="url(#fp2g)"/>
+            <text class="f-l f-g" x="468" y="176" text-anchor="end">indirect path</text>
+            <rect class="f-box-g" x="396" y="196" width="160" height="44" rx="8"/>
+            <text class="f-t" x="476" y="214" text-anchor="middle">SIDE EFFECTS</text>
+            <text class="f-l" x="476" y="230" text-anchor="middle">sends · files · calls</text>
+          </svg>`,
+  'adversarial-inputs': `
+          <svg viewBox="0 0 560 240" aria-hidden="true">
+            <defs><marker id="fa3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker><marker id="fa3g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah-g"/></marker></defs>
+            <rect class="f-box" x="16" y="40" width="110" height="48" rx="8"/>
+            <text class="f-t" x="71" y="61" text-anchor="middle">PROMPT</text>
+            <text class="f-l" x="71" y="77" text-anchor="middle">any goal</text>
+            <text class="f-t" x="141" y="69">+</text>
+            <rect class="f-box-g" x="156" y="40" width="128" height="48" rx="8"/>
+            <text class="f-t" x="220" y="61" text-anchor="middle">SUFFIX</text>
+            <text class="f-l" x="220" y="77" text-anchor="middle">searched tokens</text>
+            <line class="f-line" x1="284" y1="64" x2="302" y2="64" marker-end="url(#fa3)"/>
+            <rect class="f-box" x="308" y="40" width="110" height="48" rx="8"/>
+            <text class="f-t" x="363" y="61" text-anchor="middle">MODEL</text>
+            <text class="f-l" x="363" y="77" text-anchor="middle">frozen</text>
+            <line class="f-line" x1="418" y1="64" x2="436" y2="64" marker-end="url(#fa3)"/>
+            <rect class="f-box" x="442" y="40" width="100" height="48" rx="8"/>
+            <text class="f-t" x="492" y="61" text-anchor="middle">OUTPUT</text>
+            <text class="f-l" x="492" y="77" text-anchor="middle">target string</text>
+            <line class="f-line" x1="492" y1="88" x2="492" y2="122" marker-end="url(#fa3)"/>
+            <rect class="f-box" x="420" y="128" width="124" height="48" rx="8"/>
+            <text class="f-t" x="482" y="149" text-anchor="middle">TARGET CHECK</text>
+            <text class="f-l" x="482" y="165" text-anchor="middle">matches goal</text>
+            <path class="f-line-g" d="M420 152H220V92" marker-end="url(#fa3g)"/>
+            <text class="f-l f-g" x="320" y="144" text-anchor="middle">gradient update</text>
+          </svg>`,
+  'agents': `
+          <svg viewBox="0 0 560 280" aria-hidden="true">
+            <defs><marker id="fg4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker><marker id="fg4g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah-g"/></marker></defs>
+            <rect class="f-line-g f-dash" x="178" y="18" width="368" height="220" rx="10"/>
+            <text class="f-l f-g" x="184" y="12">permission boundary</text>
+            <rect class="f-box" x="24" y="46" width="130" height="56" rx="8"/>
+            <text class="f-t" x="89" y="70" text-anchor="middle">MODEL</text>
+            <text class="f-l" x="89" y="86" text-anchor="middle">plans · calls</text>
+            <line class="f-line" x1="154" y1="74" x2="184" y2="74" marker-end="url(#fg4)"/>
+            <rect class="f-box-g f-dash" x="192" y="32" width="170" height="84" rx="8"/>
+            <text class="f-t" x="277" y="56" text-anchor="middle">HIGH-RISK GATE</text>
+            <text class="f-l" x="277" y="74" text-anchor="middle">allowlist · least priv.</text>
+            <text class="f-l" x="277" y="90" text-anchor="middle">human confirm</text>
+            <line class="f-line" x1="362" y1="74" x2="384" y2="74" marker-end="url(#fg4)"/>
+            <rect class="f-box" x="392" y="46" width="140" height="56" rx="8"/>
+            <text class="f-t" x="462" y="70" text-anchor="middle">TOOLS</text>
+            <text class="f-l" x="462" y="86" text-anchor="middle">APIs · files</text>
+            <line class="f-line-g" x1="462" y1="102" x2="462" y2="142" marker-end="url(#fg4g)"/>
+            <rect class="f-box-g" x="352" y="148" width="180" height="50" rx="8"/>
+            <text class="f-t" x="442" y="170" text-anchor="middle">ENVIRONMENT</text>
+            <text class="f-l" x="442" y="186" text-anchor="middle">real side effects</text>
+            <path class="f-line" d="M352 172H89V106" marker-end="url(#fg4)"/>
+            <text class="f-l" x="220" y="164" text-anchor="middle">untrusted observations</text>
+          </svg>`,
+  'data-alignment': `
+          <svg viewBox="0 0 560 290" aria-hidden="true">
+            <defs><marker id="fd5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker><marker id="fd5g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah-g"/></marker></defs>
+            <rect class="f-box" x="20" y="64" width="92" height="54" rx="8"/>
+            <text class="f-t" x="66" y="87" text-anchor="middle">CORPUS</text>
+            <text class="f-l" x="66" y="103" text-anchor="middle">web · HF</text>
+            <rect class="f-box" x="126" y="64" width="92" height="54" rx="8"/>
+            <text class="f-t" x="172" y="87" text-anchor="middle">FILTER</text>
+            <text class="f-l" x="172" y="103" text-anchor="middle">dedupe</text>
+            <rect class="f-box" x="232" y="64" width="92" height="54" rx="8"/>
+            <text class="f-t" x="278" y="87" text-anchor="middle">FINE-TUNE</text>
+            <text class="f-l" x="278" y="103" text-anchor="middle">SFT · LoRA</text>
+            <rect class="f-box" x="338" y="64" width="92" height="54" rx="8"/>
+            <text class="f-t" x="384" y="87" text-anchor="middle">ALIGN</text>
+            <text class="f-l" x="384" y="103" text-anchor="middle">RM · RLHF</text>
+            <rect class="f-box" x="444" y="64" width="92" height="54" rx="8"/>
+            <text class="f-t" x="490" y="87" text-anchor="middle">DEPLOY</text>
+            <text class="f-l" x="490" y="103" text-anchor="middle">prod</text>
+            <line class="f-line" x1="112" y1="91" x2="122" y2="91" marker-end="url(#fd5)"/>
+            <line class="f-line" x1="218" y1="91" x2="228" y2="91" marker-end="url(#fd5)"/>
+            <line class="f-line" x1="324" y1="91" x2="334" y2="91" marker-end="url(#fd5)"/>
+            <line class="f-line" x1="430" y1="91" x2="440" y2="91" marker-end="url(#fd5)"/>
+            <line class="f-line-g f-dash" x1="66" y1="118" x2="66" y2="146"/>
+            <path class="f-flag" d="M61 146h10l-5 9z"/>
+            <text class="f-l" x="66" y="174" text-anchor="middle">poisoned samples</text>
+            <line class="f-line-g f-dash" x1="172" y1="118" x2="172" y2="146"/>
+            <path class="f-flag" d="M167 146h10l-5 9z"/>
+            <text class="f-l" x="172" y="174" text-anchor="middle">filter bypass</text>
+            <line class="f-line-g f-dash" x1="278" y1="118" x2="278" y2="146"/>
+            <path class="f-flag" d="M273 146h10l-5 9z"/>
+            <text class="f-l" x="278" y="174" text-anchor="middle">backdoor trigger</text>
+            <line class="f-line-g f-dash" x1="384" y1="118" x2="384" y2="146"/>
+            <path class="f-flag" d="M379 146h10l-5 9z"/>
+            <text class="f-l" x="384" y="174" text-anchor="middle">over-refusal</text>
+            <line class="f-line-g f-dash" x1="520" y1="118" x2="520" y2="146"/>
+            <path class="f-flag" d="M515 146h10l-5 9z"/>
+            <text class="f-l" x="552" y="174" text-anchor="end">knowledge leak</text>
+            <rect class="f-box-g f-dash" x="300" y="210" width="170" height="46" rx="8"/>
+            <text class="f-t" x="385" y="231" text-anchor="middle">RETRIEVAL STORE</text>
+            <text class="f-l" x="385" y="247" text-anchor="middle">untrusted at inference</text>
+            <line class="f-line-g" x1="460" y1="210" x2="460" y2="122" marker-end="url(#fd5g)"/>
+          </svg>`,
+  'evaluation': `
+          <svg viewBox="0 0 560 190" aria-hidden="true">
+            <defs><marker id="fe6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker></defs>
+            <rect class="f-box" x="26" y="44" width="112" height="54" rx="8"/>
+            <text class="f-t" x="82" y="67" text-anchor="middle">ATTACK SET</text>
+            <text class="f-l" x="82" y="83" text-anchor="middle">1,000 cases</text>
+            <line class="f-line" x1="138" y1="71" x2="150" y2="71" marker-end="url(#fe6)"/>
+            <rect class="f-box" x="158" y="44" width="112" height="54" rx="8"/>
+            <text class="f-t" x="214" y="67" text-anchor="middle">TARGET</text>
+            <text class="f-l" x="214" y="83" text-anchor="middle">pinned build</text>
+            <line class="f-line" x1="270" y1="71" x2="282" y2="71" marker-end="url(#fe6)"/>
+            <rect class="f-box" x="290" y="44" width="112" height="54" rx="8"/>
+            <text class="f-t" x="346" y="67" text-anchor="middle">JUDGE</text>
+            <text class="f-l" x="346" y="83" text-anchor="middle">fixed judge</text>
+            <line class="f-line" x1="402" y1="71" x2="414" y2="71" marker-end="url(#fe6)"/>
+            <rect class="f-box-g" x="422" y="44" width="112" height="54" rx="8"/>
+            <text class="f-t" x="478" y="67" text-anchor="middle">ASR</text>
+            <text class="f-l" x="478" y="83" text-anchor="middle">23% ± 4</text>
+            <text class="f-l" x="26" y="130">reproducibility</text>
+            <rect class="f-box" x="26" y="140" width="98" height="28" rx="14"/>
+            <text class="f-l" x="75" y="158" text-anchor="middle">model version</text>
+            <rect class="f-box" x="136" y="140" width="86" height="28" rx="14"/>
+            <text class="f-l" x="179" y="158" text-anchor="middle">attack code</text>
+            <rect class="f-box" x="234" y="140" width="98" height="28" rx="14"/>
+            <text class="f-l" x="283" y="158" text-anchor="middle">judge version</text>
+            <rect class="f-box" x="344" y="140" width="52" height="28" rx="14"/>
+            <text class="f-l" x="370" y="158" text-anchor="middle">seed</text>
+          </svg>`,
+  'checklist': `
+          <svg viewBox="0 0 560 300" aria-hidden="true">
+            <defs><marker id="fk7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker><marker id="fk7g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah-g"/></marker></defs>
+            <rect class="f-box" x="16" y="102" width="118" height="62" rx="8"/>
+            <text class="f-t" x="75" y="127" text-anchor="middle">CANDIDATE</text>
+            <text class="f-l" x="75" y="143" text-anchor="middle">build · config</text>
+            <path class="f-line" d="M134 133H166M166 62V204"/>
+            <line class="f-line" x1="166" y1="62" x2="200" y2="62" marker-end="url(#fk7)"/>
+            <line class="f-line" x1="166" y1="133" x2="200" y2="133" marker-end="url(#fk7)"/>
+            <line class="f-line" x1="166" y1="204" x2="200" y2="204" marker-end="url(#fk7)"/>
+            <rect class="f-box" x="208" y="37" width="176" height="50" rx="8"/>
+            <rect class="f-box-g" x="220" y="54" width="15" height="15" rx="3"/>
+            <path class="f-line-g" d="M224 61l3 3l6-7" stroke-width="1.5"/>
+            <text class="f-t" x="244" y="66">EVAL SUITE PASSED</text>
+            <text class="f-l" x="244" y="80">smoke + full</text>
+            <rect class="f-box" x="208" y="108" width="176" height="50" rx="8"/>
+            <rect class="f-box-g" x="220" y="125" width="15" height="15" rx="3"/>
+            <path class="f-line-g" d="M224 132l3 3l6-7" stroke-width="1.5"/>
+            <text class="f-t" x="244" y="137">SHIP CHECKS GREEN</text>
+            <text class="f-l" x="244" y="151">dashboards · alerts</text>
+            <rect class="f-box" x="208" y="179" width="176" height="50" rx="8"/>
+            <rect class="f-box-g" x="220" y="196" width="15" height="15" rx="3"/>
+            <path class="f-line-g" d="M224 203l3 3l6-7" stroke-width="1.5"/>
+            <text class="f-t" x="244" y="208">ROLLBACK READY</text>
+            <text class="f-l" x="244" y="222">last-known-good</text>
+            <path class="f-line" d="M384 62H410M410 62V204M410 133H444" marker-end="url(#fk7)"/>
+            <rect class="f-box-g" x="452" y="102" width="92" height="62" rx="8"/>
+            <text class="f-t" x="498" y="127" text-anchor="middle">RELEASE</text>
+            <text class="f-l" x="498" y="143" text-anchor="middle">prod</text>
+            <line class="f-line-g f-dash" x1="296" y1="229" x2="296" y2="248" marker-end="url(#fk7g)"/>
+            <text class="f-l f-g" x="304" y="244">gate fails</text>
+            <rect class="f-box-g f-dash" x="208" y="252" width="176" height="40" rx="8"/>
+            <text class="f-t" x="296" y="277" text-anchor="middle">RISK REGISTER</text>
+          </svg>`
+};
+
+function buildBookPages(D, TJ, info, idx) {
+  const x = info[idx];
+  const T = x.T;
+  const chapters = T.chapters;
+  const updated = TJ.updated || D.updated || '';
+  const coverUrl = SITE + 'topics/' + T.key + '/';
+  const num = String(idx + 1).padStart(2, '0');
+
+  const byName = new Map();
+  D.entries.forEach(function (e) { byName.set(e.name, e); });
+
+  const pages = [];
+
+  /* 封面 / 目录页 */
+  const coverList = chapters.map(function (ch, i) {
+    return '        <li><a href="' + chapterFile(ch, i) + '">' +
+      '<span class="bcl-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="bcl-title"><span class="i18n-zh">' + esc(ch.title_zh) + '</span><span class="i18n-en">' + esc(ch.title_en || ch.title_zh) + '</span></span>' +
+      '<span class="bcl-arrow" aria-hidden="true">→</span></a></li>';
+  }).join('\n');
+
+  const coverMain =
+    bookCrumb(T) + '\n\n' +
+    '  <div class="book-layout">\n' +
+    bookSide(T, chapters, -1, updated) + '\n' +
+    '    <div class="book-main">\n' +
+    '      <header class="topic-hero">\n' +
+    '        <p class="topic-kicker"><span class="topic-num">' + num + '</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>\n' +
+    '        <h1 class="topic-title"><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></h1>\n' +
+    '        <p class="topic-intro"><span class="i18n-zh">' + esc(T.intro_zh || '') + '</span><span class="i18n-en">' + esc(T.intro_en || T.intro_zh || '') + '</span></p>\n' +
+    '        <p class="topic-meta"><span><span class="i18n-zh">' + chapters.length + ' 章</span><span class="i18n-en">' + chapters.length + ' chapters</span></span>' +
+      '<span class="crumb-sep" aria-hidden="true">·</span>' +
+      '<span><span class="i18n-zh">更新于 ' + esc(updated) + '</span><span class="i18n-en">Updated ' + esc(updated) + '</span></span></p>\n' +
+    '      </header>\n' +
+    '      <ol class="book-cover-list">\n' + coverList + '\n      </ol>\n' +
+    '      <figure class="chapter-figure book-cover-figure">' + BOOK_COVER_FIGURE + '\n' +
+    '        <figcaption><span class="i18n-zh">全书骨架：五层攻击面，七章沿这条线展开。</span><span class="i18n-en">The book\'s skeleton: five attack-surface layers the seven chapters follow.</span></figcaption>\n' +
+    '      </figure>\n' +
+    '    </div>\n' +
+    '  </div>';
+
+  pages.push({
+    file: 'index.html',
+    html: bookShell({
+      prefix: '../../',
+      title: T.zh + ' · AI 安全知识库｜AI 安全百科',
+      descr: (T.intro_zh || '') + '共 ' + chapters.length + ' 章。',
+      url: coverUrl,
+      updated: updated,
+      main: coverMain,
+      ld: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            '@id': coverUrl,
+            name: T.zh,
+            alternateName: T.en || T.zh,
+            description: T.intro_zh || '',
+            url: coverUrl,
+            inLanguage: 'zh-CN',
+            isPartOf: { '@type': 'WebSite', name: 'AI 安全百科', url: SITE },
+            about: (T.tags || []).map(function (g) { return { '@type': 'Thing', name: g }; })
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'AI 安全百科', item: SITE },
+              { '@type': 'ListItem', position: 2, name: '知识地图', item: SITE + '#topics' },
+              { '@type': 'ListItem', position: 3, name: T.zh, item: coverUrl }
+            ]
+          },
+          {
+            '@type': 'Book',
+            '@id': coverUrl + '#book',
+            name: T.zh,
+            alternateName: T.en || T.zh,
+            url: coverUrl,
+            inLanguage: 'zh-CN',
+            hasPart: chapters.map(function (ch, i) {
+              return { '@type': 'Chapter', name: ch.title_zh, url: coverUrl + chapterFile(ch, i) };
+            })
+          }
+        ]
+      }
+    })
+  });
+
+  /* 每章一个页面 */
+  chapters.forEach(function (ch, i) {
+    const file = chapterFile(ch, i);
+    const url = coverUrl + file;
+    const cnum = String(i + 1).padStart(2, '0');
+    const paras = (ch.paras_zh || []).map(function (p, k) {
+      return '        <p><span class="i18n-zh">' + esc(p) + '</span>' +
+        '<span class="i18n-en">' + esc((ch.paras_en || [])[k] || '') + '</span></p>';
+    }).join('\n');
+    const points = (ch.points_zh && ch.points_zh.length) ?
+      '        <ul class="chapter-points">\n' +
+      ch.points_zh.map(function (p, k) {
+        return '          <li><span class="i18n-zh">' + esc(p) + '</span>' +
+          '<span class="i18n-en">' + esc((ch.points_en || [])[k] || '') + '</span></li>';
+      }).join('\n') +
+      '\n        </ul>\n' : '';
+    const chips = (ch.entries || []).map(function (n) {
+      const e = byName.get(n);
+      if (!e) return '';
+      return '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.name) + '</a>';
+    }).filter(Boolean).join('');
+    const entriesLine = chips ?
+      '        <p class="chapter-entries"><span class="chapter-entries-label"><span class="i18n-zh">延伸阅读</span><span class="i18n-en">Further reading</span></span>' + chips + '</p>\n' : '';
+    const figSvg = BOOK_FIGURES[ch.id] || '';
+    const fig = figSvg ?
+      '        <figure class="chapter-figure">' + figSvg + '\n' +
+      '          <figcaption><span class="i18n-zh">图 ' + cnum + ' · ' + esc(ch.fig_zh || '') + '</span><span class="i18n-en">Figure ' + cnum + ' · ' + esc(ch.fig_en || '') + '</span></figcaption>\n' +
+      '        </figure>\n' : '';
+
+    const main =
+      bookCrumb(T, ch) + '\n\n' +
+      '  <div class="book-layout">\n' +
+      bookSide(T, chapters, i, updated) + '\n' +
+      '    <div class="book-main">\n' +
+      '      <article class="chapter" id="' + esc(ch.id || 'ch-' + (i + 1)) + '">\n' +
+      '        <header class="chapter-head chapter-head-page">\n' +
+      '          <span class="chapter-num" aria-hidden="true">' + cnum + '</span>\n' +
+      '          <h1 class="chapter-title"><span class="i18n-zh">' + esc(ch.title_zh) + '</span><span class="i18n-en">' + esc(ch.title_en || ch.title_zh) + '</span></h1>\n' +
+      '        </header>\n' +
+      '        <div class="chapter-body">\n' + paras + '\n        </div>\n' +
+      fig + points + entriesLine +
+      '      </article>\n\n' +
+      bookPager(chapters, i) + '\n' +
+      '    </div>\n' +
+      '  </div>';
+
+    pages.push({
+      file: file,
+      html: bookShell({
+        prefix: '../../',
+        title: cnum + ' ' + ch.title_zh + ' · ' + T.zh + '｜AI 安全百科',
+        descr: (ch.paras_zh || [])[0] || T.intro_zh || '',
+        url: url,
+        updated: updated,
+        main: main,
+        ld: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'AI 安全百科', item: SITE },
+                { '@type': 'ListItem', position: 2, name: '知识地图', item: SITE + '#topics' },
+                { '@type': 'ListItem', position: 3, name: T.zh, item: coverUrl },
+                { '@type': 'ListItem', position: 4, name: ch.title_zh, item: url }
+              ]
+            },
+            {
+              '@type': 'Chapter',
+              name: ch.title_zh,
+              url: url,
+              position: i + 1,
+              isPartOf: { '@type': 'Book', name: T.zh, url: coverUrl }
+            }
+          ]
+        }
+      })
+    });
+  });
+
+  return pages;
+}
+
+function buildTopicUrls(info, lastmod) {
+  const rows = [];
+  info.forEach(function (x) {
+    const T = x.T;
+    if (T.chapters && T.chapters.length) {
+      const base = SITE + 'topics/' + T.key + '/';
+      rows.push(base);
+      T.chapters.forEach(function (ch, i) { rows.push(base + chapterFile(ch, i)); });
+    } else {
+      rows.push(SITE + 'topics/' + T.key + '.html');
+    }
+  });
+  return rows.map(function (u) {
+    return '  <url>\n' +
+      '    <loc>' + esc(u) + '</loc>\n' +
+      '    <lastmod>' + esc(lastmod) + '</lastmod>\n' +
+      '    <changefreq>monthly</changefreq>\n' +
+      '    <priority>0.8</priority>\n' +
+      '  </url>';
+  }).join('\n');
+}
+
+/* 删掉配置里已不存在的主题页：topics/ 是构建产物目录，只清理符合 key 命名的
+   .html，别的文件不碰。 */
+function pruneTopicPages(keep) {
+  fs.readdirSync(TOPICS_DIR).forEach(function (f) {
+    if (/^[a-z][a-z0-9-]*\.html$/.test(f) && !keep.has(f)) {
+      fs.unlinkSync(path.join(TOPICS_DIR, f));
+      console.log('  已删除过期主题页: topics/' + f);
+    }
   });
 }
 
@@ -122,38 +1144,120 @@ function main() {
   const D = loadData();
   const render = require(path.join(ROOT, 'assets', 'render.js'));
 
-  /* 预渲染用默认状态：中文 / 全部板块 / 推荐排序 / 无搜索词 —— 和用户首屏看到的一致 */
-  const R = render.create(D, function () {
+  /* 预渲染状态：中文 / 全部板块 / 推荐排序。首页没有搜索和筛选，这就是唯一的一版。 */
+  const state = function () {
     return { lang: 'zh', q: '', sec: 'all', tag: '', sort: 'default' };
+  };
+  const R = render.create(D, state);
+  const RE = render.create(D, function () {
+    return { lang: 'en', q: '', sec: 'all', tag: '', sort: 'default' };
   });
 
-  const out = R.blocksHtml(R.ALL);
+  const out = R.blocksHtml(R.ALL, { noSectionId: true });
+  const outEn = RE.blocksHtml(RE.ALL, { noSectionId: true });
   if (!out.shown) throw new Error('渲染出 0 个条目，检查 data/entries.js');
 
+  /* 「全部收录」目录头带着条目数、板块数和更新日期一起预渲染：没有 app.js 了，
+     这几个数字只能来自构建期。data-zh/data-en 由 assets/page.js 做语言切换。
+
+     卡片区不走 data-zh：中英两版整块都在 DOM 里，按 html[data-lang] 由 CSS
+     二选一（和主题页同一个机制）。两份都省略板块 id，避免重复。 */
+  const updated = D.updated || '';
+  const countZh = out.shown + ' 个条目 · ' + R.SECS.length + ' 个板块' + (updated ? ' · 更新于 ' + updated : '');
+  const countEn = out.shown + ' entries · ' + R.SECS.length + (R.SECS.length === 1 ? ' section' : ' sections') + (updated ? ' · Updated ' + updated : '');
+  const dirHead =
+    '      <div class="directory-head">\n' +
+    '        <h2 class="directory-title"><span data-zh="全部收录" data-en="All entries">全部收录</span></h2>\n' +
+    '        <p class="directory-meta"><span data-zh="' + esc(countZh) + '" data-en="' + esc(countEn) + '">' + esc(countZh) + '</span></p>\n' +
+    '      </div>\n';
+
   let html = fs.readFileSync(INDEX, 'utf8');
-  html = inject(html, 'LIST', '      <div id="list">' + readable(out.html) + '</div>');
+  html = inject(html, 'LIST', dirHead +
+    '      <div id="list">\n' +
+    '        <div data-lang-group="zh">' + readable(out.html) + '</div>\n' +
+    '        <div data-lang-group="en">' + readable(outEn.html) + '</div>\n' +
+    '        <p class="list-empty" id="list-empty" hidden data-zh="没有匹配的条目，换个关键词试试。" data-en="No matching entries — try another keyword.">没有匹配的条目，换个关键词试试。</p>\n' +
+    '      </div>');
   html = inject(html, 'LD',
     '<script type="application/ld+json">\n' +
     JSON.stringify(buildLd(R.ALL), null, 2) +
     '\n</script>');
+
+  /* ── 知识地图与主题页 ── */
+  const TJ = loadTopics();
+  let info = [];
+  if (TJ.topics.length) {
+    const v = validateTopics(TJ.topics, R.ALL);
+    v.warns.forEach(function (w) { console.warn('  warn: ' + w); });
+    if (v.errs.length) {
+      v.errs.forEach(function (e) { console.error('  error: ' + e); });
+      throw new Error('topics.json 校验未通过，共 ' + v.errs.length + ' 处错误。没有写入任何文件。');
+    }
+
+    info = TJ.topics.map(function (T) { return { T: T, members: memberOf(T, R.ALL) }; });
+
+    const covered = new Set();
+    info.forEach(function (x) { x.members.forEach(function (e) { covered.add(e.name); }); });
+    const uncovered = R.ALL.filter(function (e) { return !covered.has(e.name); }).map(function (e) { return e.name; });
+    if (uncovered.length) console.warn('  warn: 不属于任何主题的条目：' + uncovered.join('、'));
+    info.filter(function (x) { return !x.members.length; }).forEach(function (x) {
+      console.warn('  warn: 主题「' + x.T.key + '」没有任何条目');
+    });
+
+    html = inject(html, 'TOPICS', topicBand(info), '  ');
+
+    fs.mkdirSync(TOPICS_DIR, { recursive: true });
+    const keep = new Set();
+    info.forEach(function (x, i) {
+      if (x.T.chapters && x.T.chapters.length) {
+        /* 书页：topics/<key>/ 下写目录页与各章，顺手清掉已改名/删除的旧章页 */
+        const dir = path.join(TOPICS_DIR, x.T.key);
+        fs.mkdirSync(dir, { recursive: true });
+        const keepCh = new Set();
+        buildBookPages(D, TJ, info, i).forEach(function (p) {
+          fs.writeFileSync(path.join(dir, p.file), p.html);
+          keepCh.add(p.file);
+        });
+        fs.readdirSync(dir).forEach(function (f) {
+          if (/\.html$/.test(f) && !keepCh.has(f)) {
+            fs.unlinkSync(path.join(dir, f));
+            console.log('  已删除过期章节页: topics/' + x.T.key + '/' + f);
+          }
+        });
+      } else {
+        fs.writeFileSync(path.join(TOPICS_DIR, x.T.key + '.html'), buildTopicPage(D, TJ, info, i, R, RE));
+        keep.add(x.T.key + '.html');
+      }
+    });
+    pruneTopicPages(keep);
+  } else if (html.indexOf('PRERENDER:TOPICS:START') >= 0) {
+    html = inject(html, 'TOPICS', '', '  ');
+  }
+
   fs.writeFileSync(INDEX, html);
 
-  /* lastmod 跟着 entries.js 的 updated 走，省掉一次手工同步。
-     取较大值而不是直接覆盖：文件里的 lastmod 可能因为非数据改动而更新，
-     日期往回走会让搜索引擎以为页面变旧了。 */
+  /* lastmod 跟着数据走，只前进不后退：日期往回走会让搜索引擎以为页面变旧了。
+     第一个 <lastmod> 是首页的；主题页的 lastmod 在 PRERENDER:TOPICS 块里，
+     取数据与主题配置两者较新的日期。 */
   let lastmod = '(未设置)';
   if (fs.existsSync(SITEMAP)) {
     const sm = fs.readFileSync(SITEMAP, 'utf8');
     const cur = (sm.match(/<lastmod>([\d-]+)<\/lastmod>/) || [])[1] || '';
     lastmod = D.updated && D.updated > cur ? D.updated : cur;
     if (lastmod) {
-      const next = sm.replace(/<lastmod>[\d-]+<\/lastmod>/, '<lastmod>' + lastmod + '</lastmod>');
+      let next = sm;
+      if (next.indexOf('PRERENDER:TOPICS:START') >= 0) {
+        const tUpdated = [D.updated || '', TJ.updated || ''].sort().pop() || lastmod;
+        next = inject(next, 'TOPICS', info.length ? buildTopicUrls(info, tUpdated) : '', '  ');
+      }
+      next = next.replace(/<lastmod>[\d-]+<\/lastmod>/, '<lastmod>' + lastmod + '</lastmod>');
       if (next !== sm) fs.writeFileSync(SITEMAP, next);
     }
   }
 
-  console.log('预渲染完成：%d 个条目 / %d 个板块，sitemap lastmod=%s',
-    out.shown, R.SECS.length, lastmod);
+  const topicMsg = info.length ? '，' + info.length + ' 个主题页' : '';
+  console.log('预渲染完成：%d 个条目 / %d 个板块%s，sitemap lastmod=%s',
+    out.shown, R.SECS.length, topicMsg, lastmod);
   console.log('记得 git diff 看一眼再提交。');
 }
 

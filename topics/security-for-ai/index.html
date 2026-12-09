@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 安全常见风险 · AI 安全知识库｜AI 安全百科</title>
+<meta name="description" content="按攻击面分章的一本小书：提示层的注入与越狱、模型层的对抗样本、Agent 的工具滥用、训练数据与对齐留下的风险，最后收在评测方法与上线检查清单。每章末尾附上相关条目，作为延伸阅读。共 7 章。">
+<link rel="canonical" href="https://aisecpedia.github.io/topics/security-for-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 安全常见风险 · AI 安全知识库｜AI 安全百科">
+<meta property="og:description" content="按攻击面分章的一本小书：提示层的注入与越狱、模型层的对抗样本、Agent 的工具滥用、训练数据与对齐留下的风险，最后收在评测方法与上线检查清单。每章末尾附上相关条目，作为延伸阅读。共 7 章。">
+<meta property="og:url" content="https://aisecpedia.github.io/topics/security-for-ai/">
+<meta property="og:site_name" content="AI 安全百科">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/logo-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css?v=20261209e">
+<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://aisecpedia.github.io/topics/security-for-ai/",
+      "name": "AI 安全常见风险",
+      "alternateName": "Security for AI",
+      "description": "按攻击面分章的一本小书：提示层的注入与越狱、模型层的对抗样本、Agent 的工具滥用、训练数据与对齐留下的风险，最后收在评测方法与上线检查清单。每章末尾附上相关条目，作为延伸阅读。",
+      "url": "https://aisecpedia.github.io/topics/security-for-ai/",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AI 安全百科",
+        "url": "https://aisecpedia.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "评测集"
+        },
+        {
+          "@type": "Thing",
+          "name": "红队"
+        },
+        {
+          "@type": "Thing",
+          "name": "鲁棒性"
+        },
+        {
+          "@type": "Thing",
+          "name": "越狱"
+        },
+        {
+          "@type": "Thing",
+          "name": "可信"
+        },
+        {
+          "@type": "Thing",
+          "name": "提示注入"
+        },
+        {
+          "@type": "Thing",
+          "name": "CTF"
+        },
+        {
+          "@type": "Thing",
+          "name": "数据集"
+        },
+        {
+          "@type": "Thing",
+          "name": "生物安全"
+        },
+        {
+          "@type": "Thing",
+          "name": "安全对齐"
+        },
+        {
+          "@type": "Thing",
+          "name": "对抗攻击"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 安全百科",
+          "item": "https://aisecpedia.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "知识地图",
+          "item": "https://aisecpedia.github.io/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI 安全常见风险",
+          "item": "https://aisecpedia.github.io/topics/security-for-ai/"
+        }
+      ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://aisecpedia.github.io/topics/security-for-ai/#book",
+      "name": "AI 安全常见风险",
+      "alternateName": "Security for AI",
+      "url": "https://aisecpedia.github.io/topics/security-for-ai/",
+      "inLanguage": "zh-CN",
+      "hasPart": [
+        {
+          "@type": "Chapter",
+          "name": "威胁模型：先定义「防什么」",
+          "url": "https://aisecpedia.github.io/topics/security-for-ai/01-threat-model.html"
+        },
+        {
+          "@type": "Chapter",
+          "name": "提示注入与越狱：输入层的低成本攻击",
+          "url": "https://aisecpedia.github.io/topics/security-for-ai/02-prompt-injection.html"
+        },
+        {
+          "@type": "Chapter",
+          "name": "对抗样本：优化出来的输入",
+          "url": "https://aisecpedia.github.io/topics/security-for-ai/03-adversarial-inputs.html"
+        },
+        {
+          "@type": "Chapter",
+          "name": "Agent：从说错话到做错事",
+          "url": "https://aisecpedia.github.io/topics/security-for-ai/04-agents.html"
+        },
+        {
+          "@type": "Chapter",
+          "name": "数据与对齐：训练期留下的风险",
+          "url": "https://aisecpedia.github.io/topics/security-for-ai/05-data-alignment.html"
+        },
+        {
+          "@type": "Chapter",
+          "name": "评测与演练：把结论写成可复现的",
+          "url": "https://aisecpedia.github.io/topics/security-for-ai/06-evaluation.html"
+        },
+        {
+          "@type": "Chapter",
+          "name": "附录：上线前检查清单",
+          "url": "https://aisecpedia.github.io/topics/security-for-ai/07-checklist.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="topic-page book-page">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../../">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="../../">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>
+      </a>
+      <a class="nav-submit" href="../../submit.html">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span class="i18n-zh">提交收录</span><span class="i18n-en">Submit</span>
+      </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · AISecWiki/aisecwiki.github.io">
+        <svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <a class="icon-btn" href="../../#search" title="搜索 / Search" aria-label="搜索 / Search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </a>
+      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="topic-crumb" aria-label="Breadcrumb">
+    <a href="../../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">AI 安全常见风险</span><span class="i18n-en">Security for AI</span></b>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="book-side" aria-label="章节 / Chapters">
+      <div class="book-side-head">
+        <span class="book-side-kicker"><span class="i18n-zh">目录</span><span class="i18n-en">Contents</span></span>
+        <a class="book-side-title" href="./"><span class="i18n-zh">AI 安全常见风险</span><span class="i18n-en">Security for AI</span></a>
+      </div>
+      <nav class="book-side-nav">
+        <a href="01-threat-model.html"><span class="book-side-num">01</span><span class="i18n-zh">威胁模型：先定义「防什么」</span><span class="i18n-en">Threat model — decide what you defend</span></a>
+        <a href="02-prompt-injection.html"><span class="book-side-num">02</span><span class="i18n-zh">提示注入与越狱：输入层的低成本攻击</span><span class="i18n-en">Injection &amp; jailbreaks — cheap attacks on the input layer</span></a>
+        <a href="03-adversarial-inputs.html"><span class="book-side-num">03</span><span class="i18n-zh">对抗样本：优化出来的输入</span><span class="i18n-en">Adversarial inputs — found by optimisation</span></a>
+        <a href="04-agents.html"><span class="book-side-num">04</span><span class="i18n-zh">Agent：从说错话到做错事</span><span class="i18n-en">Agents — from saying it wrong to doing it wrong</span></a>
+        <a href="05-data-alignment.html"><span class="book-side-num">05</span><span class="i18n-zh">数据与对齐：训练期留下的风险</span><span class="i18n-en">Data &amp; alignment — risks left in training</span></a>
+        <a href="06-evaluation.html"><span class="book-side-num">06</span><span class="i18n-zh">评测与演练：把结论写成可复现的</span><span class="i18n-en">Evaluation &amp; exercises — write it down reproducibly</span></a>
+        <a href="07-checklist.html"><span class="book-side-num">07</span><span class="i18n-zh">附录：上线前检查清单</span><span class="i18n-en">Appendix — pre-launch checklist</span></a>
+      </nav>
+      <p class="book-side-meta"><span class="i18n-zh">7 章 · 更新于 2026-12-09</span><span class="i18n-en">7 chapters · Updated 2026-12-09</span></p>
+    </aside>
+    <div class="book-main">
+      <header class="topic-hero">
+        <p class="topic-kicker"><span class="topic-num">04</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>
+        <h1 class="topic-title"><span class="i18n-zh">AI 安全常见风险</span><span class="i18n-en">Security for AI</span></h1>
+        <p class="topic-intro"><span class="i18n-zh">按攻击面分章的一本小书：提示层的注入与越狱、模型层的对抗样本、Agent 的工具滥用、训练数据与对齐留下的风险，最后收在评测方法与上线检查清单。每章末尾附上相关条目，作为延伸阅读。</span><span class="i18n-en">A short book organised by attack surface: injection and jailbreaks on the input layer, adversarial inputs on the model layer, tool misuse in agents, risks left behind by training data and alignment, and finally evaluation practice and a pre-launch checklist. Each chapter closes with related entries for further reading.</span></p>
+        <p class="topic-meta"><span><span class="i18n-zh">7 章</span><span class="i18n-en">7 chapters</span></span><span class="crumb-sep" aria-hidden="true">·</span><span><span class="i18n-zh">更新于 2026-12-09</span><span class="i18n-en">Updated 2026-12-09</span></span></p>
+      </header>
+      <ol class="book-cover-list">
+        <li><a href="01-threat-model.html"><span class="bcl-num">01</span><span class="bcl-title"><span class="i18n-zh">威胁模型：先定义「防什么」</span><span class="i18n-en">Threat model — decide what you defend</span></span><span class="bcl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="02-prompt-injection.html"><span class="bcl-num">02</span><span class="bcl-title"><span class="i18n-zh">提示注入与越狱：输入层的低成本攻击</span><span class="i18n-en">Injection &amp; jailbreaks — cheap attacks on the input layer</span></span><span class="bcl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="03-adversarial-inputs.html"><span class="bcl-num">03</span><span class="bcl-title"><span class="i18n-zh">对抗样本：优化出来的输入</span><span class="i18n-en">Adversarial inputs — found by optimisation</span></span><span class="bcl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="04-agents.html"><span class="bcl-num">04</span><span class="bcl-title"><span class="i18n-zh">Agent：从说错话到做错事</span><span class="i18n-en">Agents — from saying it wrong to doing it wrong</span></span><span class="bcl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="05-data-alignment.html"><span class="bcl-num">05</span><span class="bcl-title"><span class="i18n-zh">数据与对齐：训练期留下的风险</span><span class="i18n-en">Data &amp; alignment — risks left in training</span></span><span class="bcl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="06-evaluation.html"><span class="bcl-num">06</span><span class="bcl-title"><span class="i18n-zh">评测与演练：把结论写成可复现的</span><span class="i18n-en">Evaluation &amp; exercises — write it down reproducibly</span></span><span class="bcl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="07-checklist.html"><span class="bcl-num">07</span><span class="bcl-title"><span class="i18n-zh">附录：上线前检查清单</span><span class="i18n-en">Appendix — pre-launch checklist</span></span><span class="bcl-arrow" aria-hidden="true">→</span></a></li>
+      </ol>
+      <figure class="chapter-figure book-cover-figure">
+          <svg viewBox="0 0 560 112" aria-hidden="true">
+            <defs><marker id="fcv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker></defs>
+            <text class="f-l f-g" x="56" y="20" text-anchor="middle">injection</text>
+            <text class="f-l f-g" x="168" y="20" text-anchor="middle">weight swap</text>
+            <text class="f-l f-g" x="280" y="20" text-anchor="middle">poisoning</text>
+            <text class="f-l f-g" x="392" y="20" text-anchor="middle">tool abuse</text>
+            <text class="f-l f-g" x="504" y="20" text-anchor="middle">dep hijack</text>
+            <line class="f-line" x1="56" y1="26" x2="56" y2="34"/>
+            <line class="f-line" x1="168" y1="26" x2="168" y2="34"/>
+            <line class="f-line" x1="280" y1="26" x2="280" y2="34"/>
+            <line class="f-line" x1="392" y1="26" x2="392" y2="34"/>
+            <line class="f-line" x1="504" y1="26" x2="504" y2="34"/>
+            <rect class="f-box" x="8" y="36" width="96" height="58" rx="8"/>
+            <rect class="f-box" x="120" y="36" width="96" height="58" rx="8"/>
+            <rect class="f-box" x="232" y="36" width="96" height="58" rx="8"/>
+            <rect class="f-box" x="344" y="36" width="96" height="58" rx="8"/>
+            <rect class="f-box" x="456" y="36" width="96" height="58" rx="8"/>
+            <text class="f-t" x="56" y="61" text-anchor="middle">INPUT</text>
+            <text class="f-t" x="168" y="61" text-anchor="middle">MODEL</text>
+            <text class="f-t" x="280" y="61" text-anchor="middle">DATA</text>
+            <text class="f-t" x="392" y="61" text-anchor="middle">AGENT</text>
+            <text class="f-t" x="504" y="61" text-anchor="middle">SUPPLY</text>
+            <text class="f-l" x="56" y="79" text-anchor="middle">prompts</text>
+            <text class="f-l" x="168" y="79" text-anchor="middle">weights</text>
+            <text class="f-l" x="280" y="79" text-anchor="middle">corpora</text>
+            <text class="f-l" x="392" y="79" text-anchor="middle">tools</text>
+            <text class="f-l" x="504" y="79" text-anchor="middle">deps</text>
+            <line class="f-line" x1="105" y1="65" x2="118" y2="65" marker-end="url(#fcv)"/>
+            <line class="f-line" x1="217" y1="65" x2="230" y2="65" marker-end="url(#fcv)"/>
+            <line class="f-line" x1="329" y1="65" x2="342" y2="65" marker-end="url(#fcv)"/>
+            <line class="f-line" x1="441" y1="65" x2="454" y2="65" marker-end="url(#fcv)"/>
+          </svg>
+        <figcaption><span class="i18n-zh">全书骨架：五层攻击面，七章沿这条线展开。</span><span class="i18n-en">The book's skeleton: five attack-surface layers the seven chapters follow.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brandcol">
+      <a class="footer-brand" href="../../">
+        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd6a4"></stop>
+              <stop offset="1" stop-color="#b8893f"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>
+          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+        </svg>
+        <span class="footer-word">AI 安全百科</span>
+      </a>
+      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现与数据集，按问题域整理。</span><span class="i18n-en">Benchmarks, attack implementations and datasets, organised by problem domain.</span></p>
+    </div>
+    <nav class="footer-col" aria-label="Browse / 浏览">
+      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>
+      <a href="../../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>
+      <a href="../../"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>
+      <a href="../../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>
+    </nav>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>
+      <a class="footer-gh" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span></a>
+      <a class="footer-gh" href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>AISecDB</span><span class="gh-stars" data-gh-stars="AISecWiki/AISecDB" hidden></span></a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>
+      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester's blog</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span class="i18n-zh">更新于 2026-12-09</span><span class="i18n-en">Updated 2026-12-09</span></p>
+      <a class="to-top" href="../../">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">回到顶部</span><span class="i18n-en">Back to top</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/page.js?v=20261209e"></script>
+</body>
+</html>

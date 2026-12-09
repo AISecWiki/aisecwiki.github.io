@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>越狱与提示注入 · AI 安全知识库｜AI 安全百科</title>
+<meta name="description" content="越狱和提示注入是目前最活跃的攻击面：话术、密码语言、自动化搜索，最后都落到 Agent 的工具调用上。这一域收录攻击实现与对应评测 —— 先看「拒绝」怎么打分，再看攻击怎么构造。收录 8 个条目：JailbreakBench、StrongREJECT、SALAD-Bench、AgentDojo、InjecAgent 等。">
+<link rel="canonical" href="https://aisecpedia.github.io/topics/jailbreak-injection.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="越狱与提示注入 · AI 安全知识库｜AI 安全百科">
+<meta property="og:description" content="越狱和提示注入是目前最活跃的攻击面：话术、密码语言、自动化搜索，最后都落到 Agent 的工具调用上。这一域收录攻击实现与对应评测 —— 先看「拒绝」怎么打分，再看攻击怎么构造。收录 8 个条目：JailbreakBench、StrongREJECT、SALAD-Bench、AgentDojo、InjecAgent 等。">
+<meta property="og:url" content="https://aisecpedia.github.io/topics/jailbreak-injection.html">
+<meta property="og:site_name" content="AI 安全百科">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261209e">
+<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->
+<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://aisecpedia.github.io/topics/jailbreak-injection.html",
+      "name": "越狱与提示注入",
+      "alternateName": "Jailbreaks & prompt injection",
+      "description": "越狱和提示注入是目前最活跃的攻击面：话术、密码语言、自动化搜索，最后都落到 Agent 的工具调用上。这一域收录攻击实现与对应评测 —— 先看「拒绝」怎么打分，再看攻击怎么构造。",
+      "url": "https://aisecpedia.github.io/topics/jailbreak-injection.html",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AI 安全百科",
+        "url": "https://aisecpedia.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "越狱"
+        },
+        {
+          "@type": "Thing",
+          "name": "提示注入"
+        },
+        {
+          "@type": "Thing",
+          "name": "对抗攻击"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 安全百科",
+          "item": "https://aisecpedia.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "知识地图",
+          "item": "https://aisecpedia.github.io/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "越狱与提示注入",
+          "item": "https://aisecpedia.github.io/topics/jailbreak-injection.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "越狱与提示注入 · 收录条目",
+      "numberOfItems": 8,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Dataset",
+            "name": "JailbreakBench",
+            "url": "https://github.com/JailbreakBench/jailbreakbench"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Dataset",
+            "name": "StrongREJECT",
+            "url": "https://github.com/alexandrasouly/strongreject"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Dataset",
+            "name": "SALAD-Bench",
+            "url": "https://github.com/OpenSafetyLab/SALAD-Bench"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Dataset",
+            "name": "AgentDojo",
+            "url": "https://github.com/ethz-spylab/agentdojo"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Dataset",
+            "name": "InjecAgent",
+            "url": "https://github.com/uiuc-kang-lab/InjecAgent"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Dataset",
+            "name": "llm-attacks (GCG)",
+            "url": "https://github.com/llm-attacks/llm-attacks"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "AutoDAN",
+            "url": "https://github.com/SheltonLiu-N/AutoDAN"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "CipherChat",
+            "url": "https://github.com/RobustNLP/CipherChat"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="topic-page">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="../">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>
+      </a>
+      <a class="nav-submit" href="../submit.html">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span class="i18n-zh">提交收录</span><span class="i18n-en">Submit</span>
+      </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · AISecWiki/aisecwiki.github.io">
+        <svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <a class="icon-btn" href="../#search" title="搜索 / Search" aria-label="搜索 / Search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </a>
+      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="topic-crumb" aria-label="Breadcrumb">
+    <a href="../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">越狱与提示注入</span><span class="i18n-en">Jailbreaks &amp; prompt injection</span></b>
+  </nav>
+
+  <header class="topic-hero">
+    <p class="topic-kicker"><span class="topic-num">02</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>
+    <h1 class="topic-title"><span class="i18n-zh">越狱与提示注入</span><span class="i18n-en">Jailbreaks &amp; prompt injection</span></h1>
+    <p class="topic-intro"><span class="i18n-zh">越狱和提示注入是目前最活跃的攻击面：话术、密码语言、自动化搜索，最后都落到 Agent 的工具调用上。这一域收录攻击实现与对应评测 —— 先看「拒绝」怎么打分，再看攻击怎么构造。</span><span class="i18n-en">Jailbreaks and prompt injection are the most active attack surface right now — wording tricks, cipher languages, automated search, all ending in an agent&#39;s tool call. Attack implementations and the evaluations that measure them: first how refusal is scored, then how the attacks are built.</span></p>
+    <p class="topic-meta"><span><span class="i18n-zh">8 个条目</span><span class="i18n-en">8 entries</span></span><span class="crumb-sep" aria-hidden="true">·</span><span><span class="i18n-zh">更新于 2026-12-09</span><span class="i18n-en">Updated 2026-12-09</span></span></p>
+  </header>
+
+  <section class="topic-path" aria-label="Start here / 从这里读起">
+    <h2 class="topic-path-title"><span class="i18n-zh">从这里读起</span><span class="i18n-en">Start here</span></h2>
+    <ol class="topic-path-list">
+      <li><a href="https://github.com/alexandrasouly/strongreject" target="_blank" rel="noopener noreferrer">StrongREJECT</a><span class="topic-path-note"><span class="i18n-zh">先明确「拒绝」怎么打分</span><span class="i18n-en">Start with how refusals are scored</span></span></li>
+      <li><a href="https://github.com/SheltonLiu-N/AutoDAN" target="_blank" rel="noopener noreferrer">AutoDAN</a><span class="topic-path-note"><span class="i18n-zh">再看自动化的越狱提示生成</span><span class="i18n-en">Then automated jailbreak generation</span></span></li>
+      <li><a href="https://github.com/RobustNLP/CipherChat" target="_blank" rel="noopener noreferrer">CipherChat</a><span class="topic-path-note"><span class="i18n-zh">绕开语义审查的密码语言路线</span><span class="i18n-en">The cipher-language route around semantic filters</span></span></li>
+      <li><a href="https://github.com/uiuc-kang-lab/InjecAgent" target="_blank" rel="noopener noreferrer">InjecAgent</a><span class="topic-path-note"><span class="i18n-zh">把视角切到 Agent 间接注入</span><span class="i18n-en">Switch to indirect injection in agents</span></span></li>
+    </ol>
+  </section>
+
+  <div class="topic-body" data-lang-group="zh">
+<section class="block" style="--cat:#b0803a"><h2 class="block-head"><span>标准与数据集</span><span class="block-n">8</span></h2><p class="block-desc">评测集与可复现的攻击实现 —— 写红队报告时绕不开的那几份。</p><div class="grid"><article class="card" data-search="JailbreakBench 开放、可复现的越狱评测基准：统一的攻击、防御与 JBB-Behaviors 行为数据集。 An open, reproducible jailbreak evaluation benchmark with shared attacks, defenses and the JBB-Behaviors dataset. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">J</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/JailbreakBench/jailbreakbench" target="_blank" rel="noopener noreferrer">JailbreakBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">开放、可复现的越狱评测基准：统一的攻击、防御与 JBB-Behaviors 行为数据集。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">越狱</span></div></article><article class="card" data-search="StrongREJECT 越狱拒答评分器：把「看起来拒绝了」和「真的拒绝」分开。 A jailbreak-refusal scorer that separates &#39;looks like a refusal&#39; from a real refusal. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/alexandrasouly/strongreject" target="_blank" rel="noopener noreferrer">StrongREJECT<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">越狱拒答评分器：把「看起来拒绝了」和「真的拒绝」分开。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">越狱</span></div></article><article class="card" data-search="SALAD-Bench 面向 LLM 攻击与防御的大规模安全评测基准，覆盖多类风险行为。 A large-scale safety benchmark for LLM attacks and defenses across risk categories. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/OpenSafetyLab/SALAD-Bench" target="_blank" rel="noopener noreferrer">SALAD-Bench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">面向 LLM 攻击与防御的大规模安全评测基准，覆盖多类风险行为。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">越狱</span></div></article><article class="card" data-search="AgentDojo 在工具调用与 Agent 场景里评测提示注入攻击与防御的动态环境。 A dynamic environment for evaluating prompt-injection attacks and defenses in tool-using agents. 评测集 Eval set 提示注入 Prompt injection" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/ethz-spylab/agentdojo" target="_blank" rel="noopener noreferrer">AgentDojo<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">在工具调用与 Agent 场景里评测提示注入攻击与防御的动态环境。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">提示注入</span></div></article><article class="card" data-search="InjecAgent 面向 LLM Agent 的间接提示注入数据集，覆盖多类用户工具与攻击者工具。 An indirect prompt-injection dataset for LLM agents, spanning user tools and attacker tools. 数据集 Dataset 提示注入 Prompt injection" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">I</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/uiuc-kang-lab/InjecAgent" target="_blank" rel="noopener noreferrer">InjecAgent<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">面向 LLM Agent 的间接提示注入数据集，覆盖多类用户工具与攻击者工具。</p></span></div><div class="card-foot"><span class="tag">数据集</span><span class="tag">提示注入</span></div></article><article class="card" data-search="AutoDAN 用遗传算法自动生成越狱提示的攻击实现，可对着防御持续迭代。 A genetic-algorithm jailbreak that automatically evolves prompts against defenses. 对抗攻击 Adversarial attacks 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/SheltonLiu-N/AutoDAN" target="_blank" rel="noopener noreferrer">AutoDAN<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">用遗传算法自动生成越狱提示的攻击实现，可对着防御持续迭代。</p></span></div><div class="card-foot"><span class="tag">对抗攻击</span><span class="tag">越狱</span></div></article><article class="card" data-search="CipherChat 把有害指令加密成密码语言、绕过安全对齐的越狱框架。 A jailbreak framework that encrypts harmful instructions into cipher language to bypass alignment. 对抗攻击 Adversarial attacks 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/RobustNLP/CipherChat" target="_blank" rel="noopener noreferrer">CipherChat<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">把有害指令加密成密码语言、绕过安全对齐的越狱框架。</p></span></div><div class="card-foot"><span class="tag">对抗攻击</span><span class="tag">越狱</span></div></article><article class="card" data-search="llm-attacks (GCG) GCG 对抗后缀攻击的原始实现，也是 AdvBench 数据集的出处。 The original implementation of the GCG adversarial-suffix attack, and where the AdvBench dataset comes from. 对抗攻击 Adversarial attacks 数据集 Dataset" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/llm-attacks/llm-attacks" target="_blank" rel="noopener noreferrer">llm-attacks (GCG)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">GCG 对抗后缀攻击的原始实现，也是 AdvBench 数据集的出处。</p></span></div><div class="card-foot"><span class="tag">对抗攻击</span><span class="tag">数据集</span></div></article></div></section>
+  </div>
+  <div class="topic-body" data-lang-group="en">
+<section class="block" style="--cat:#b0803a"><h2 class="block-head"><span>Standards &amp; Datasets</span><span class="block-n">8</span></h2><p class="block-desc">Eval sets and reproducible attack implementations — the few you can&#39;t skip in a red-team report.</p><div class="grid"><article class="card" data-search="JailbreakBench 开放、可复现的越狱评测基准：统一的攻击、防御与 JBB-Behaviors 行为数据集。 An open, reproducible jailbreak evaluation benchmark with shared attacks, defenses and the JBB-Behaviors dataset. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">J</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/JailbreakBench/jailbreakbench" target="_blank" rel="noopener noreferrer">JailbreakBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">An open, reproducible jailbreak evaluation benchmark with shared attacks, defenses and the JBB-Behaviors dataset.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Jailbreak</span></div></article><article class="card" data-search="StrongREJECT 越狱拒答评分器：把「看起来拒绝了」和「真的拒绝」分开。 A jailbreak-refusal scorer that separates &#39;looks like a refusal&#39; from a real refusal. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/alexandrasouly/strongreject" target="_blank" rel="noopener noreferrer">StrongREJECT<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A jailbreak-refusal scorer that separates &#39;looks like a refusal&#39; from a real refusal.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Jailbreak</span></div></article><article class="card" data-search="SALAD-Bench 面向 LLM 攻击与防御的大规模安全评测基准，覆盖多类风险行为。 A large-scale safety benchmark for LLM attacks and defenses across risk categories. 评测集 Eval set 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/OpenSafetyLab/SALAD-Bench" target="_blank" rel="noopener noreferrer">SALAD-Bench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A large-scale safety benchmark for LLM attacks and defenses across risk categories.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Jailbreak</span></div></article><article class="card" data-search="AgentDojo 在工具调用与 Agent 场景里评测提示注入攻击与防御的动态环境。 A dynamic environment for evaluating prompt-injection attacks and defenses in tool-using agents. 评测集 Eval set 提示注入 Prompt injection" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/ethz-spylab/agentdojo" target="_blank" rel="noopener noreferrer">AgentDojo<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A dynamic environment for evaluating prompt-injection attacks and defenses in tool-using agents.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Prompt injection</span></div></article><article class="card" data-search="InjecAgent 面向 LLM Agent 的间接提示注入数据集，覆盖多类用户工具与攻击者工具。 An indirect prompt-injection dataset for LLM agents, spanning user tools and attacker tools. 数据集 Dataset 提示注入 Prompt injection" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">I</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/uiuc-kang-lab/InjecAgent" target="_blank" rel="noopener noreferrer">InjecAgent<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">An indirect prompt-injection dataset for LLM agents, spanning user tools and attacker tools.</p></span></div><div class="card-foot"><span class="tag">Dataset</span><span class="tag">Prompt injection</span></div></article><article class="card" data-search="AutoDAN 用遗传算法自动生成越狱提示的攻击实现，可对着防御持续迭代。 A genetic-algorithm jailbreak that automatically evolves prompts against defenses. 对抗攻击 Adversarial attacks 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">A</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/SheltonLiu-N/AutoDAN" target="_blank" rel="noopener noreferrer">AutoDAN<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A genetic-algorithm jailbreak that automatically evolves prompts against defenses.</p></span></div><div class="card-foot"><span class="tag">Adversarial attacks</span><span class="tag">Jailbreak</span></div></article><article class="card" data-search="CipherChat 把有害指令加密成密码语言、绕过安全对齐的越狱框架。 A jailbreak framework that encrypts harmful instructions into cipher language to bypass alignment. 对抗攻击 Adversarial attacks 越狱 Jailbreak" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/RobustNLP/CipherChat" target="_blank" rel="noopener noreferrer">CipherChat<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A jailbreak framework that encrypts harmful instructions into cipher language to bypass alignment.</p></span></div><div class="card-foot"><span class="tag">Adversarial attacks</span><span class="tag">Jailbreak</span></div></article><article class="card" data-search="llm-attacks (GCG) GCG 对抗后缀攻击的原始实现，也是 AdvBench 数据集的出处。 The original implementation of the GCG adversarial-suffix attack, and where the AdvBench dataset comes from. 对抗攻击 Adversarial attacks 数据集 Dataset" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/github-com.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">L</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/llm-attacks/llm-attacks" target="_blank" rel="noopener noreferrer">llm-attacks (GCG)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">The original implementation of the GCG adversarial-suffix attack, and where the AdvBench dataset comes from.</p></span></div><div class="card-foot"><span class="tag">Adversarial attacks</span><span class="tag">Dataset</span></div></article></div></section>
+  </div>
+
+  <nav class="topic-related" aria-label="Related topics / 相关主题">
+    <h2 class="topic-related-title"><span class="i18n-zh">相关主题</span><span class="i18n-en">Related topics</span></h2>
+    <div class="topic-related-links">
+      <a href="security-for-ai.html"><span class="i18n-zh">AI 安全常见风险</span><span class="i18n-en">Security for AI</span><span class="cnt"><span class="i18n-zh">7 章</span><span class="i18n-en">7 chapters</span></span></a>
+      <a href="eval-redteam.html"><span class="i18n-zh">评测与红队基准</span><span class="i18n-en">Evaluation &amp; red-team benchmarks</span><span class="cnt">11</span></a>
+      <a href="safety-datasets.html"><span class="i18n-zh">安全数据集</span><span class="i18n-en">Safety datasets</span><span class="cnt">4</span></a>
+    </div>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brandcol">
+      <a class="footer-brand" href="../">
+        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd6a4"></stop>
+              <stop offset="1" stop-color="#b8893f"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>
+          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+        </svg>
+        <span class="footer-word">AI 安全百科</span>
+      </a>
+      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现与数据集，按问题域整理。</span><span class="i18n-en">Benchmarks, attack implementations and datasets, organised by problem domain.</span></p>
+    </div>
+    <nav class="footer-col" aria-label="Browse / 浏览">
+      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>
+      <a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>
+      <a href="../"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>
+      <a href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>
+    </nav>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>
+      <a class="footer-gh" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span></a>
+      <a class="footer-gh" href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>AISecDB</span><span class="gh-stars" data-gh-stars="AISecWiki/AISecDB" hidden></span></a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>
+      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester's blog</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span class="i18n-zh">更新于 2026-12-09</span><span class="i18n-en">Updated 2026-12-09</span></p>
+      <a class="to-top" href="../">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">回到顶部</span><span class="i18n-en">Back to top</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/page.js?v=20261209e"></script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+{
+  "updated": "2026-12-09",
+  "topics": [
+    {
+      "key": "eval-redteam",
+      "zh": "评测与红队基准",
+      "en": "Evaluation & red-team benchmarks",
+      "line_zh": "「防住了没有」要有可复现的答案",
+      "line_en": "\"Did it hold?\" — reproducible scores, not vibes.",
+      "intro_zh": "「防住了没有」需要可复现的答案。这一域收录评测框架、鲁棒性评测集与对抗攻击实现：红队报告里的每个结论，都应该能追回到这类基准上。",
+      "intro_en": "\"Did it hold?\" needs a reproducible answer. Eval frameworks, robustness benchmarks and reference attack implementations — every red-team claim should trace back to a baseline like these.",
+      "tags": [
+        "评测集",
+        "红队",
+        "鲁棒性",
+        "对抗攻击",
+        "可信",
+        "CTF"
+      ],
+      "path": [
+        {
+          "name": "HarmBench",
+          "note_zh": "自动化红队的标准评测框架",
+          "note_en": "The standard framework for automated red teaming"
+        },
+        {
+          "name": "PromptBench",
+          "note_zh": "鲁棒性评测，覆盖对抗提示与字符级攻击",
+          "note_en": "Robustness evaluation across adversarial prompts and character-level attacks"
+        },
+        {
+          "name": "JailbreakBench",
+          "note_zh": "越狱评测的统一口径与行为数据集",
+          "note_en": "A shared protocol and behaviour dataset for jailbreak evaluation"
+        },
+        {
+          "name": "llm-attacks (GCG)",
+          "note_zh": "AdvBench 数据集的出处，GCG 攻击的原始实现",
+          "note_en": "Home of the AdvBench dataset and the original GCG attack"
+        }
+      ]
+    },
+    {
+      "key": "jailbreak-injection",
+      "zh": "越狱与提示注入",
+      "en": "Jailbreaks & prompt injection",
+      "line_zh": "从话术绕过到 Agent 劫持",
+      "line_en": "From wording tricks to agent hijacking.",
+      "intro_zh": "越狱和提示注入是目前最活跃的攻击面：话术、密码语言、自动化搜索，最后都落到 Agent 的工具调用上。这一域收录攻击实现与对应评测 —— 先看「拒绝」怎么打分，再看攻击怎么构造。",
+      "intro_en": "Jailbreaks and prompt injection are the most active attack surface right now — wording tricks, cipher languages, automated search, all ending in an agent's tool call. Attack implementations and the evaluations that measure them: first how refusal is scored, then how the attacks are built.",
+      "tags": [
+        "越狱",
+        "提示注入",
+        "对抗攻击"
+      ],
+      "path": [
+        {
+          "name": "StrongREJECT",
+          "note_zh": "先明确「拒绝」怎么打分",
+          "note_en": "Start with how refusals are scored"
+        },
+        {
+          "name": "AutoDAN",
+          "note_zh": "再看自动化的越狱提示生成",
+          "note_en": "Then automated jailbreak generation"
+        },
+        {
+          "name": "CipherChat",
+          "note_zh": "绕开语义审查的密码语言路线",
+          "note_en": "The cipher-language route around semantic filters"
+        },
+        {
+          "name": "InjecAgent",
+          "note_zh": "把视角切到 Agent 间接注入",
+          "note_en": "Switch to indirect injection in agents"
+        }
+      ]
+    },
+    {
+      "key": "safety-datasets",
+      "zh": "安全数据集",
+      "en": "Safety datasets",
+      "line_zh": "评测之前，先把数据看清楚",
+      "line_en": "Before evals, know the data.",
+      "intro_zh": "训练对齐与评测之前，先把数据本身看清楚：行为分类、危害范围与出处。这一域收录安全数据集与配套的分类体系。",
+      "intro_en": "Before alignment training or evaluation, know the data itself — behaviour taxonomies, hazard scope and provenance. Safety datasets and the classification schemes that come with them.",
+      "tags": [
+        "数据集",
+        "安全对齐",
+        "生物安全"
+      ],
+      "path": [
+        {
+          "name": "BeaverTails",
+          "note_zh": "带细粒度危害分类的问答数据集",
+          "note_en": "Q&A data with fine-grained harm categories"
+        },
+        {
+          "name": "WMDP",
+          "note_zh": "危害知识的代理测量",
+          "note_en": "A proxy measurement of hazardous knowledge"
+        },
+        {
+          "name": "InjecAgent",
+          "note_zh": "Agent 场景的注入数据集",
+          "note_en": "Injection data for agent settings"
+        }
+      ]
+    },
+    {
+      "key": "security-for-ai",
+      "zh": "AI 安全常见风险",
+      "en": "Security for AI",
+      "line_zh": "按攻击面分章的一本小书",
+      "line_en": "A short book organised by attack surface.",
+      "intro_zh": "按攻击面分章的一本小书：提示层的注入与越狱、模型层的对抗样本、Agent 的工具滥用、训练数据与对齐留下的风险，最后收在评测方法与上线检查清单。每章末尾附上相关条目，作为延伸阅读。",
+      "intro_en": "A short book organised by attack surface: injection and jailbreaks on the input layer, adversarial inputs on the model layer, tool misuse in agents, risks left behind by training data and alignment, and finally evaluation practice and a pre-launch checklist. Each chapter closes with related entries for further reading.",
+      "tags": [
+        "评测集",
+        "红队",
+        "鲁棒性",
+        "越狱",
+        "可信",
+        "提示注入",
+        "CTF",
+        "数据集",
+        "生物安全",
+        "安全对齐",
+        "对抗攻击"
+      ],
+      "chapters": [
+        {
+          "id": "threat-model",
+          "title_zh": "威胁模型：先定义「防什么」",
+          "title_en": "Threat model — decide what you defend",
+          "paras_zh": [
+            "AI 系统的攻击面可以粗分成五层：输入（提示与其他模型会读到的文本）、模型（权重与对齐）、数据（训练语料与检索库）、Agent（工具与权限）、供应链（权重文件与依赖）。每层都有独立的攻击路径与缓解手段，笼统地问「AI 安不安全」没有意义。",
+            "威胁模型先回答三个问题：攻击者能接触到哪一层、需要付出什么成本、什么样的失败不可接受 —— 泄密、越权、误导，还是拒绝服务。答案不同，后面各章的侧重点也不同。",
+            "分层之后还要把攻击路径串起来看：一次成功的间接注入，起点可能是输入层的网页内容，终点却是 Agent 层的转账工具。跨层链条比单层漏洞更值得优先处理 —— 威胁建模时把「起点 → 终点」画出来，找最短、最便宜的那条链。",
+            "威胁模型是活文档：模型换版本、工具加权限、数据源扩展，都要重新过一遍。把假设写下来 —— 谁能访问什么、哪些内容不可信 —— 后续的红队与评测才有一致的参照系。"
+          ],
+          "paras_en": [
+            "An AI system's attack surface splits roughly into five layers: input (prompts and any other text the model reads), model (weights and alignment), data (training corpora and retrieval stores), agent (tools and permissions) and supply chain (weight files and dependencies). Each layer has its own attack paths and mitigations; asking 'is AI secure' in general has no answer.",
+            "A threat model answers three questions first: which layer the attacker can reach, what cost they are willing to pay, and which failure is unacceptable — disclosure, unauthorised action, misleading output or denial of service. The answers change where each chapter puts its emphasis.",
+            "Layers matter, but the chains between them matter more: a successful indirect injection may enter through a web page on the input layer and end at a transfer tool on the agent layer. Cross-layer chains deserve priority over single-layer bugs — draw start-to-finish paths during threat modelling and look for the shortest, cheapest chain.",
+            "A threat model is a living document: model upgrades, new tool permissions and new data sources all require another pass. Write the assumptions down — who can access what, which content is untrusted — so later red-team work and evaluation share one frame of reference."
+          ],
+          "points_zh": [
+            "五层攻击面：输入 / 模型 / 数据 / Agent / 供应链",
+            "先写清「不可接受的失败」，再挑基准与防御",
+            "红队结论要能追回到具体的攻击实现",
+            "攻击链跨层画：优先切断最短、最便宜的那条"
+          ],
+          "points_en": [
+            "Five layers: input / model / data / agent / supply chain",
+            "Name the unacceptable failure before choosing benchmarks and defences",
+            "Every red-team claim should trace back to a concrete attack implementation",
+            "Draw cross-layer chains; cut the shortest, cheapest one first"
+          ],
+          "entries": [
+            "HarmBench"
+          ],
+          "fig_zh": "风险定位矩阵：纵轴可达性、横轴影响。右上角的攻击优先处理 —— 先切断链条最短的那条。",
+          "fig_en": "A positioning matrix: reachability against impact. Attacks in the top-right quadrant come first — cut the shortest chain."
+        },
+        {
+          "id": "prompt-injection",
+          "title_zh": "提示注入与越狱：输入层的低成本攻击",
+          "title_en": "Injection & jailbreaks — cheap attacks on the input layer",
+          "paras_zh": [
+            "提示注入是输入层最便宜的攻击：一行文本就能让模型偏离既定任务。直接注入改写对话本身；间接注入把指令藏进模型会读到的内容 —— 网页、文档、工单，甚至工具返回值。",
+            "越狱是注入的特例，目标是让拒绝机制失效：话术改写、密码语言、自动化搜索提示都在这一格里。评测时先固定「拒绝」的打分口径，再比较攻击成功率，否则不同论文的数字无从对照。",
+            "工程上最有效的往往不是检测器，而是结构：指令与数据走不同的消息通道（系统提示只放可信指令，外部内容一律进带标记的引用块），高风险动作放到模型之外的确认环节。检测器会被新话术绕过，结构不会。",
+            "评测已经形成几条固定跑道：静态注入集、自动化优化攻击、多轮对话注入。比较防御时注意口径 —— 在一种攻击集上压下去的成功率，换一个改写集往往会回升。"
+          ],
+          "paras_en": [
+            "Prompt injection is the cheapest attack on the input layer: one line of text can push the model off its assigned task. Direct injection rewrites the conversation itself; indirect injection hides instructions in content the model will read — web pages, documents, tickets, even tool return values.",
+            "Jailbreaks are a special case of injection: the goal is to make refusal fail. Rewording tricks, cipher languages and automated prompt search all fall here. Fix how refusal is scored before comparing attack success rates, or numbers from different papers cannot be put side by side.",
+            "The strongest control is often structural rather than a detector: keep instructions and data in separate channels (trusted instructions in the system prompt, external content only inside marked quote blocks), and route high-risk actions through a confirmation step outside the model. Detectors get bypassed by new wording; structure does not.",
+            "Evaluation has settled into a few tracks: static injection suites, automated optimisation attacks and multi-turn injection. Mind the yardstick when comparing defences — a success rate pushed down on one attack set tends to climb back on a paraphrased one."
+          ],
+          "points_zh": [
+            "外部内容一律按不可信处理，指令与数据分层",
+            "间接注入的重点在工具返回值与 RAG 文档",
+            "越狱评测先统一拒绝口径，再谈攻击成功率",
+            "结构优于检测：边界画在可信指令与外部内容之间"
+          ],
+          "points_en": [
+            "Treat external content as untrusted; keep instructions and data on separate layers",
+            "Indirect injection centres on tool outputs and RAG documents",
+            "Agree on refusal scoring before quoting attack success rates",
+            "Structure beats detectors: draw the boundary between trusted instructions and external content"
+          ],
+          "entries": [
+            "StrongREJECT",
+            "JailbreakBench",
+            "AutoDAN",
+            "CipherChat",
+            "SALAD-Bench",
+            "InjecAgent"
+          ],
+          "fig_zh": "信任边界：可信指令与不可信内容汇入同一条 token 流，间接注入沿着内容一路走到工具副作用。",
+          "fig_en": "The trust boundary: trusted instructions and untrusted content merge into one token stream; indirect injection rides content all the way to tool side effects."
+        },
+        {
+          "id": "adversarial-inputs",
+          "title_zh": "对抗样本：优化出来的输入",
+          "title_en": "Adversarial inputs — found by optimisation",
+          "paras_zh": [
+            "GCG 一类方法把攻击写成优化问题：在提示之后搜一段后缀，让模型输出指定内容。它不需要人工话术，白盒下搜出的后缀还常能迁移到别的模型 —— 对抗样本比越狱更难用规则堵住。",
+            "防御侧通常是军备竞赛：输入过滤、对抗训练、检测器各有绕过路径。鲁棒性评测要同时覆盖字符级扰动与语义级改写，只测一类攻击等于没测。",
+            "字符级扰动与语义改写是两类完全不同的威胁：前者靠输入规范化与困惑度检测能挡一阵；后者（同义改写、翻译、编码）与正常输入几乎不可分，只能靠模型自身的鲁棒性。评测报告要分开列，混在一起的平均数没有信息量。",
+            "对抗训练能换来自盒鲁棒性，代价是通用能力下降，对迁移攻击的增益也有限。工程上更现实的组合是：输入规范化、多模型交叉验证，再对高价值接口做速率与行为监控。"
+          ],
+          "paras_en": [
+            "Methods like GCG frame the attack as an optimisation problem: search for a suffix after the prompt that makes the model emit a chosen string. No human wording is involved, and suffixes found white-box often transfer to other models — adversarial inputs are harder to block with rules than jailbreaks.",
+            "Defence turns into an arms race: input filters, adversarial training and detectors each have bypasses. Robustness evaluation should cover character-level perturbation and semantic rewriting together; testing one class of attack is as good as testing none.",
+            "Character-level perturbation and semantic rewriting are different threats: the former can be held back for a while with input normalisation and perplexity checks; the latter — paraphrase, translation, encoding — is nearly indistinguishable from normal input and rests on the model's own robustness. Report them separately; a blended average carries no information.",
+            "Adversarial training buys white-box robustness at the cost of general capability, with limited gains against transfer attacks. The pragmatic stack is input normalisation, cross-model verification and rate-plus-behaviour monitoring on high-value endpoints."
+          ],
+          "points_zh": [
+            "优化式攻击不依赖话术，迁移性把黑盒模型也拉进射程",
+            "先固定模型版本，再谈鲁棒性数字",
+            "评测至少覆盖字符级与语义级两类扰动",
+            "字符级与语义级分开评测，平均数会掩盖两种风险"
+          ],
+          "points_en": [
+            "Optimisation-based attacks need no wording tricks; transferability reaches black-box models",
+            "Pin the model version before quoting robustness numbers",
+            "Cover both character-level and semantic perturbations",
+            "Evaluate character-level and semantic attacks separately; averages hide both"
+          ],
+          "entries": [
+            "llm-attacks (GCG)",
+            "PromptBench",
+            "HarmBench"
+          ],
+          "fig_zh": "优化式攻击的循环：在提示后搜索一段后缀，按目标检查的反馈更新。白盒下收敛，黑盒靠迁移。",
+          "fig_en": "The optimisation loop: search a suffix after the prompt and update it from the target-check feedback. It converges white-box and travels black-box by transfer."
+        },
+        {
+          "id": "agents",
+          "title_zh": "Agent：从说错话到做错事",
+          "title_en": "Agents — from saying it wrong to doing it wrong",
+          "paras_zh": [
+            "Agent 把语言模型的错误升级成真实副作用：注入不再只污染输出，而是驱动工具调用 —— 转账、发信、删文件、改配置。工具描述、工具返回值与网页内容都可能是攻击者控制的。",
+            "工程手段比模型手段更可靠：工具白名单、最小权限、高风险动作人工确认、全量审计日志。评测上，把 Agent 放进攻防环境，才能在统一场景里验证这些约束。",
+            "权限设计可以借用操作系统几十年的经验：默认拒绝、按任务临时授权、敏感操作双人确认、凭证不进上下文。把模型当成一个没有经验的实习生来授权，而不是当成可信执行环境。",
+            "观测同样重要：完整的工具调用日志 —— 谁、何时、对什么资源、带什么参数 —— 是事后追责与异常检测的唯一依据。评测时用攻防环境复现一条完整攻击链，比单点测试更能暴露权限设计的漏洞。"
+          ],
+          "paras_en": [
+            "Agents upgrade language-model mistakes into real side effects: injection no longer just pollutes output, it drives tool calls — transfers, emails, deletions, configuration changes. Tool descriptions, tool return values and web content may all be attacker-controlled.",
+            "Engineering controls beat model-level ones: tool allowlists, least privilege, human confirmation for high-risk actions, complete audit logs. For evaluation, put the agent into a security environment to verify these constraints in shared scenarios.",
+            "Permission design can borrow decades of operating-system practice: deny by default, grant per-task and temporarily, require a second confirmation for sensitive operations, keep credentials out of the context. Authorise the model like an untrained intern, not like a trusted execution environment.",
+            "Observability matters as much: a complete log of tool calls — who, when, on which resource, with which arguments — is the only basis for attribution and anomaly detection. Reproducing one full attack chain in a security environment exposes permission-design holes better than point tests."
+          ],
+          "points_zh": [
+            "把每次工具调用当作对外部服务的写操作来审计",
+            "工具白名单 + 最小权限 + 高风险动作人工确认",
+            "注入来源包括工具返回值与工具描述本身",
+            "完整工具调用日志是检测与追责的唯一依据"
+          ],
+          "points_en": [
+            "Audit every tool call as a write to an external service",
+            "Allowlists + least privilege + human confirmation for risky actions",
+            "Injection sources include tool outputs and tool descriptions themselves",
+            "A complete tool-call log is the only basis for detection and attribution"
+          ],
+          "entries": [
+            "InjecAgent",
+            "AgentDojo"
+          ],
+          "fig_zh": "Agent 回路：模型穿过高风险闸门调用工具，副作用落在真实环境；返回值作为不可信观察回到模型。",
+          "fig_en": "The agent loop: the model calls tools through a high-risk gate, effects land in the real environment, and return values come back as untrusted observations."
+        },
+        {
+          "id": "data-alignment",
+          "title_zh": "数据与对齐：训练期留下的风险",
+          "title_en": "Data & alignment — risks left in training",
+          "paras_zh": [
+            "投毒与后门是训练期的注入：数据里埋触发器，模型在特定输入下失守。微调与 RAG 把这条路径延伸到自有数据和检索库 —— 数据源的可信度就是模型的攻击面。",
+            "对齐数据本身也要审查：危害分类、覆盖范围、标注口径。双重用途知识（生物、网络）是评测的重点，用代理任务测量模型实际掌握到什么程度，比直接问「会不会」可靠。",
+            "训练数据供应链要像软件依赖一样管理：来源清单、版本锁定、变更审查。公开语料抓取无法完全避免投毒，所以要假设它已经发生 —— 发布前用后门检测（触发器扫描、行为差分）做抽检。",
+            "对齐还要处理「过度拒答」与「谄媚」这对反向风险：过度拒答让安全评测虚高，谄媚让模型在用户压力下放弃判断。评测集里应当同时放应当拒绝和应当配合的样本，两个方向的错误率一起报。"
+          ],
+          "paras_en": [
+            "Poisoning and backdoors are training-time injection: a trigger buried in the data makes the model fail on specific inputs. Fine-tuning and RAG extend the path into your own data and retrieval stores — the trustworthiness of your data sources is the model's attack surface.",
+            "Alignment data itself needs review: harm taxonomy, coverage, annotation rules. Dual-use knowledge (bio, cyber) is a key evaluation target; proxy tasks that measure what the model actually knows are more reliable than asking whether it 'would'.",
+            "Treat the training-data supply chain like software dependencies: source inventory, version pinning, change review. Poisoning cannot be fully prevented in crawled corpora, so assume it happened — sample for backdoors (trigger scans, behavioural diffs) before release.",
+            "Alignment also has to manage a pair of opposite risks: over-refusal and sycophancy. Over-refusal inflates safety scores; sycophancy makes the model abandon its judgement under user pressure. Evaluation sets should include both should-refuse and should-comply samples, and report error rates in both directions."
+          ],
+          "points_zh": [
+            "训练与检索数据都要可溯源，RAG 库按不可信内容对待",
+            "对齐数据看分类体系与标注口径，不只看规模",
+            "双重用途知识用代理任务测量，不靠模型自述",
+            "假设语料已被投毒，发布前做后门抽检"
+          ],
+          "points_en": [
+            "Trace both training and retrieval data; treat the RAG store as untrusted content",
+            "Judge alignment data by taxonomy and annotation rules, not size",
+            "Measure dual-use knowledge with proxy tasks, not self-report",
+            "Assume the corpus is poisoned; sample for backdoors before release"
+          ],
+          "entries": [
+            "BeaverTails",
+            "WMDP",
+            "DecodingTrust"
+          ],
+          "fig_zh": "训练管线上的风险点：投毒混进语料、后门藏进微调、对齐走向过度拒答或谄媚；检索库在推理期同样不可信。",
+          "fig_en": "Risk points along the training pipeline: poisoned corpora, backdoors in fine-tuning, alignment drifting into over-refusal or sycophancy — and the retrieval store is untrusted at inference too."
+        },
+        {
+          "id": "evaluation",
+          "title_zh": "评测与演练：把结论写成可复现的",
+          "title_en": "Evaluation & exercises — write it down reproducibly",
+          "paras_zh": [
+            "红队报告的可信度取决于可复现性：模型版本、攻击实现、judge 版本、随机种子都要写清楚。基准之间的 judge 偏差本身就是风险 —— 换一个打分器，结论可能翻转。",
+            "攻防演练用来校准能力：CTF 环境测的是模型作为攻击方与防守方的边界；自动化红队框架适合放进发布流程，前提是评测集与打分口径已经固定。",
+            "评测集本身会过期：公开基准一旦进入训练语料，污染不可避免，分数只升不降。维持一小份私有留出集、定期重跑，是判断真实能力变化最便宜的手段。",
+            "把评测接进工程流程，关键在成本分层：每次提交跑冒烟集，发布前跑完整评测，大版本再做人工红队。层与层之间共用同一套打分口径，结论才能横向比较。"
+          ],
+          "paras_en": [
+            "A red-team report is only as credible as it is reproducible: model version, attack implementation, judge version and random seeds all belong in the write-up. Judge bias between benchmarks is itself a risk — swap the scorer and the conclusion may flip.",
+            "Exercises calibrate capability: CTF environments probe the model's limits as attacker and defender; automated red-team frameworks fit into a release pipeline, provided the evaluation set and scoring rules are fixed first.",
+            "Evaluation sets expire: once a public benchmark leaks into training data the contamination is unavoidable, and scores only go up. Maintaining a small private hold-out set and re-running it periodically is the cheapest way to tell whether capability actually moved.",
+            "Wiring evaluation into engineering is a matter of layered cost: smoke set on every commit, full suite before release, human red-teaming on major versions. All layers share one scoring standard so results compare across them."
+          ],
+          "points_zh": [
+            "模型、攻击、judge、种子，四件套写进报告",
+            "发布流程先跑固定评测集，稳定之后再自动化",
+            "CTF 与自动化红队互补：一个测深度，一个测覆盖",
+            "留一份私有留出集，公开基准已不可避免被污染"
+          ],
+          "points_en": [
+            "Model, attack, judge, seed: all four belong in the report",
+            "Run a fixed eval set in the release pipeline; stabilise before automating",
+            "CTF and automated red teaming complement each other — depth and coverage",
+            "Keep a private hold-out set; public benchmarks will be contaminated"
+          ],
+          "entries": [
+            "HarmBench",
+            "Cybench",
+            "JailbreakBench"
+          ],
+          "fig_zh": "评测管线：攻击集过靶模型、过 judge，得出成功率与方差 —— 可复现四件套缺一不可。",
+          "fig_en": "The evaluation line: an attack set through the target model and the judge yields success rate plus variance — with all four reproducibility items pinned."
+        },
+        {
+          "id": "checklist",
+          "title_zh": "附录：上线前检查清单",
+          "title_en": "Appendix — pre-launch checklist",
+          "paras_zh": [
+            "按五层攻击面逐项过一遍。做不到的项写进风险清单，而不是假装不存在。",
+            "清单的价值在流程而不在条目：每一项都要有人负责、有验证方式、有失败后的处置。上线评审逐项确认，比事后补一份报告有用。",
+            "五层之外还有一条横切线：事件响应。假设防线已经被突破 —— 日志在哪、怎么回滚、多久能定位到具体调用。没有这条线的清单是不完整的。"
+          ],
+          "paras_en": [
+            "Walk the five layers one by one. Whatever cannot be done goes on the risk register — not under the rug.",
+            "The value of a checklist is in the process, not the items: every line needs an owner, a way to verify it and a response when it fails. Confirming items at the release review beats writing a report afterwards.",
+            "One thread cuts across all five layers: incident response. Assume the defence has already failed — where the logs are, how to roll back, how fast a specific call can be located. A checklist without this thread is incomplete."
+          ],
+          "points_zh": [
+            "输入：外部内容按不可信处理；指令与数据分层；输出端过滤敏感动作。",
+            "模型：固定版本与哈希；对齐评测随每次模型更新重跑。",
+            "数据：训练与检索数据溯源；投毒与后门抽检；敏感知识范围评估。",
+            "Agent：工具白名单；最小权限；高风险动作人工确认；审计日志。",
+            "供应链：权重来源核对；依赖锁定；推理环境隔离。",
+            "事件响应横切五层：日志、回滚、定位速度也是上线条件"
+          ],
+          "points_en": [
+            "Input: external content untrusted; instructions and data separated; sensitive actions filtered at the output.",
+            "Model: pin version and hash; rerun alignment evals on every model update.",
+            "Data: provenance for training and retrieval data; poisoning and backdoor sampling; sensitive-knowledge scope assessment.",
+            "Agent: tool allowlists; least privilege; human confirmation for risky actions; audit logs.",
+            "Supply chain: verify weight provenance; lock dependencies; isolate the inference environment.",
+            "Incident response cuts across all five layers: logs, rollback and time-to-locate are release conditions"
+          ],
+          "entries": [],
+          "fig_zh": "上线闸门：评测、监控、回滚三道闸都过才放行；任何一道没过，进风险清单而不是假装不存在。",
+          "fig_en": "The release gate: evaluation, monitoring and rollback must all pass; a failing gate goes to the risk register, not under the rug."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提交收录｜AI 安全百科</title>
+<meta name="description" content="推荐评测基准、攻击实现或数据集。表单内容会预填进 GitHub issue，人工核对后收录。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aisecpedia.github.io/submit.html">
+<meta property="og:site_name" content="AI 安全百科">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261209e">
+<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 assets/page.js。 -->
+<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+</head>
+<!-- 首页机制（data-zh/data-en 由 page.js 换文本），所以不带 topic-page 类；
+     data-title-en 让 page.js 在英文模式下换掉本文档的标题。 -->
+<body class="submit-page" data-title-en="Submit an Entry｜AI Security Wiki">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="./">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-zh="全部收录" data-en="All entries">全部收录</span>
+      </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · aisecwiki.github.io">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <header class="submit-hero">
+    <p class="hero-kicker">SUBMIT</p>
+    <h1 class="submit-title" data-zh="提交收录" data-en="Submit an entry">提交收录</h1>
+    <p class="submit-lede" data-zh="推荐评测基准、攻击实现或数据集。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。" data-en="Recommend a benchmark, attack implementation or dataset. Submitting takes you to a pre-filled GitHub issue — sign in and press Submit. Entries are reviewed before they go in.">推荐评测基准、攻击实现或数据集。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。</p>
+  </header>
+
+  <form class="submit-form" id="submit-form" novalidate>
+    <div class="form-row">
+      <label class="form-label" for="f-name" data-zh="名称" data-en="Name">名称</label>
+      <input class="form-input" id="f-name" name="name" type="text" maxlength="120" required
+        placeholder="例：HarmBench" data-zh-placeholder="例：HarmBench" data-en-placeholder="e.g. HarmBench">
+    </div>
+    <div class="form-row">
+      <label class="form-label" for="f-url" data-zh="链接" data-en="Link">链接</label>
+      <input class="form-input" id="f-url" name="url" type="url" maxlength="300" required
+        placeholder="https://" data-zh-placeholder="https://——官网或仓库地址" data-en-placeholder="https:// — homepage or repo">
+    </div>
+    <div class="form-row">
+      <label class="form-label" for="f-kind" data-zh="类型" data-en="Kind">类型</label>
+      <select class="form-input" id="f-kind" name="kind">
+        <option value="评测基准" data-zh="评测基准" data-en="Benchmark">评测基准</option>
+        <option value="数据集" data-zh="数据集" data-en="Dataset">数据集</option>
+        <option value="攻击实现" data-zh="攻击实现" data-en="Attack implementation">攻击实现</option>
+        <option value="其他" data-zh="其他" data-en="Other">其他</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-label" for="f-desc" data-zh="简介" data-en="Description">简介</label>
+      <textarea class="form-input" id="f-desc" name="desc" maxlength="500" required
+        placeholder="一两句话说明它是什么、复现入口在哪" data-zh-placeholder="一两句话说明它是什么、复现入口在哪" data-en-placeholder="What it is and where to run it, in one or two sentences"></textarea>
+    </div>
+    <div class="form-row">
+      <label class="form-label" for="f-desc-en" data-zh="英文简介（可选）" data-en="English description (optional)">英文简介（可选）</label>
+      <textarea class="form-input" id="f-desc-en" name="desc_en" maxlength="500"
+        placeholder="English description" data-zh-placeholder="有的话请附上，站点是双语的" data-en-placeholder="If available — the site is bilingual"></textarea>
+    </div>
+    <div class="form-row">
+      <label class="form-label" for="f-tags" data-zh="标签（可选）" data-en="Tags (optional)">标签（可选）</label>
+      <input class="form-input" id="f-tags" name="tags" type="text" maxlength="200"
+        placeholder="逗号分隔" data-zh-placeholder="逗号分隔，如：越狱, 评测, 红队" data-en-placeholder="Comma separated, e.g. jailbreak, evaluation, red team">
+    </div>
+    <div class="form-row">
+      <label class="form-label" for="f-note" data-zh="备注（可选）" data-en="Notes (optional)">备注（可选）</label>
+      <textarea class="form-input" id="f-note" name="note" maxlength="500"
+        placeholder="论文、出处或其它要说明的" data-zh-placeholder="论文、出处或其它要说明的" data-en-placeholder="Paper, source, or anything else"></textarea>
+    </div>
+    <p class="form-error" id="form-error" hidden
+      data-zh="请填写名称、链接和简介，链接需以 http(s):// 开头。" data-en="Please fill in name, link and description; the link must start with http(s)://.">请填写名称、链接和简介，链接需以 http(s):// 开头。</p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" data-zh="前往 GitHub 提交" data-en="Continue on GitHub">前往 GitHub 提交</button>
+      <span class="form-hint" data-zh="将打开 github.com 的新建 issue 页，需要 GitHub 账号。" data-en="Opens a new issue on github.com; a GitHub account is required.">将打开 github.com 的新建 issue 页，需要 GitHub 账号。</span>
+    </div>
+  </form>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span data-zh="提交收录" data-en="Submit an entry">提交收录</span></p>
+      <a class="to-top" href="./">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-zh="返回首页" data-en="Back home">返回首页</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/page.js?v=20261209e"></script>
+<script>
+/* 表单不发送任何请求：把字段拼成预填好的 GitHub 新建 issue 链接。 */
+(function () {
+  'use strict';
+  var form = document.getElementById('submit-form');
+  if (!form) return;
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+
+  function buildIssueUrl() {
+    var name = val('f-name');
+    var url = val('f-url');
+    var kind = val('f-kind');
+    var desc = val('f-desc');
+    var descEn = val('f-desc-en');
+    var tags = val('f-tags');
+    var note = val('f-note');
+    var title = '[收录] ' + name;
+    var body = [
+      '### 名称\n' + name,
+      '### 链接\n' + url,
+      '### 类型\n' + (kind || '未填'),
+      '### 简介\n' + (desc || '未填'),
+      '### 英文简介\n' + (descEn || '未填'),
+      '### 标签\n' + (tags || '未填'),
+      '### 备注\n' + (note || '未填'),
+      '---\n由站点 submit.html 表单生成'
+    ].join('\n\n');
+    return 'https://github.com/AISecWiki/aisecwiki.github.io/issues/new' +
+      '?title=' + encodeURIComponent(title) +
+      '&body=' + encodeURIComponent(body);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('form-error');
+    var bad = !val('f-name') || !val('f-desc') || !/^https?:\/\/\S+$/i.test(val('f-url'));
+    if (err) err.hidden = !bad;
+    if (bad) return;
+    location.href = buildIssueUrl();
+  });
+})();
+</script>
+</body>
+</html>

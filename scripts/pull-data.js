@@ -26,6 +26,20 @@ const OUT = path.join(ROOT, 'data', 'entries.js');
 const EXTRA = path.join(ROOT, 'data', 'site-extra.json');
 const SOURCE = 'https://raw.githubusercontent.com/AISecpedia/AISecDB/main/entries.json';
 
+/* 站点定位是纯知识库：只保留「标准与数据集」一个板块。
+   AISecDB 里的文章、公司与开源工具板块都不再上站，构建时剔除。
+   白名单是显式的 —— 数据集以后新增板块，默认不会出现在站上。 */
+const KEEP_SECTIONS = ['resources'];
+
+/* 三个不再呈现的条目：Scanners-Box、CVE 档案（自家引流位）和
+   AI 安全威胁矩阵（aisecmatrix.org）。按 URL 精确匹配排除，
+   条目改名也不会漏。 */
+const EXCLUDE_URLS = new Set([
+  'https://github.com/We5ter/Scanners-Box',
+  'https://we5ter.github.io/cve/',
+  'https://aisecmatrix.org/'
+]);
+
 function arg(name) {
   const i = process.argv.indexOf(name);
   return i >= 0 ? process.argv[i + 1] : null;
@@ -111,10 +125,16 @@ function main() {
     }
 
     const extra = loadExtra();
+    const sections = D.sections.filter(function (s) { return KEEP_SECTIONS.indexOf(s.key) >= 0; });
+    const keep = new Set(sections.map(function (s) { return s.key; }));
+    const entries = D.entries.filter(function (e) {
+      return keep.has(e.section) && !EXCLUDE_URLS.has(e.url);
+    });
+    const dropped = D.entries.length - entries.length;
     const merged = {
       updated: D.updated || '',
-      sections: D.sections,
-      entries: D.entries,
+      sections: sections,
+      entries: entries,
       sponsors: extra.sponsors,
       friends: extra.friends
     };
@@ -136,14 +156,15 @@ function main() {
     fs.writeFileSync(OUT, header);
 
     const bySec = {};
-    D.entries.forEach(function (e) { bySec[e.section] = (bySec[e.section] || 0) + 1; });
+    entries.forEach(function (e) { bySec[e.section] = (bySec[e.section] || 0) + 1; });
     const tagSet = new Set();
-    D.entries.forEach(function (e) { (e.tags || []).forEach(function (t) { tagSet.add(t); }); });
+    entries.forEach(function (e) { (e.tags || []).forEach(function (t) { tagSet.add(t); }); });
 
     console.log('已写入 %s', path.relative(ROOT, OUT));
     console.log('  %d 个条目 / %d 个板块 / %d 个标签，updated=%s',
-      D.entries.length, D.sections.length, tagSet.size, D.updated || '(未设置)');
-    console.log('  ' + D.sections.map(function (s) { return (s.zh || s.key) + ' ' + (bySec[s.key] || 0); }).join(' · '));
+      entries.length, sections.length, tagSet.size, D.updated || '(未设置)');
+    console.log('  ' + sections.map(function (s) { return (s.zh || s.key) + ' ' + (bySec[s.key] || 0); }).join(' · '));
+    if (dropped) console.log('  已剔除 %d 个条目（板块白名单：%s；另排除 %d 个指定 URL）', dropped, KEEP_SECTIONS.join(', '), EXCLUDE_URLS.size);
     console.log('下一步：node scripts/gen-static.js');
   });
 }

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 Agent：从说错话到做错事 · AI 安全常见风险｜AI 安全百科</title>
+<meta name="description" content="Agent 把语言模型的错误升级成真实副作用：注入不再只污染输出，而是驱动工具调用 —— 转账、发信、删文件、改配置。工具描述、工具返回值与网页内容都可能是攻击者控制的。">
+<link rel="canonical" href="https://aisecpedia.github.io/topics/security-for-ai/04-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="04 Agent：从说错话到做错事 · AI 安全常见风险｜AI 安全百科">
+<meta property="og:description" content="Agent 把语言模型的错误升级成真实副作用：注入不再只污染输出，而是驱动工具调用 —— 转账、发信、删文件、改配置。工具描述、工具返回值与网页内容都可能是攻击者控制的。">
+<meta property="og:url" content="https://aisecpedia.github.io/topics/security-for-ai/04-agents.html">
+<meta property="og:site_name" content="AI 安全百科">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/logo-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css?v=20261209e">
+<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 安全百科",
+          "item": "https://aisecpedia.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "知识地图",
+          "item": "https://aisecpedia.github.io/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI 安全常见风险",
+          "item": "https://aisecpedia.github.io/topics/security-for-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Agent：从说错话到做错事",
+          "item": "https://aisecpedia.github.io/topics/security-for-ai/04-agents.html"
+        }
+      ]
+    },
+    {
+      "@type": "Chapter",
+      "name": "Agent：从说错话到做错事",
+      "url": "https://aisecpedia.github.io/topics/security-for-ai/04-agents.html",
+      "position": 4,
+      "isPartOf": {
+        "@type": "Book",
+        "name": "AI 安全常见风险",
+        "url": "https://aisecpedia.github.io/topics/security-for-ai/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="topic-page book-page">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../../">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="../../">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>
+      </a>
+      <a class="nav-submit" href="../../submit.html">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span class="i18n-zh">提交收录</span><span class="i18n-en">Submit</span>
+      </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · AISecWiki/aisecwiki.github.io">
+        <svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <a class="icon-btn" href="../../#search" title="搜索 / Search" aria-label="搜索 / Search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </a>
+      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="topic-crumb" aria-label="Breadcrumb">
+    <a href="../../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><a href="./"><span class="i18n-zh">AI 安全常见风险</span><span class="i18n-en">Security for AI</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">Agent：从说错话到做错事</span><span class="i18n-en">Agents — from saying it wrong to doing it wrong</span></b>
+  </nav>
+
+  <div class="book-layout">
+    <aside class="book-side" aria-label="章节 / Chapters">
+      <div class="book-side-head">
+        <span class="book-side-kicker"><span class="i18n-zh">目录</span><span class="i18n-en">Contents</span></span>
+        <a class="book-side-title" href="./"><span class="i18n-zh">AI 安全常见风险</span><span class="i18n-en">Security for AI</span></a>
+      </div>
+      <nav class="book-side-nav">
+        <a href="01-threat-model.html"><span class="book-side-num">01</span><span class="i18n-zh">威胁模型：先定义「防什么」</span><span class="i18n-en">Threat model — decide what you defend</span></a>
+        <a href="02-prompt-injection.html"><span class="book-side-num">02</span><span class="i18n-zh">提示注入与越狱：输入层的低成本攻击</span><span class="i18n-en">Injection &amp; jailbreaks — cheap attacks on the input layer</span></a>
+        <a href="03-adversarial-inputs.html"><span class="book-side-num">03</span><span class="i18n-zh">对抗样本：优化出来的输入</span><span class="i18n-en">Adversarial inputs — found by optimisation</span></a>
+        <a href="04-agents.html" class="is-current" aria-current="page"><span class="book-side-num">04</span><span class="i18n-zh">Agent：从说错话到做错事</span><span class="i18n-en">Agents — from saying it wrong to doing it wrong</span></a>
+        <a href="05-data-alignment.html"><span class="book-side-num">05</span><span class="i18n-zh">数据与对齐：训练期留下的风险</span><span class="i18n-en">Data &amp; alignment — risks left in training</span></a>
+        <a href="06-evaluation.html"><span class="book-side-num">06</span><span class="i18n-zh">评测与演练：把结论写成可复现的</span><span class="i18n-en">Evaluation &amp; exercises — write it down reproducibly</span></a>
+        <a href="07-checklist.html"><span class="book-side-num">07</span><span class="i18n-zh">附录：上线前检查清单</span><span class="i18n-en">Appendix — pre-launch checklist</span></a>
+      </nav>
+      <p class="book-side-meta"><span class="i18n-zh">7 章 · 更新于 2026-12-09</span><span class="i18n-en">7 chapters · Updated 2026-12-09</span></p>
+    </aside>
+    <div class="book-main">
+      <article class="chapter" id="agents">
+        <header class="chapter-head chapter-head-page">
+          <span class="chapter-num" aria-hidden="true">04</span>
+          <h1 class="chapter-title"><span class="i18n-zh">Agent：从说错话到做错事</span><span class="i18n-en">Agents — from saying it wrong to doing it wrong</span></h1>
+        </header>
+        <div class="chapter-body">
+        <p><span class="i18n-zh">Agent 把语言模型的错误升级成真实副作用：注入不再只污染输出，而是驱动工具调用 —— 转账、发信、删文件、改配置。工具描述、工具返回值与网页内容都可能是攻击者控制的。</span><span class="i18n-en">Agents upgrade language-model mistakes into real side effects: injection no longer just pollutes output, it drives tool calls — transfers, emails, deletions, configuration changes. Tool descriptions, tool return values and web content may all be attacker-controlled.</span></p>
+        <p><span class="i18n-zh">工程手段比模型手段更可靠：工具白名单、最小权限、高风险动作人工确认、全量审计日志。评测上，把 Agent 放进攻防环境，才能在统一场景里验证这些约束。</span><span class="i18n-en">Engineering controls beat model-level ones: tool allowlists, least privilege, human confirmation for high-risk actions, complete audit logs. For evaluation, put the agent into a security environment to verify these constraints in shared scenarios.</span></p>
+        <p><span class="i18n-zh">权限设计可以借用操作系统几十年的经验：默认拒绝、按任务临时授权、敏感操作双人确认、凭证不进上下文。把模型当成一个没有经验的实习生来授权，而不是当成可信执行环境。</span><span class="i18n-en">Permission design can borrow decades of operating-system practice: deny by default, grant per-task and temporarily, require a second confirmation for sensitive operations, keep credentials out of the context. Authorise the model like an untrained intern, not like a trusted execution environment.</span></p>
+        <p><span class="i18n-zh">观测同样重要：完整的工具调用日志 —— 谁、何时、对什么资源、带什么参数 —— 是事后追责与异常检测的唯一依据。评测时用攻防环境复现一条完整攻击链，比单点测试更能暴露权限设计的漏洞。</span><span class="i18n-en">Observability matters as much: a complete log of tool calls — who, when, on which resource, with which arguments — is the only basis for attribution and anomaly detection. Reproducing one full attack chain in a security environment exposes permission-design holes better than point tests.</span></p>
+        </div>
+        <figure class="chapter-figure">
+          <svg viewBox="0 0 560 280" aria-hidden="true">
+            <defs><marker id="fg4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah"/></marker><marker id="fg4g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="f-ah-g"/></marker></defs>
+            <rect class="f-line-g f-dash" x="178" y="18" width="368" height="220" rx="10"/>
+            <text class="f-l f-g" x="184" y="12">permission boundary</text>
+            <rect class="f-box" x="24" y="46" width="130" height="56" rx="8"/>
+            <text class="f-t" x="89" y="70" text-anchor="middle">MODEL</text>
+            <text class="f-l" x="89" y="86" text-anchor="middle">plans · calls</text>
+            <line class="f-line" x1="154" y1="74" x2="184" y2="74" marker-end="url(#fg4)"/>
+            <rect class="f-box-g f-dash" x="192" y="32" width="170" height="84" rx="8"/>
+            <text class="f-t" x="277" y="56" text-anchor="middle">HIGH-RISK GATE</text>
+            <text class="f-l" x="277" y="74" text-anchor="middle">allowlist · least priv.</text>
+            <text class="f-l" x="277" y="90" text-anchor="middle">human confirm</text>
+            <line class="f-line" x1="362" y1="74" x2="384" y2="74" marker-end="url(#fg4)"/>
+            <rect class="f-box" x="392" y="46" width="140" height="56" rx="8"/>
+            <text class="f-t" x="462" y="70" text-anchor="middle">TOOLS</text>
+            <text class="f-l" x="462" y="86" text-anchor="middle">APIs · files</text>
+            <line class="f-line-g" x1="462" y1="102" x2="462" y2="142" marker-end="url(#fg4g)"/>
+            <rect class="f-box-g" x="352" y="148" width="180" height="50" rx="8"/>
+            <text class="f-t" x="442" y="170" text-anchor="middle">ENVIRONMENT</text>
+            <text class="f-l" x="442" y="186" text-anchor="middle">real side effects</text>
+            <path class="f-line" d="M352 172H89V106" marker-end="url(#fg4)"/>
+            <text class="f-l" x="220" y="164" text-anchor="middle">untrusted observations</text>
+          </svg>
+          <figcaption><span class="i18n-zh">图 04 · Agent 回路：模型穿过高风险闸门调用工具，副作用落在真实环境；返回值作为不可信观察回到模型。</span><span class="i18n-en">Figure 04 · The agent loop: the model calls tools through a high-risk gate, effects land in the real environment, and return values come back as untrusted observations.</span></figcaption>
+        </figure>
+        <ul class="chapter-points">
+          <li><span class="i18n-zh">把每次工具调用当作对外部服务的写操作来审计</span><span class="i18n-en">Audit every tool call as a write to an external service</span></li>
+          <li><span class="i18n-zh">工具白名单 + 最小权限 + 高风险动作人工确认</span><span class="i18n-en">Allowlists + least privilege + human confirmation for risky actions</span></li>
+          <li><span class="i18n-zh">注入来源包括工具返回值与工具描述本身</span><span class="i18n-en">Injection sources include tool outputs and tool descriptions themselves</span></li>
+          <li><span class="i18n-zh">完整工具调用日志是检测与追责的唯一依据</span><span class="i18n-en">A complete tool-call log is the only basis for detection and attribution</span></li>
+        </ul>
+        <p class="chapter-entries"><span class="chapter-entries-label"><span class="i18n-zh">延伸阅读</span><span class="i18n-en">Further reading</span></span><a href="https://github.com/uiuc-kang-lab/InjecAgent" target="_blank" rel="noopener noreferrer">InjecAgent</a><a href="https://github.com/ethz-spylab/agentdojo" target="_blank" rel="noopener noreferrer">AgentDojo</a></p>
+      </article>
+
+      <nav class="book-pager" aria-label="章节导航 / Chapter navigation">
+        <a class="pager-prev" href="03-adversarial-inputs.html"><span class="pager-dir"><span class="i18n-zh">← 上一章</span><span class="i18n-en">← Previous</span></span><b><span class="i18n-zh">对抗样本：优化出来的输入</span><span class="i18n-en">Adversarial inputs — found by optimisation</span></b></a>
+        <a class="pager-next" href="05-data-alignment.html"><span class="pager-dir"><span class="i18n-zh">下一章 →</span><span class="i18n-en">Next →</span></span><b><span class="i18n-zh">数据与对齐：训练期留下的风险</span><span class="i18n-en">Data &amp; alignment — risks left in training</span></b></a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brandcol">
+      <a class="footer-brand" href="../../">
+        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd6a4"></stop>
+              <stop offset="1" stop-color="#b8893f"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>
+          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+        </svg>
+        <span class="footer-word">AI 安全百科</span>
+      </a>
+      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现与数据集，按问题域整理。</span><span class="i18n-en">Benchmarks, attack implementations and datasets, organised by problem domain.</span></p>
+    </div>
+    <nav class="footer-col" aria-label="Browse / 浏览">
+      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>
+      <a href="../../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>
+      <a href="../../"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>
+      <a href="../../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>
+    </nav>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>
+      <a class="footer-gh" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span></a>
+      <a class="footer-gh" href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>AISecDB</span><span class="gh-stars" data-gh-stars="AISecWiki/AISecDB" hidden></span></a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>
+      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester's blog</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span class="i18n-zh">更新于 2026-12-09</span><span class="i18n-en">Updated 2026-12-09</span></p>
+      <a class="to-top" href="../../">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">回到顶部</span><span class="i18n-en">Back to top</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/page.js?v=20261209e"></script>
+</body>
+</html>
