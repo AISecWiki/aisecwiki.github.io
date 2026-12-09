@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         感谢提交。请先在 Issues 和站点里搜索，确认没有重复；人工核对后才会收录。
-        从站点 [submit.html](https://aisecpedia.github.io/submit.html) 提交会自动填好同样的字段。
+        从站点 [submit.html](https://aisecwiki.github.io/submit.html) 提交会自动填好同样的字段。
   - type: input
     id: name
     attributes:

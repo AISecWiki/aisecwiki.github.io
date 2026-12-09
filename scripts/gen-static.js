@@ -33,7 +33,7 @@ const INDEX = path.join(ROOT, 'index.html');
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const TOPICS_SRC = path.join(ROOT, 'data', 'topics.json');
 const TOPICS_DIR = path.join(ROOT, 'topics');
-const SITE = 'https://aisecpedia.github.io/';
+const SITE = 'https://aisecwiki.github.io/';
 
 /* GitHub 仓库入口：org 已从 AISecpedia 改名为 AISecWiki（旧链接会被 301 到新址）。
    star 数由 page.js 从 api.github.com 拉取并本地缓存，构建期不写死。 */

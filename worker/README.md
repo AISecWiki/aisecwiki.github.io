@@ -1,6 +1,6 @@
 # AISecpedia 搜索 Worker
 
-Cloudflare Workers AI 代理，给 [aisecpedia.github.io](https://aisecpedia.github.io) 的搜索框提供 LLM 语义搜索。
+Cloudflare Workers AI 代理，给 [aisecwiki.github.io](https://aisecwiki.github.io) 的搜索框提供 LLM 语义搜索。
 数据来自 [AISecDB](https://github.com/AISecpedia/AISecDB)，模型用 Workers AI 免费额度内的 `@cf/meta/llama-3.1-8b-instruct-fp8`。
 
 ## 架构
@@ -14,7 +14,7 @@ Cloudflare Workers AI 代理，给 [aisecpedia.github.io](https://aisecpedia.git
 
 - 模型只返回「条目名 + 理由」，URL / 描述由 Worker 从本地数据回填，**杜绝幻觉链接**。
 - 数据发布前同步进 `src/data.js`，运行时不跨域取数据（raw.githubusercontent.com 国内常被阻断）。
-- CORS 只放行 `ALLOWED_ORIGIN`（默认 `https://aisecpedia.github.io`）+ localhost 调试。
+- CORS 只放行 `ALLOWED_ORIGIN`（默认 `https://aisecwiki.github.io`）+ localhost 调试。
 
 ## 端点
 

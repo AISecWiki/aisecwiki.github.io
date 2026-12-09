@@ -8,74 +8,74 @@
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aisecpedia.github.io/</loc>
+    <loc>https://aisecwiki.github.io/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <!-- PRERENDER:TOPICS:START 由 scripts/gen-static.js 生成，勿手改 -->
   <url>
-    <loc>https://aisecpedia.github.io/topics/eval-redteam.html</loc>
+    <loc>https://aisecwiki.github.io/topics/eval-redteam.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/jailbreak-injection.html</loc>
+    <loc>https://aisecwiki.github.io/topics/jailbreak-injection.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/safety-datasets.html</loc>
+    <loc>https://aisecwiki.github.io/topics/safety-datasets.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/security-for-ai/</loc>
+    <loc>https://aisecwiki.github.io/topics/security-for-ai/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/security-for-ai/01-threat-model.html</loc>
+    <loc>https://aisecwiki.github.io/topics/security-for-ai/01-threat-model.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/security-for-ai/02-prompt-injection.html</loc>
+    <loc>https://aisecwiki.github.io/topics/security-for-ai/02-prompt-injection.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/security-for-ai/03-adversarial-inputs.html</loc>
+    <loc>https://aisecwiki.github.io/topics/security-for-ai/03-adversarial-inputs.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/security-for-ai/04-agents.html</loc>
+    <loc>https://aisecwiki.github.io/topics/security-for-ai/04-agents.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/security-for-ai/05-data-alignment.html</loc>
+    <loc>https://aisecwiki.github.io/topics/security-for-ai/05-data-alignment.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/security-for-ai/06-evaluation.html</loc>
+    <loc>https://aisecwiki.github.io/topics/security-for-ai/06-evaluation.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aisecpedia.github.io/topics/security-for-ai/07-checklist.html</loc>
+    <loc>https://aisecwiki.github.io/topics/security-for-ai/07-checklist.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
