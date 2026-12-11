@@ -548,62 +548,84 @@ button, select, input { font: inherit; color: inherit; }
   color: #857a65;
 }
 
-/* ── 广告位 ──────────────────────────────────────────────
+/* ── 赞助 / 合作位 ─────────────────────────────────────────
    全部是静态 SVG 占位图，链接先指向 #，不挂 iframe / 第三方脚本。
-   桌面 970×250 横幅 + 内容间 300×250 卡片，尺寸写死在 img 上防抖动。 */
-.ad-band {
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: 1.7rem 1.25rem 0;
+   hero 不挂广告：首页横幅在列表底部、末条之后（970×90 / 728×90），
+   300×250 作为列表末的低调合作位条目。 */
+.ad-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: .56rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.4;
+  color: var(--text-muted);
+  opacity: .85;
 }
-.ad-banner {
+
+.ad-slot {
+  margin: 2.4rem 0 2.8rem;
+  text-align: center;
+}
+.ad-slot .ad-eyebrow { margin-bottom: .55rem; }
+.ad-slot-link {
   display: block;
   max-width: 970px;
   margin: 0 auto;
-  border-radius: 16px;
-  box-shadow: 0 30px 70px -46px rgb(0 0 0 / 60%);
-  transition: transform .2s ease, box-shadow .2s ease;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  overflow: hidden;
+  transition: border-color .2s ease;
 }
-.ad-banner:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 36px 80px -46px rgb(0 0 0 / 72%);
+.ad-slot-link:hover {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+  text-decoration: none;
 }
-.ad-banner picture { display: block; }
-.ad-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 970 / 250;
-  object-fit: cover;
-  border-radius: 16px;
+.ad-slot-link picture { display: block; }
+.ad-slot-link img { display: block; width: 100%; height: auto; }
+@media (max-width: 1023px) {
+  .ad-slot-link img { max-width: 728px; margin: 0 auto; aspect-ratio: 728 / 90; }
 }
 
-.ad-card {
-  width: 300px;
-  max-width: 100%;
-  margin: 3rem auto .25rem;
+.ad-partner {
+  margin: 2.8rem 0 .5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
 }
-.ad-card-link {
-  display: block;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 24px 54px -42px rgb(56 42 16 / 55%);
-  transition: transform .2s ease, box-shadow .2s ease;
+.ad-partner-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: 1.5rem;
 }
-.ad-card-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 30px 60px -40px rgb(56 42 16 / 62%);
+.ad-partner-copy { display: flex; flex-direction: column; gap: .35rem; }
+.ad-partner-title {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .01em;
 }
-.ad-card img { display: block; width: 100%; height: auto; }
-.ad-card-note {
-  margin: .55rem 0 0;
-  text-align: center;
+.ad-partner-note {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: .58rem;
-  letter-spacing: .16em;
+  letter-spacing: .1em;
   color: var(--text-muted);
-  opacity: .72;
 }
+.ad-partner-link {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  overflow: hidden;
+  transition: border-color .2s ease;
+}
+.ad-partner-link:hover {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+  text-decoration: none;
+}
+.ad-partner-link img { display: block; width: 100%; height: auto; }
 
 /* ── Page shell ──────────────────────────────────────────── */
 .page {
@@ -1306,9 +1328,11 @@ body.is-locked { overflow: hidden; }
 
 @media (max-width: 767px) {
   .wiki-layout { display: block; padding-top: 1.2rem; }
-  .ad-band { padding: 1.1rem .9rem 0; }
-  .ad-banner, .ad-banner img { border-radius: 13px; }
-  .ad-banner img { aspect-ratio: 600 / 320; }
+  .ad-slot { margin: 2rem 0 2.3rem; }
+  .ad-slot-link img { border-radius: 0; }
+  .ad-partner { margin-top: 2.2rem; }
+  .ad-partner-body { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .ad-partner-link { width: 100%; max-width: 240px; }
   .wiki-side {
     position: fixed;
     top: 0;
@@ -1370,8 +1394,7 @@ body.is-locked { overflow: hidden; }
   .hero-stat-n { font-size: 1.55rem; }
   .hero-stat-l { text-align: left; font-size: .62rem; }
   .hero-panel-foot { padding-top: .7rem; }
-  .ad-banner img { border-radius: 11px; }
-  .ad-card { margin-top: 2.3rem; }
+  .ad-partner { margin-top: 1.8rem; }
   .topics { margin-top: 2rem; }
   .topics-grid { grid-template-columns: minmax(0, 1fr); }
   .chapter-title { font-size: 1.08rem; }
@@ -1430,6 +1453,5 @@ textarea.form-input { resize: vertical; min-height: 84px; }
   .wiki-side { transition: none; }
   .modal-panel { animation: none; }
   .hero-glow-a { animation: none; }
-  .ad-banner, .ad-card-link { transition: none; }
-  .ad-banner:hover, .ad-card-link:hover { transform: none; }
+  .ad-slot-link, .ad-partner-link { transition: none; }
 }

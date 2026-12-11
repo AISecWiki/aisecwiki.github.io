@@ -459,7 +459,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261211b">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261211c">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -614,7 +614,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261211b">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261211c">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1217,6 +1217,20 @@ function main() {
     return { lang: 'en', q: '', sec: 'all', tag: '', sort: 'default' };
   });
 
+  /* 首页窄幅赞助位：放在列表底部、末条内容之后，不再贴着 hero。
+     静态 SVG 占位，970×90 / 728×90 两版由 <picture> 按视口选，不挂第三方脚本。 */
+  const AD_STRIP =
+    '\n        <aside class="ad-slot" aria-label="赞助位招租 / Sponsored placement">\n' +
+    '          <p class="ad-eyebrow"><span data-zh="SPONSOR · 合作位" data-en="SPONSOR · Partner slot">SPONSOR · 合作位</span></p>\n' +
+    '          <a class="ad-slot-link" href="#" aria-label="赞助位招租 / Sponsored placement">\n' +
+    '            <picture>\n' +
+    '              <source media="(max-width: 1023px)" srcset="assets/ads/ad-leaderboard-728x90.svg">\n' +
+    '              <img src="assets/ads/ad-leaderboard-970x90.svg" width="970" height="90" alt="AD SLOT · 赞助位招租" loading="lazy" decoding="async">\n' +
+    '            </picture>\n' +
+    '          </a>\n' +
+    '        </aside>\n' +
+    '        ';
+
   const out = R.blocksHtml(R.ALL, { noSectionId: true });
   const outEn = RE.blocksHtml(RE.ALL, { noSectionId: true });
   if (!out.shown) throw new Error('渲染出 0 个条目，检查 data/entries.js');
@@ -1241,8 +1255,8 @@ function main() {
   let html = fs.readFileSync(INDEX, 'utf8');
   html = inject(html, 'LIST', dirHead +
     '      <div id="list">\n' +
-    '        <div data-lang-group="zh">' + readable(out.html) + '</div>\n' +
-    '        <div data-lang-group="en">' + readable(outEn.html) + '</div>\n' +
+    '        <div data-lang-group="zh">' + readable(out.html) + AD_STRIP + '</div>\n' +
+    '        <div data-lang-group="en">' + readable(outEn.html) + AD_STRIP + '</div>\n' +
     '        <p class="list-empty" id="list-empty" hidden data-zh="没有匹配的条目，换个关键词试试。" data-en="No matching entries — try another keyword.">没有匹配的条目，换个关键词试试。</p>\n' +
     '      </div>');
   html = inject(html, 'LD',
