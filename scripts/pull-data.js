@@ -26,9 +26,9 @@ const OUT = path.join(ROOT, 'data', 'entries.js');
 const EXTRA = path.join(ROOT, 'data', 'site-extra.json');
 const SOURCE = 'https://raw.githubusercontent.com/AISecpedia/AISecDB/main/entries.json';
 
-/* 站点定位是知识库：保留「标准与数据集」和「学者 / 期刊 / 会议」板块。
-   AISecDB 里的文章、公司与开源工具板块都不上站，构建时剔除。
-   白名单是显式的 —— 数据集以后新增板块，默认不会出现在站上。 */
+/* 站点定位是知识库：保留「标准与数据集」（构建时再按标签拆成标准 / 数据集）
+   和「学者 / 期刊 / 会议」板块。AISecDB 里的文章、公司与开源工具板块都不上站，
+   构建时剔除。白名单是显式的 —— 数据集以后新增板块，默认不会出现在站上。 */
 const KEEP_SECTIONS = ['resources', 'scholars', 'journals', 'conferences'];
 
 /* 三个不再呈现的条目：Scanners-Box、CVE 档案（自家引流位）和

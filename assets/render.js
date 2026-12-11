@@ -219,11 +219,26 @@
           ? '<h2 class="block-head"><span>' + esc(isEn() ? s.en : s.zh) + '</span>' +
             '<span class="block-n">' + list.length + '</span></h2>'
           : '';
+        /* 板块内再分组（如红队产品的商用 / 开源）：每组一个小标题，
+           卡片与排序逻辑不变，产品卡的弹窗入口也保持原样。 */
+        var body = '<div class="grid">' + list.map(function (e) { return card(e, opts); }).join('') + '</div>';
+        if (s.groups && s.groups.length) {
+          var gh = opts.noSectionHead ? 'h2' : 'h3';
+          body = s.groups.map(function (g) {
+            var items = list.filter(function (e) { return (e.group || s.groups[0].key) === g.key; });
+            if (!items.length) return '';
+            return '<div class="group" data-group="' + esc(g.key) + '">' +
+              '<' + gh + ' class="group-head"><span>' + esc(isEn() ? g.en : g.zh) + '</span>' +
+              '<span class="group-n">' + items.length + '</span></' + gh + '>' +
+              '<div class="grid">' + items.map(function (e) { return card(e, opts); }).join('') + '</div>' +
+            '</div>';
+          }).join('');
+        }
         html += '<section class="block"' + (opts.noSectionId ? '' : ' id="sec-' + esc(s.key) + '"') +
           ' style="--cat:' + esc(s.color || '') + '">' +
           head +
           (blurb && !opts.noSectionHead ? '<p class="block-desc">' + esc(blurb) + '</p>' : '') +
-          '<div class="grid">' + list.map(function (e) { return card(e, opts); }).join('') + '</div>' +
+          body +
         '</section>';
       });
       return { html: html, shown: shown };

@@ -87,6 +87,26 @@ function mergeCatalog(D, C) {
   return D;
 }
 
+/* AISecDB 的 resources 把标准与数据集混在一个板块里；站点展示层按「标准」
+   标签把它拆成 standards / datasets 两个板块。data/entries.js 是 pull-data.js
+   的只读快照，保持原样，这里只改本次构建内存中的 section 与板块表。 */
+function splitResources(D) {
+  const standards = D.sections.find(function (s) { return s.key === 'standards'; });
+  const datasets = D.sections.find(function (s) { return s.key === 'datasets'; });
+  if (!standards || !datasets) throw new Error('data/site-catalog.js 缺少 standards / datasets 板块定义');
+  const idx = D.sections.findIndex(function (s) { return s.key === 'resources'; });
+  D.entries.forEach(function (e) {
+    if (e.section !== 'resources') return;
+    e.section = (e.tags || []).indexOf('标准') >= 0 ? 'standards' : 'datasets';
+  });
+  const rest = D.sections.filter(function (s) {
+    return s.key !== 'resources' && s.key !== 'standards' && s.key !== 'datasets';
+  });
+  const at = idx < 0 ? 0 : idx;
+  D.sections = rest.slice(0, at).concat([standards, datasets], rest.slice(at));
+  return D;
+}
+
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -95,22 +115,16 @@ function esc(s) {
 
 /* 板块 → schema.org 类型 */
 const SCHEMA_TYPE = {
-  resources: 'CreativeWork',
+  standards: 'CreativeWork',
+  datasets: 'Dataset',
   scholars: 'Person',
   journals: 'Periodical',
   conferences: 'Event',
   redteam: 'SoftwareApplication'
 };
 
-/* 「标准与数据集」板块是混装的，带这两个标签的按 Dataset 声明更准确 */
-const DATASET_TAGS = ['数据集', '评测集'];
-
 function entryType(e) {
-  let type = SCHEMA_TYPE[e.section] || 'CreativeWork';
-  if (e.section === 'resources' && (e.tags || []).some(function (t) { return DATASET_TAGS.indexOf(t) >= 0; })) {
-    type = 'Dataset';
-  }
-  return type;
+  return SCHEMA_TYPE[e.section] || 'CreativeWork';
 }
 
 function slug(name, used) {
@@ -155,7 +169,7 @@ function buildLd(ALL) {
     '@graph': [{
       '@type': 'ItemList',
       name: 'AI 安全百科',
-      description: '收录的 AI 安全评测基准、攻击实现、数据集、学者、期刊与会议。',
+      description: '收录的 AI 安全标准、评测基准、数据集、攻击实现、学者、期刊与会议。',
       url: SITE,
       numberOfItems: items.length,
       itemListElement: items
@@ -279,9 +293,11 @@ function modalHtml() {
 }
 
 /* 首页左侧的知识地图：每个问题域一条索引，放进 aside；
-   窄屏时同一块内容变成抽屉，不另生成一份 DOM。 */
+   窄屏时同一块内容变成抽屉，不另生成一份 DOM。
+   topics.json 里标了 nav 的主题改挂在顶栏，这里只列剩下的。 */
 function topicBand(info) {
-  const items = info.map(function (x, i) {
+  const shown = info.filter(function (x) { return !x.T.nav; });
+  const items = shown.map(function (x, i) {
     const T = x.T;
     const num = String(i + 1).padStart(2, '0');
     /* 书本式主题按章节计数，其余按收录条目数 */
@@ -296,16 +312,38 @@ function topicBand(info) {
         '<span class="topic-item-name" data-zh="' + esc(T.zh) + '" data-en="' + esc(T.en || T.zh) + '">' + esc(T.zh) + '</span>' +
         '<span class="topic-item-cnt" data-zh="' + esc(cnt.zh) + '" data-en="' + esc(cnt.en) + '">' + esc(cnt.zh) + '</span>' +
       '</span>\n' +
-      '      <span class="topic-item-line" data-zh="' + esc(T.line_zh || '') + '" data-en="' + esc(T.line_en || T.line_zh || '') + '">' + esc(T.line_zh || '') + '</span>\n' +
     '    </a>';
   }).join('\n');
 
   return '  <div class="topics">\n' +
-    '    <p class="topics-hint" data-zh="' + info.length + ' 个主题" data-en="' + info.length + (info.length === 1 ? ' topic' : ' topics') + '">' + info.length + ' 个主题</p>\n' +
+    '    <p class="topics-hint" data-zh="' + shown.length + ' 个主题" data-en="' + shown.length + (shown.length === 1 ? ' topic' : ' topics') + '">' + shown.length + ' 个主题</p>\n' +
     '    <div class="topics-grid">\n' +
     items + '\n' +
     '    </div>\n' +
     '  </div>';
+}
+
+/* 顶栏与窄屏菜单里的主题入口：topics.json 标了 nav 的主题按顺序生成，
+   两处共用同一份配置，不手写链接。 */
+function navTopicLinks(info) {
+  return info.filter(function (x) { return x.T.nav; }).map(function (x) {
+    const T = x.T;
+    const href = T.chapters && T.chapters.length ? 'topics/' + T.key + '/' : 'topics/' + T.key + '.html';
+    return '      <a class="nav-link nav-link-topic" href="' + esc(href) + '">\n' +
+      '        <span data-zh="' + esc(T.zh) + '" data-en="' + esc(T.nav_en || T.en || T.zh) + '">' + esc(T.zh) + '</span>\n' +
+      '      </a>';
+  }).join('\n');
+}
+
+function navMenuLinks(info) {
+  return info.filter(function (x) { return x.T.nav; }).map(function (x) {
+    const T = x.T;
+    const href = T.chapters && T.chapters.length ? 'topics/' + T.key + '/' : 'topics/' + T.key + '.html';
+    return '        <a class="nav-menu-link" href="' + esc(href) + '">\n' +
+      '          <span data-zh="' + esc(T.zh) + '" data-en="' + esc(T.nav_en || T.en || T.zh) + '">' + esc(T.zh) + '</span>\n' +
+      '          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
+      '        </a>';
+  }).join('\n');
 }
 
 /* 主题页之间按「共享条目数」算相关度：主题的标签集基本互不重叠，
@@ -475,7 +513,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261211d">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261211f">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -596,7 +634,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261211a"></script>\n' +
+'<script src="../assets/page.js?v=20261211c"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -630,7 +668,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261211d">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261211f">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -721,7 +759,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261211a"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261211c"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1221,7 +1259,7 @@ function pruneTopicPages(keep) {
 function main() {
   /* AISecDB 快照 + 站点补充目录（标准/框架、AI 红队产品），合并后再预渲染。
      补充目录独立于 entries.js，pull-data.js 更新快照不会丢站点侧条目。 */
-  const D = mergeCatalog(loadData(), loadCatalog());
+  const D = splitResources(mergeCatalog(loadData(), loadCatalog()));
   const render = require(path.join(ROOT, 'assets', 'render.js'));
 
   /* 预渲染状态：中文 / 全部板块 / 推荐排序。首页没有搜索和筛选，这就是唯一的一版。 */
@@ -1302,20 +1340,34 @@ function main() {
     });
 
     html = inject(html, 'TOPICS', topicBand(info), '  ');
+    html = inject(html, 'NAVTOPICS', navTopicLinks(info), '      ');
+    html = inject(html, 'NAVMENU', navMenuLinks(info), '    ');
 
     /* Hero 右侧的收录概览：数字全部来自本次构建，不手写。
-       「标准 / 框架」按标签统计，「红队产品」按 kind 统计。 */
-    const heroStandards = R.ALL.filter(function (e) {
-      return (e.tags || []).indexOf('标准') >= 0;
-    }).length;
+       一个总数 + 六个板块，总数跨整行，其余按板块顺序排。 */
+    const heroStandards = R.ALL.filter(function (e) { return e.section === 'standards'; }).length;
+    const heroDatasets = R.ALL.filter(function (e) { return e.section === 'datasets'; }).length;
+    const heroScholars = R.ALL.filter(function (e) { return e.section === 'scholars'; }).length;
+    const heroJournals = R.ALL.filter(function (e) { return e.section === 'journals'; }).length;
+    const heroConferences = R.ALL.filter(function (e) { return e.section === 'conferences'; }).length;
     const heroProducts = R.ALL.filter(function (e) { return e.kind === 'product'; }).length;
     const heroTopics = TJ.topics.length;
     const heroFootZh = heroTopics + ' 个主题' + (updated ? ' · 更新于 ' + updated : '');
     const heroFootEn = heroTopics + (heroTopics === 1 ? ' topic' : ' topics') + (updated ? ' · Updated ' + updated : '');
-    const heroStats =
-      '          <div class="hero-stat"><span class="hero-stat-n" data-zh="' + out.shown + '" data-en="' + out.shown + '">' + out.shown + '</span><span class="hero-stat-l" data-zh="收录条目" data-en="entries">收录条目</span></div>\n' +
-      '          <div class="hero-stat"><span class="hero-stat-n" data-zh="' + heroStandards + '" data-en="' + heroStandards + '">' + heroStandards + '</span><span class="hero-stat-l" data-zh="标准 / 框架" data-en="standards">标准 / 框架</span></div>\n' +
-      '          <div class="hero-stat"><span class="hero-stat-n" data-zh="' + heroProducts + '" data-en="' + heroProducts + '">' + heroProducts + '</span><span class="hero-stat-l" data-zh="红队产品" data-en="products">红队产品</span></div>';
+    const heroStat = function (n, zh, en, total) {
+      return '          <div class="hero-stat' + (total ? ' hero-stat--total' : '') + '">' +
+        '<span class="hero-stat-n" data-zh="' + n + '" data-en="' + n + '">' + n + '</span>' +
+        '<span class="hero-stat-l" data-zh="' + zh + '" data-en="' + en + '">' + zh + '</span></div>';
+    };
+    const heroStats = [
+      heroStat(out.shown, '收录条目', 'entries', true),
+      heroStat(heroStandards, '标准', 'standards'),
+      heroStat(heroDatasets, '数据集', 'datasets'),
+      heroStat(heroScholars, '学者', 'scholars'),
+      heroStat(heroJournals, '期刊', 'journals'),
+      heroStat(heroConferences, '会议', 'conferences'),
+      heroStat(heroProducts, '红队产品', 'products')
+    ].join('\n');
     html = inject(html, 'HEROSTATS', heroStats, '          ');
     html = inject(html, 'HEROFOOT',
       '            <span data-zh="' + esc(heroFootZh) + '" data-en="' + esc(heroFootEn) + '">' + esc(heroFootZh) + '</span>',

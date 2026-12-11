@@ -135,6 +135,10 @@
       var any = Array.prototype.some.call(b.querySelectorAll('.card'), function (c) { return !c.hidden; });
       b.hidden = !any;
     });
+    list.querySelectorAll('.group').forEach(function (g) {
+      var any = Array.prototype.some.call(g.querySelectorAll('.card'), function (c) { return !c.hidden; });
+      g.hidden = !any;
+    });
     var group = list.querySelector('[data-lang-group="zh"]');
     var n = group ? group.querySelectorAll('.card:not([hidden])').length : 0;
     if (listEmpty) listEmpty.hidden = !(q && !n);
@@ -160,7 +164,41 @@
     applySearch('');
   }
 
+  /* ── 窄屏导航菜单 ─────────────────────────────────────────
+     980px 以下顶栏只留图标，文字链接（知识地图 / 全部收录 /
+     两个主题入口）收进这张面板；点击外部、Esc 或选中链接后关闭。 */
+  var navMenu = document.getElementById('nav-menu');
+  var navMore = document.getElementById('nav-more');
+  var navMq = window.matchMedia ? window.matchMedia('(min-width: 981px)') : null;
+
+  function navMenuOpen() { return !!(navMenu && !navMenu.hidden); }
+  function setNavMenu(open) {
+    if (!navMenu || !navMore) return;
+    navMenu.hidden = !open;
+    navMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (navMore) navMore.addEventListener('click', function () {
+    var open = !navMenuOpen();
+    if (open) closeSearch();
+    setNavMenu(open);
+  });
+  if (navMenu) {
+    navMenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setNavMenu(false); });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (!navMenuOpen()) return;
+    if (navMenu.contains(e.target) || (navMore && navMore.contains(e.target))) return;
+    setNavMenu(false);
+  });
+  if (navMq && navMq.addEventListener) {
+    navMq.addEventListener('change', function (e) { if (e.matches) setNavMenu(false); });
+  }
+
   if (searchToggle) searchToggle.addEventListener('click', function () {
+    if (navMenuOpen()) setNavMenu(false);
     if (searchPanel.hidden) openSearch(true);
     else closeSearch();
   });
@@ -170,6 +208,7 @@
     if (e.key === 'Escape') {
       if (modalOpen()) { closeProductModal(); return; }
       if (drawerOpen()) { setDrawer(false); return; }
+      if (navMenuOpen()) { setNavMenu(false); return; }
       closeSearch();
       return;
     }

@@ -2,6 +2,8 @@
  *
  * 这份文件只服务 aisecwiki.github.io 的展示，不写回 AISecDB：
  *   - 新增标准/框架，以及带有 kind:"product" 的 AI 红队产品。
+ *   - 条目仍按 AISecDB 的原始板块写 section:"resources"；scripts/gen-static.js
+ *     在构建时按「标准」标签把它拆进 standards / datasets 两个展示板块。
  *   - scripts/gen-static.js 在构建时把它合并进 entries.js 的 sections / entries，
  *     再统一预渲染；浏览器端只读取 updated 字段填页脚日期。
  *   - 同步逻辑：pull-data.js 覆盖 entries.js 后，这份补充目录仍然独立存在，
@@ -13,17 +15,32 @@ window.AISECWIKI_CATALOG = {
   "updated": "2026-12-11",
   "sections": [
     {
-      "key": "resources",
-      "desc": "评测集、攻击实现与可引用的标准框架 —— 写红队报告和治理材料时绕不开的那几份。",
-      "desc_en": "Eval sets, attack implementations and citable standards — the references you can't skip in a red-team report or a governance memo."
+      "key": "standards",
+      "zh": "标准",
+      "en": "Standards",
+      "color": "#B8893F",
+      "desc": "官方标准、治理框架与合规文本 —— 写方案、做评审时逐条对照。",
+      "desc_en": "Official standards, governance frameworks and compliance texts — clause-by-clause references for proposals and reviews."
+    },
+    {
+      "key": "datasets",
+      "zh": "数据集",
+      "en": "Datasets",
+      "color": "#FB5607",
+      "desc": "评测基准、安全数据集与攻击实现 —— 红队与对齐评测的可复现输入。",
+      "desc_en": "Benchmarks, safety datasets and attack implementations — reproducible inputs for red-team and alignment evaluation."
     },
     {
       "key": "redteam",
       "zh": "AI 红队产品",
       "en": "AI red-team products",
       "color": "#8a5a3a",
-      "desc": "把 AI 红队从一次性服务变成持续能力的商业产品 —— 官方页面可查，定位各有侧重。",
-      "desc_en": "Commercial products that turn AI red teaming into a repeatable capability — official pages checked, each with a different focus."
+      "desc": "把 AI 红队从一次性服务变成持续能力的产品 —— 按商业模式分商用、开源两组，定位各有侧重。",
+      "desc_en": "Products that turn AI red teaming into a repeatable capability — grouped into commercial and open source, each with a different focus.",
+      "groups": [
+        { "key": "commercial", "zh": "商用", "en": "Commercial" },
+        { "key": "open", "zh": "开源", "en": "Open source" }
+      ]
     }
   ],
   "entries": [
@@ -111,6 +128,7 @@ window.AISECWIKI_CATALOG = {
       "name": "RedAgents",
       "section": "redteam",
       "kind": "product",
+      "group": "commercial",
       "url": "https://redagents.cn/",
       "vendor": "微步在线 ThreatBook",
       "vendor_en": "ThreatBook",
@@ -126,6 +144,7 @@ window.AISECWIKI_CATALOG = {
       "name": "AI-PTS",
       "section": "redteam",
       "kind": "product",
+      "group": "commercial",
       "url": "https://www.nsfocus.com.cn/html/2026/651_0528/289.html",
       "vendor": "绿盟科技 NSFOCUS",
       "vendor_en": "NSFOCUS",
@@ -140,6 +159,7 @@ window.AISECWIKI_CATALOG = {
       "name": "XBOW",
       "section": "redteam",
       "kind": "product",
+      "group": "commercial",
       "url": "https://xbow.com/",
       "vendor": "XBOW",
       "desc": "用自主 Agent 大规模测试 Web 应用与 API，并给出可复现利用链的渗透测试平台。",
@@ -154,6 +174,7 @@ window.AISECWIKI_CATALOG = {
       "name": "HiddenLayer",
       "section": "redteam",
       "kind": "product",
+      "group": "commercial",
       "url": "https://www.hiddenlayer.com/platform/",
       "vendor": "HiddenLayer",
       "logo": "assets/logos/hiddenlayer-com.png",
@@ -168,6 +189,7 @@ window.AISECWIKI_CATALOG = {
       "name": "Cisco AI Defense",
       "section": "redteam",
       "kind": "product",
+      "group": "commercial",
       "url": "https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
       "vendor": "Cisco",
       "logo": "assets/logos/org-cisco-ai-defense.png",
@@ -182,6 +204,7 @@ window.AISECWIKI_CATALOG = {
       "name": "Mindgard",
       "section": "redteam",
       "kind": "product",
+      "group": "commercial",
       "url": "https://mindgard.ai/",
       "vendor": "Mindgard",
       "desc": "以攻击为先的 AI 安全平台，把 AI 红队、风险评估与修复验证串成闭环。",
@@ -195,6 +218,7 @@ window.AISECWIKI_CATALOG = {
       "name": "Lakera",
       "section": "redteam",
       "kind": "product",
+      "group": "commercial",
       "url": "https://www.lakera.ai/",
       "vendor": "Lakera（Check Point）",
       "vendor_en": "Lakera (Check Point)",
@@ -210,6 +234,7 @@ window.AISECWIKI_CATALOG = {
       "name": "Gray Swan",
       "section": "redteam",
       "kind": "product",
+      "group": "commercial",
       "url": "https://www.grayswan.ai/",
       "vendor": "Gray Swan",
       "desc": "以对抗测试网络与运行时防护为核心的 AI 安全平台。",
@@ -223,6 +248,7 @@ window.AISECWIKI_CATALOG = {
       "name": "Promptfoo",
       "section": "redteam",
       "kind": "product",
+      "group": "open",
       "url": "https://www.promptfoo.dev/",
       "vendor": "Promptfoo",
       "desc": "开源的 LLM 红队与评测工具，把安全测试接进 CI/CD。",
