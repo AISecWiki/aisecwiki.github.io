@@ -93,10 +93,10 @@ button, select, input { font: inherit; color: inherit; }
    香槟金徽章 + 墨色书页。mark 是内联 SVG，字标与英文副标是
    Masthead 上的活文本，任何分辨率都清晰。 */
 .brand-mark { width: 34px; height: 34px; flex: none; transition: opacity .18s ease; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-word { font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; color: #f3eee1; }
-.brand-tag { font-family: var(--font-mono); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: #9a9284; }
-[data-lang="en"] .brand-tag { font-size: .6rem; }
+.brand-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.brand-word { font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; color: #f3eee1; white-space: nowrap; }
+/* 副标固定为英文，字号与字距按「不超过中文字标宽度」收敛，避免把品牌区撑宽 */
+.brand-tag { font-family: var(--font-mono); font-size: .59375rem; letter-spacing: .04em; text-transform: uppercase; color: #9a9284; white-space: nowrap; }
 .brand:hover .brand-mark { opacity: .85; }
 
 .topnav { display: flex; align-items: center; gap: .35rem; }
@@ -1362,7 +1362,7 @@ body.is-locked { overflow: hidden; }
   .page { padding: 0 .9rem 3rem; }
   .masthead-inner { padding: 0 .9rem; gap: .5rem; }
   .brand-word { font-size: 1.02rem; }
-  .brand-tag { font-size: .56rem; }
+  .brand-tag { font-size: .5375rem; letter-spacing: .03em; }
   .nav-submit { padding: .34rem .62rem; font-size: .78rem; }
   .topnav { gap: .25rem; }
   .nav-link { display: none; }
@@ -1401,6 +1401,24 @@ body.is-locked { overflow: hidden; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .footer-main { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 2.4rem .9rem 2rem; }
   .footer-bottom-inner { padding: 1rem .9rem 1.4rem; }
+}
+
+/* 窄屏主题页：顶栏多一枚提交按钮和搜索图标，返回入口收成单个箭头，
+   把整行宽度留给品牌标，避免字标与英文副标被挤到换行。 */
+@media (max-width: 480px) {
+  .masthead-inner { padding: 0 .7rem; gap: .35rem; }
+  .brand { gap: .45rem; }
+  .brand-mark { width: 30px; height: 30px; }
+  .topnav { gap: .15rem; }
+  .topic-page .nav-link { padding: .3rem .4rem; min-height: 30px; }
+  .topic-page .nav-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* ── 提交收录表单（submit.html） ────────────────────────────
