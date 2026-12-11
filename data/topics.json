@@ -17,6 +17,9 @@
         "可信",
         "CTF"
       ],
+      "sections": [
+        "resources"
+      ],
       "path": [
         {
           "name": "HarmBench",
@@ -52,6 +55,9 @@
         "越狱",
         "提示注入",
         "对抗攻击"
+      ],
+      "sections": [
+        "resources"
       ],
       "path": [
         {
@@ -89,6 +95,9 @@
         "安全对齐",
         "生物安全"
       ],
+      "sections": [
+        "resources"
+      ],
       "path": [
         {
           "name": "BeaverTails",
@@ -123,6 +132,9 @@
         "清单",
         "威胁矩阵"
       ],
+      "sections": [
+        "resources"
+      ],
       "path": [
         {
           "name": "OWASP Top 10 for LLM Applications",
@@ -156,6 +168,9 @@
       "intro_en": "AI red-team products turn offensive capability into software that runs continuously: autonomous pentesting, attack simulation, evaluation and runtime protection each have a different focus. This topic collects official product pages from vendors at home and abroad; open a card for its positioning and a short profile, with a link to the vendor site.",
       "tags": [
         "红队产品"
+      ],
+      "sections": [
+        "redteam"
       ],
       "path": [
         {
@@ -200,6 +215,9 @@
         "生物安全",
         "安全对齐",
         "对抗攻击"
+      ],
+      "sections": [
+        "resources"
       ],
       "chapters": [
         {
@@ -451,6 +469,117 @@
           "entries": [],
           "fig_zh": "上线闸门：评测、监控、回滚三道闸都过才放行；任何一道没过，进风险清单而不是假装不存在。",
           "fig_en": "The release gate: evaluation, monitoring and rollback must all pass; a failing gate goes to the risk register, not under the rug."
+        }
+      ]
+    },
+    {
+      "key": "scholars",
+      "zh": "AI 安全学者",
+      "en": "AI security scholars",
+      "line_zh": "论文和项目背后的人",
+      "line_en": "The people behind the papers and projects.",
+      "intro_zh": "同一个方向反复出现的名字，才值得追。这一域按研究侧重索引学者：模型安全、对抗攻防、隐私、评测与对齐 —— 从一个人的主页和论文列表，能顺着找到一条技术线的源头。",
+      "intro_en": "Names that keep showing up in a field are worth following. Scholars indexed by research focus — model security, adversarial attack and defence, privacy, evaluation and alignment — so a homepage and publication list lead back to the source of a line of work.",
+      "tags": [
+        "学者"
+      ],
+      "sections": [
+        "scholars"
+      ],
+      "path": [
+        {
+          "name": "Dawn Song",
+          "note_zh": "从对抗机器学习到智能体安全",
+          "note_en": "From adversarial ML to agentic security"
+        },
+        {
+          "name": "Nicolas Papernot",
+          "note_zh": "对抗样本与隐私保护的早期代表",
+          "note_en": "An early voice on adversarial examples and privacy"
+        },
+        {
+          "name": "Dan Hendrycks",
+          "note_zh": "把安全评测做成公共基准",
+          "note_en": "Turning safety evaluation into public benchmarks"
+        },
+        {
+          "name": "Yarin Gal",
+          "note_zh": "不确定性量化与大模型风险评估",
+          "note_en": "Uncertainty quantification and LLM risk assessment"
+        }
+      ]
+    },
+    {
+      "key": "journals",
+      "zh": "期刊",
+      "en": "Journals",
+      "line_zh": "慢一点，但更完整的研究",
+      "line_en": "Slower, but more complete research.",
+      "intro_zh": "会议抢首发，期刊给完整版。这一域收录安全与 AI 交叉方向的期刊：系统安全、隐私、取证与 AI 治理 —— 写综述、看完整实验和判断一项工作的分量时用得上。",
+      "intro_en": "Conferences take the first announcement; journals carry the full version. Journals at the intersection of security and AI — systems security, privacy, forensics and AI governance — useful for surveys, full experiments and weighing a piece of work.",
+      "tags": [
+        "期刊"
+      ],
+      "sections": [
+        "journals"
+      ],
+      "path": [
+        {
+          "name": "IEEE Transactions on Dependable and Secure Computing (TDSC)",
+          "note_zh": "系统可靠性与安全的老牌汇刊",
+          "note_en": "A long-standing transactions on dependable and secure systems"
+        },
+        {
+          "name": "IEEE Transactions on Information Forensics and Security (TIFS)",
+          "note_zh": "取证、隐私与生物识别的交叉刊",
+          "note_en": "Forensics, privacy and biometrics across disciplines"
+        },
+        {
+          "name": "Computers & Security",
+          "note_zh": "安全工程与应用研究的常青刊",
+          "note_en": "A steady venue for security engineering and applied research"
+        },
+        {
+          "name": "AI and Ethics",
+          "note_zh": "AI 治理与伦理讨论的跨学科出口",
+          "note_en": "An interdisciplinary outlet for AI governance and ethics"
+        }
+      ]
+    },
+    {
+      "key": "conferences",
+      "zh": "会议",
+      "en": "Conferences",
+      "line_zh": "论文首发，同行见面",
+      "line_en": "Where papers debut and peers meet.",
+      "intro_zh": "安全顶会发系统与攻防，机器学习会议发模型侧的方法。这一域把两类会场放在一起：四大安全顶会、AI 安全专门会议，以及 Black Hat / DEF CON 这样的工业场。",
+      "intro_en": "Security venues publish systems and attack research; machine-learning conferences publish methods on the model side. Both live here: the four top security conferences, dedicated AI security meetings, and industry events such as Black Hat and DEF CON.",
+      "tags": [
+        "会议"
+      ],
+      "sections": [
+        "conferences"
+      ],
+      "path": [
+        {
+          "name": "IEEE Symposium on Security and Privacy (S&P)",
+          "note_zh": "安全四大顶会之首",
+          "note_en": "The first among the four top security conferences"
+        },
+        {
+          "name": "USENIX Security Symposium",
+          "note_zh": "系统安全与攻防研究的重镇",
+          "note_en": "A mainstay of systems security and attack research"
+        },
+        {
+          "name": "ACM Conference on Computer and Communications Security (CCS)",
+          "note_zh": "安全与密码学的大型会场",
+          "note_en": "A large venue spanning security and cryptography"
+        },
+        {
+          "name": "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
+          "note_zh": "AI 安全专门会议",
+          "note_en": "A conference dedicated to AI security"
         }
       ]
     }

@@ -43,7 +43,14 @@
     '自主渗透': 'Autonomous pentesting', '多智能体': 'Multi-agent',
     'AI 安全平台': 'AI security platform', '攻击模拟': 'Attack simulation',
     '运行时防护': 'Runtime protection', '模型评测': 'Model evaluation',
-    '开源': 'Open source', 'Agent 安全': 'Agent security'
+    '开源': 'Open source', 'Agent 安全': 'Agent security',
+    'LLM 安全': 'LLM security', '隐私': 'Privacy', '智能体安全': 'Agent security',
+    '成员推断': 'Membership inference', '联邦学习': 'Federated learning',
+    '数据安全': 'Data security', '深伪检测': 'Deepfake detection',
+    '网络攻防': 'Cyber offense & defence', '后门': 'Backdoors',
+    '系统安全': 'Systems security', 'AI 安全': 'AI security',
+    '学者': 'Scholar', '期刊': 'Journal', '会议': 'Conference',
+    '顶会': 'Top conference', '学术': 'Academic', '工业': 'Industry', '研讨会': 'Workshop'
   };
 
   function create(D, getState) {

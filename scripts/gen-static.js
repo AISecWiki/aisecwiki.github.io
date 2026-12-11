@@ -17,7 +17,8 @@
  *      + ItemList；sitemap.xml 里的 PRERENDER:TOPICS 块同步收录。
  *
  * topics.json 是站点侧的策展层，AISecDB 保持纯数据：条目按 tags 自动归入主题，
- * 新增条目只要带上对应标签就会出现在主题页里，不需要手工维护成员列表。
+ * 也可以用 sections 限定板块；新增条目只要带上对应标签就会出现在主题页里，
+ * 不需要手工维护成员列表。
  *
  * 用法：改完 data/entries.js 或 data/topics.json 后跑一次
  *   node scripts/gen-static.js
@@ -95,6 +96,9 @@ function esc(s) {
 /* 板块 → schema.org 类型 */
 const SCHEMA_TYPE = {
   resources: 'CreativeWork',
+  scholars: 'Person',
+  journals: 'Periodical',
+  conferences: 'Event',
   redteam: 'SoftwareApplication'
 };
 
@@ -151,7 +155,7 @@ function buildLd(ALL) {
     '@graph': [{
       '@type': 'ItemList',
       name: 'AI 安全百科',
-      description: '收录的 AI 安全评测基准、攻击实现与数据集。',
+      description: '收录的 AI 安全评测基准、攻击实现、数据集、学者、期刊与会议。',
       url: SITE,
       numberOfItems: items.length,
       itemListElement: items
@@ -185,10 +189,12 @@ function loadTopics() {
   return { updated: x.updated || '', topics: Array.isArray(x.topics) ? x.topics : [] };
 }
 
-/* 主题成员完全由标签决定：和任一主题标签相交即收录。策展意图都在标签选择上，
-   不在成员名单里 —— 这样数据集加了新条目，主题页自动跟进。 */
+/* 主题成员由板块与标签共同决定：sections 可选，用来把主题限定在特定板块；
+   和主题任一标签相交即收录。策展意图落在板块与标签上，不在成员名单里 ——
+   这样数据集加了新条目，主题页自动跟进。 */
 function memberOf(T, ALL) {
   return ALL.filter(function (e) {
+    if (T.sections && T.sections.indexOf(e.section) < 0) return false;
     return (e.tags || []).some(function (g) { return T.tags.indexOf(g) >= 0; });
   });
 }
@@ -199,6 +205,7 @@ function validateTopics(topics, ALL) {
   const keys = new Set();
   const tagsInData = new Set();
   ALL.forEach(function (e) { (e.tags || []).forEach(function (t) { tagsInData.add(t); }); });
+  const sectionsInData = new Set(ALL.map(function (e) { return e.section; }));
   const names = new Set(ALL.map(function (e) { return e.name; }));
 
   topics.forEach(function (T, i) {
@@ -214,6 +221,15 @@ function validateTopics(topics, ALL) {
       T.tags.forEach(function (t) {
         if (!tagsInData.has(t)) warns.push(T.key + ': 标签「' + t + '」在当前数据集里没有条目使用');
       });
+    }
+    if (T.sections !== undefined) {
+      if (!Array.isArray(T.sections) || !T.sections.length) {
+        errs.push(T.key + ': sections 必须是非空数组');
+      } else {
+        T.sections.forEach(function (s) {
+          if (!sectionsInData.has(s)) errs.push(T.key + ': 板块「' + s + '」在当前数据集里不存在');
+        });
+      }
     }
     (T.path || []).forEach(function (p) {
       if (!p || !p.name) errs.push(T.key + ': path 项缺 name');
