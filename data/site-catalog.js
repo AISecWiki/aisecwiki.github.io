@@ -64,71 +64,6 @@ window.AISECWIKI_CATALOG = {
       "status": "featured"
     },
     {
-      "name": "ISO/IEC 42001:2023",
-      "section": "resources",
-      "url": "https://www.iso.org/standard/81230.html",
-      "publisher": "ISO/IEC",
-      "desc": "首个 AI 管理体系国际标准，规定组织建立、运行并持续改进 AI 管理体系的要求。",
-      "desc_en": "The first international management-system standard for AI, specifying requirements to establish, run and continually improve an AI management system.",
-      "tags": ["标准", "合规", "治理"],
-      "added": "2026-12-11"
-    },
-    {
-      "name": "TC260-003 生成式人工智能服务安全基本要求",
-      "name_en": "TC260-003 Basic Security Requirements for Generative AI Services",
-      "section": "resources",
-      "url": "https://www.tc260.org.cn/front/postDetail.html?id=20240301164054",
-      "publisher": "全国网络安全标准化技术委员会（TC260）",
-      "publisher_en": "TC260 (China)",
-      "logo": "assets/logos/tc260-org-cn.ico",
-      "desc": "从语料来源、模型输出、安全措施到评估方法，给出生成式 AI 服务应满足的基本安全要求。",
-      "desc_en": "Basic security requirements for generative AI services, covering corpus sources, model output, security measures and evaluation methods.",
-      "tags": ["标准", "合规", "治理"],
-      "added": "2026-12-11"
-    },
-    {
-      "name": "EU AI Act（Regulation (EU) 2024/1689）",
-      "section": "resources",
-      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
-      "publisher": "European Union",
-      "desc": "欧盟具有法律约束力的 AI 监管条例，按风险等级规定禁止性用途、透明度与合规义务。",
-      "desc_en": "The EU's binding AI regulation, setting prohibited practices, transparency duties and compliance obligations according to risk level.",
-      "tags": ["标准", "合规", "治理"],
-      "added": "2026-12-11"
-    },
-    {
-      "name": "NIST AI 600-1 Generative AI Profile",
-      "section": "resources",
-      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
-      "publisher": "NIST",
-      "logo": "assets/logos/nist-gov.ico",
-      "desc": "配合 AI RMF 使用的生成式 AI 专项画像，列出 12 类风险并给出对应建议动作。",
-      "desc_en": "The Generative AI Profile that accompanies the AI RMF, listing 12 risk categories with suggested actions.",
-      "tags": ["标准", "框架", "治理"],
-      "added": "2026-12-11"
-    },
-    {
-      "name": "NIST AI 100-2 Adversarial Machine Learning",
-      "section": "resources",
-      "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
-      "publisher": "NIST",
-      "logo": "assets/logos/nist-gov.ico",
-      "desc": "对抗机器学习的概念分类与术语，系统梳理预测时攻击、训练时投毒与隐私攻击。",
-      "desc_en": "A taxonomy and terminology for adversarial machine learning, covering evasion, poisoning and privacy attacks.",
-      "tags": ["标准", "框架"],
-      "added": "2026-12-11"
-    },
-    {
-      "name": "ISO/IEC 23894:2023",
-      "section": "resources",
-      "url": "https://www.iso.org/standard/77304.html",
-      "publisher": "ISO/IEC",
-      "desc": "AI 风险管理指南，把风险管理流程落到 AI 系统全生命周期的具体实践。",
-      "desc_en": "Guidance on AI risk management, translating the risk process into concrete practice across the AI system lifecycle.",
-      "tags": ["标准", "框架", "治理"],
-      "added": "2026-12-11"
-    },
-    {
       "name": "人工智能安全治理框架 1.0",
       "name_en": "AI Safety Governance Framework 1.0",
       "section": "resources",
@@ -153,36 +88,24 @@ window.AISECWIKI_CATALOG = {
       "added": "2026-12-11"
     },
     {
-      "name": "CSA AI Controls Matrix v1.1",
+      "name": "AutoDAN",
       "section": "resources",
-      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
-      "publisher": "Cloud Security Alliance",
-      "desc": "面向 AI 的云安全控制矩阵，按控制域组织安全目标，并提供与主流 AI 框架的对照。",
-      "desc_en": "A cloud-security control matrix for AI, organising objectives by control domain with mappings to major AI frameworks.",
-      "tags": ["标准", "清单", "合规"],
-      "added": "2026-12-11"
+      "url": "https://github.com/SheltonLiu-N/AutoDAN",
+      "logo": "assets/logos/github-com.svg",
+      "tags": ["对抗攻击", "越狱"],
+      "desc": "用遗传算法自动生成越狱提示的攻击实现，可对着防御持续迭代。",
+      "desc_en": "A genetic-algorithm jailbreak that automatically evolves prompts against defenses.",
+      "added": "2026-12-09"
     },
     {
-      "name": "Guidelines for Secure AI System Development",
+      "name": "CipherChat",
       "section": "resources",
-      "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development",
-      "publisher": "UK NCSC / CISA 等",
-      "publisher_en": "UK NCSC / CISA et al.",
-      "desc": "多国网络安全机构联合发布的 AI 系统开发指引，按设计、开发、部署、运维四个阶段组织。",
-      "desc_en": "Joint guidance from international cyber agencies, organised around secure design, development, deployment, and operation and maintenance.",
-      "tags": ["标准", "框架", "合规"],
-      "added": "2026-12-11"
-    },
-    {
-      "name": "OWASP AI Exchange",
-      "section": "resources",
-      "url": "https://owaspai.org/",
-      "publisher": "OWASP",
-      "logo": "assets/logos/owasp-org.svg",
-      "desc": "开放协作的 AI 安全控制知识库，围绕威胁、控制措施与标准映射持续更新。",
-      "desc_en": "An open, collaborative knowledge base of AI security controls, continuously updated around threats, mitigations and standards mapping.",
-      "tags": ["标准", "框架", "治理"],
-      "added": "2026-12-11"
+      "url": "https://github.com/RobustNLP/CipherChat",
+      "logo": "assets/logos/github-com.svg",
+      "tags": ["对抗攻击", "越狱"],
+      "desc": "把有害指令加密成密码语言、绕过安全对齐的越狱框架。",
+      "desc_en": "A jailbreak framework that encrypts harmful instructions into cipher language to bypass alignment.",
+      "added": "2026-12-09"
     },
     {
       "name": "RedAgents",

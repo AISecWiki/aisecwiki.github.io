@@ -380,10 +380,11 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 
   /* 书本式主题是独立页面：只有目录与章节，底部不挂条目索引和相关主题 */
   const relHtml = chapters ? '' : relatedOf(info, idx, 3).map(function (r) {
-    const cnt = r.o.T.chapters && r.o.T.chapters.length
+    const isBook = r.o.T.chapters && r.o.T.chapters.length;
+    const cnt = isBook
       ? '<span class="cnt"><span class="i18n-zh">' + r.o.T.chapters.length + ' 章</span><span class="i18n-en">' + r.o.T.chapters.length + ' chapters</span></span>'
       : '<span class="cnt">' + r.o.members.length + '</span>';
-    return '      <a href="' + esc(r.o.T.key) + '.html">' +
+    return '      <a href="' + esc(isBook ? r.o.T.key + '/' : r.o.T.key + '.html') + '">' +
       '<span class="i18n-zh">' + esc(r.o.T.zh) + '</span><span class="i18n-en">' + esc(r.o.T.en || r.o.T.zh) + '</span>' +
       cnt + '</a>';
   }).join('\n');
