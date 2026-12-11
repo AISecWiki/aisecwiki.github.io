@@ -17,7 +17,7 @@
   --radius:      8px;
   --content-max: 1180px;
   --mast-h:      60px;
-  --shadow-card:       0 1px 2px rgb(56 44 18 / 6%);
+  --shadow-card:       0 1px 2px rgb(56 44 18 / 6%), 0 18px 36px -30px rgb(56 42 16 / 26%);
   --shadow-card-hover: 0 22px 44px -26px rgb(56 42 16 / 42%);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
@@ -32,7 +32,7 @@
   --border:      #2c281f;
   --accent:      #d4b276;
   --accent-soft: #251f13;
-  --shadow-card:       0 1px 0 rgb(255 255 255 / 4%);
+  --shadow-card:       0 1px 0 rgb(255 255 255 / 4%), 0 18px 36px -30px rgb(0 0 0 / 55%);
   --shadow-card-hover: 0 22px 44px -26px rgb(0 0 0 / 70%);
 }
 
@@ -122,6 +122,7 @@ button, select, input { font: inherit; color: inherit; }
   border-radius: 999px;
   font-size: .8125rem;
   font-weight: 600;
+  white-space: nowrap;
   color: #171208;
   background: linear-gradient(135deg, #e9d09c 0%, #bf9448 100%);
   box-shadow: 0 8px 18px -10px rgb(191 148 72 / 55%);
@@ -240,26 +241,79 @@ button, select, input { font: inherit; color: inherit; }
    右侧 300px 列是预留广告位，空结构、不挂脚本。 */
 .hero-band {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(72% 130% at 86% -14%, rgba(201, 164, 94, .18) 0%, rgba(201, 164, 94, 0) 56%),
-    radial-gradient(48% 96% at 2% 112%, rgba(138, 106, 52, .16) 0%, rgba(138, 106, 52, 0) 62%),
-    linear-gradient(160deg, #16130e 0%, #0e0d0b 58%, #0a0907 100%);
+    radial-gradient(58% 118% at 80% -12%, rgba(201, 164, 94, .22) 0%, rgba(201, 164, 94, 0) 62%),
+    radial-gradient(42% 88% at 4% 112%, rgba(138, 106, 52, .18) 0%, rgba(138, 106, 52, 0) 66%),
+    linear-gradient(158deg, #1a160f 0%, #110f0c 54%, #0a0907 100%);
   color: #ece5d4;
+  border-bottom: 1px solid rgba(233, 214, 170, .08);
 }
 
-/* 极淡的网格织纹，营造「工程图纸」的秩序感 */
+/* 工程网格：向右上淡出，给深色底一点秩序感 */
 .hero-band::before {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, .032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .032) 1px, transparent 1px);
-  background-size: 34px 34px;
-  -webkit-mask-image: radial-gradient(72% 92% at 68% 8%, #000 0%, transparent 76%);
-  mask-image: radial-gradient(72% 92% at 68% 8%, #000 0%, transparent 76%);
+    linear-gradient(rgba(255, 255, 255, .034) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .034) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(78% 104% at 64% 0%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(78% 104% at 64% 0%, #000 0%, transparent 78%);
   pointer-events: none;
+}
+
+/* 极轻的胶片噪点，叠在渐变上避免大面积色带 */
+.hero-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: .16;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.hero-decor { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; color: #c9a45e; }
+
+.hero-orbit {
+  position: absolute;
+  top: -30%;
+  right: -7%;
+  width: min(700px, 56vw);
+  height: auto;
+  opacity: .55;
+  transform: rotate(-8deg);
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.hero-glow-a {
+  top: -190px;
+  right: 6%;
+  width: 440px;
+  height: 440px;
+  background: rgba(201, 164, 94, .2);
+  animation: hero-drift 20s ease-in-out infinite alternate;
+}
+.hero-glow-b {
+  bottom: -210px;
+  left: -140px;
+  width: 360px;
+  height: 360px;
+  background: rgba(138, 106, 52, .16);
+}
+@keyframes hero-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-36px, 22px, 0) scale(1.06); }
 }
 
 .hero {
@@ -267,10 +321,10 @@ button, select, input { font: inherit; color: inherit; }
   z-index: 1;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: clamp(2.3rem, 4.6vw, 3.7rem) 1.25rem clamp(2.3rem, 4vw, 3.3rem);
+  padding: clamp(2.7rem, 5.2vw, 4.2rem) 1.25rem clamp(2.5rem, 4.4vw, 3.6rem);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: clamp(1.6rem, 3.4vw, 3.2rem);
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(1.8rem, 4vw, 3.6rem);
   align-items: stretch;
 }
 
@@ -289,43 +343,83 @@ button, select, input { font: inherit; color: inherit; }
   font-family: var(--font-mono);
   font-size: .6875rem;
   font-weight: 700;
-  letter-spacing: .24em;
+  letter-spacing: .22em;
   text-transform: uppercase;
-  color: #cfa961;
+  color: #d3ac68;
 }
-.hero-kicker::before { content: ''; width: 18px; height: 1px; background: currentColor; opacity: .65; }
+.hero-kicker::before { content: ''; width: 22px; height: 1px; background: currentColor; opacity: .6; }
+.hero-kicker-dot {
+  width: 5px;
+  height: 5px;
+  margin-left: .1rem;
+  border-radius: 50%;
+  background: #d3ac68;
+  box-shadow: 0 0 0 4px rgba(211, 172, 104, .12);
+}
 
 .hero-title {
-  margin: .75rem 0 0;
-  max-width: 24ch;
-  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  margin: .8rem 0 0;
+  max-width: 23ch;
+  font-size: clamp(2rem, 3.7vw, 2.9rem);
   font-weight: 800;
-  letter-spacing: -.01em;
-  line-height: 1.24;
-  color: #f8f3e6;
+  letter-spacing: -.018em;
+  line-height: 1.2;
+  color: #fbf6e9;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .3);
+  text-wrap: balance;
 }
 
 .hero-lede {
-  margin: .85rem 0 0;
-  max-width: 54ch;
+  margin: .95rem 0 0;
+  max-width: 52ch;
   font-size: .9375rem;
-  line-height: 1.75;
-  color: #a99f8b;
+  line-height: 1.8;
+  color: #b2a78f;
 }
 
-.hero-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.15rem; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.2rem; }
 .hero-tag {
-  padding: .2rem .58rem;
-  border: 1px solid rgba(233, 214, 170, .2);
+  padding: .22rem .6rem;
+  border: 1px solid rgba(233, 214, 170, .22);
   border-radius: 999px;
-  background: rgba(255, 255, 255, .03);
+  background: rgba(255, 255, 255, .028);
   font-family: var(--font-mono);
   font-size: .66rem;
   letter-spacing: .05em;
-  color: #c4b89f;
+  color: #c9bda2;
 }
 
-.hero-cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.65rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem; }
+
+.hero-foot {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 1.45rem 0 0;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .04em;
+  color: #8d8270;
+}
+.hero-foot-mark {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border: 1px solid rgba(201, 164, 94, .5);
+  border-radius: 50%;
+  position: relative;
+}
+.hero-foot-mark::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 5px;
+  height: 3px;
+  border-left: 1px solid #c9a45e;
+  border-bottom: 1px solid #c9a45e;
+  transform: rotate(-45deg);
+}
 
 .btn {
   display: inline-flex;
@@ -340,7 +434,8 @@ button, select, input { font: inherit; color: inherit; }
   transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, border-color .15s ease, background .15s ease;
 }
 .btn:hover { text-decoration: none; }
-.btn svg { opacity: .8; }
+.btn svg { opacity: .8; transition: transform .18s ease, opacity .18s ease; }
+.btn-primary:hover svg { transform: translateY(2px); opacity: 1; }
 
 .btn-primary {
   border: 1px solid transparent;
@@ -357,62 +452,158 @@ button, select, input { font: inherit; color: inherit; }
 }
 .btn-ghost:hover { border-color: rgba(235, 220, 180, .48); background: rgba(255, 255, 255, .06); }
 
-.hero-side { display: flex; }
+.hero-side { display: flex; min-width: 0; }
 
-/* ── 广告位（预留） ────────────────────────────────────────
-   空结构占位，只标明尺寸，不注入 iframe / 第三方请求。
-   上线广告时把内容塞进 .ad-slot 即可。 */
-.ad-slot { position: relative; }
-.ad-slot p { margin: 0; }
-
-.ad-tag {
-  font-family: var(--font-mono);
-  font-size: .5625rem;
-  letter-spacing: .12em;
-  padding: .1rem .38rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  opacity: .65;
-}
-
-.ad-slot-hero {
+/* 收录概览：像一张数据卡片，而不是一块空广告位 */
+.hero-panel {
+  position: relative;
   flex: 1;
-  width: 100%;
-  min-height: 250px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .4rem;
-  padding: 1rem;
-  border: 1px solid rgba(233, 214, 170, .18);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, .02);
-  text-align: center;
-  color: #a89c83;
+  justify-content: space-between;
+  gap: 1.35rem;
+  padding: 1.3rem 1.4rem 1.15rem;
+  border: 1px solid rgba(233, 214, 170, .22);
+  border-radius: 18px;
+  background:
+    linear-gradient(158deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .014) 58%),
+    rgba(12, 11, 9, .55);
+  box-shadow:
+    0 34px 70px -46px rgb(0 0 0 / 92%),
+    inset 0 1px 0 rgb(255 255 255 / 9%);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  overflow: hidden;
 }
-.ad-slot-hero .ad-tag { position: absolute; top: .65rem; left: .75rem; }
-.ad-slot-hero .ad-main { font-size: .9rem; font-weight: 600; color: #c9bda2; }
-.ad-slot-hero .ad-sub { font-family: var(--font-mono); font-size: .625rem; letter-spacing: .14em; color: #7d735f; }
+.hero-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.4rem;
+  right: 1.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(233, 214, 170, .55), transparent);
+}
 
-.ad-leaderboard {
-  min-height: 96px;
-  margin: 2.8rem 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .3rem;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--bg-soft) 60%, transparent);
-  text-align: center;
-  color: var(--text-muted);
+.hero-panel-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.hero-panel-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: #b4a583;
 }
-.ad-leaderboard .ad-tag { position: absolute; top: .65rem; left: .75rem; }
-.ad-leaderboard .ad-main { font-size: .85rem; font-weight: 600; color: var(--text-muted); }
-.ad-leaderboard .ad-sub { font-family: var(--font-mono); font-size: .6rem; letter-spacing: .14em; color: color-mix(in srgb, var(--text-muted) 62%, transparent); }
+.hero-panel-live {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-family: var(--font-mono);
+  font-size: .52rem;
+  letter-spacing: .16em;
+  color: #8f8470;
+}
+.hero-panel-live i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8fbf8a;
+  box-shadow: 0 0 0 3px rgba(143, 191, 138, .12);
+}
+
+.hero-stats { display: flex; flex-direction: column; }
+
+.hero-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .62rem 0;
+  border-top: 1px solid rgba(233, 214, 170, .12);
+}
+.hero-stat:first-child { padding-top: 0; border-top: 0; }
+.hero-stat-n {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: #f6f0e0;
+}
+.hero-stat-l {
+  font-size: .72rem;
+  letter-spacing: .05em;
+  color: #a99f8b;
+  text-align: right;
+}
+
+.hero-panel-foot {
+  margin: 0;
+  padding-top: .85rem;
+  border-top: 1px solid rgba(233, 214, 170, .12);
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  letter-spacing: .06em;
+  color: #857a65;
+}
+
+/* ── 广告位 ──────────────────────────────────────────────
+   全部是静态 SVG 占位图，链接先指向 #，不挂 iframe / 第三方脚本。
+   桌面 970×250 横幅 + 内容间 300×250 卡片，尺寸写死在 img 上防抖动。 */
+.ad-band {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 1.7rem 1.25rem 0;
+}
+.ad-banner {
+  display: block;
+  max-width: 970px;
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 30px 70px -46px rgb(0 0 0 / 60%);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ad-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 36px 80px -46px rgb(0 0 0 / 72%);
+}
+.ad-banner picture { display: block; }
+.ad-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 970 / 250;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.ad-card {
+  width: 300px;
+  max-width: 100%;
+  margin: 3rem auto .25rem;
+}
+.ad-card-link {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 54px -42px rgb(56 42 16 / 55%);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ad-card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 30px 60px -40px rgb(56 42 16 / 62%);
+}
+.ad-card img { display: block; width: 100%; height: auto; }
+.ad-card-note {
+  margin: .55rem 0 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  letter-spacing: .16em;
+  color: var(--text-muted);
+  opacity: .72;
+}
 
 /* ── Page shell ──────────────────────────────────────────── */
 .page {
@@ -425,14 +616,24 @@ button, select, input { font: inherit; color: inherit; }
 .directory-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: .35rem 1rem;
-  margin: 0 0 1.15rem;
-  padding-bottom: .6rem;
+  margin: 0 0 1.35rem;
+  padding-bottom: .75rem;
   border-bottom: 1px solid var(--border);
 }
-.directory-title { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: .01em; }
+.directory-title-wrap { display: flex; flex-direction: column; gap: .3rem; }
+.directory-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: .56rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--accent);
+  opacity: .8;
+}
+.directory-title { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -.005em; }
 .directory-title::before {
   content: '';
   width: 4px;
@@ -1072,11 +1273,28 @@ body.is-locked { overflow: hidden; }
 @media (max-width: 1199px) {
   .wiki-layout { grid-template-columns: 216px minmax(0, 1fr); gap: 1.9rem; }
   .wiki-layout .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .hero { grid-template-columns: minmax(0, 1fr) 296px; gap: 2.4rem; }
+  .hero-orbit { right: -10%; width: min(620px, 60vw); }
+  .hero-stat-n { font-size: 1.8rem; }
 }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
-  .ad-slot-hero { min-height: 180px; }
+  .hero-side { max-width: none; width: 100%; }
+  .hero-stats { flex-direction: row; }
+  .hero-stat {
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    padding: 0 1.1rem;
+    border-top: 0;
+    border-left: 1px solid rgba(233, 214, 170, .12);
+  }
+  .hero-stat:first-child { padding-left: 0; border-left: 0; }
+  .hero-stat-l { text-align: left; }
+  .hero-orbit { top: -18%; right: -16%; width: 640px; opacity: .42; }
+  .hero-glow-a { right: -6%; }
   .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
   .footer-brandcol { grid-column: 1 / -1; }
   .book-layout { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; margin-top: 1.2rem; }
@@ -1088,6 +1306,9 @@ body.is-locked { overflow: hidden; }
 
 @media (max-width: 767px) {
   .wiki-layout { display: block; padding-top: 1.2rem; }
+  .ad-band { padding: 1.1rem .9rem 0; }
+  .ad-banner, .ad-banner img { border-radius: 13px; }
+  .ad-banner img { aspect-ratio: 600 / 320; }
   .wiki-side {
     position: fixed;
     top: 0;
@@ -1115,20 +1336,46 @@ body.is-locked { overflow: hidden; }
 @media (max-width: 640px) {
   body { font-size: 14px; }
   .page { padding: 0 .9rem 3rem; }
-  .masthead-inner { padding: 0 .9rem; }
+  .masthead-inner { padding: 0 .9rem; gap: .5rem; }
+  .brand-word { font-size: 1.02rem; }
+  .brand-tag { font-size: .56rem; }
+  .nav-submit { padding: .34rem .62rem; font-size: .78rem; }
+  .topnav { gap: .25rem; }
   .nav-link { display: none; }
   .gh-btn { display: none; }
   /* 主题页是独立文档，返回入口不能被窄屏一起藏掉 */
   .topic-page .nav-link,
   .submit-page .nav-link { display: inline-flex; }
   .submit-form { padding: 1.1rem 1rem 1.2rem; }
-  .hero { padding: 1.6rem 1.1rem 1.9rem; gap: 1.2rem; }
-  .ad-slot-hero { min-height: 150px; }
+  .hero { padding: 2rem 1.1rem 2.1rem; gap: 1.5rem; }
+  .hero-kicker { font-size: .6rem; letter-spacing: .16em; }
+  .hero-title { font-size: clamp(1.55rem, 6.5vw, 1.9rem); }
+  .hero-lede { font-size: .9rem; line-height: 1.75; }
+  .hero-tag { font-size: .6rem; }
+  .hero-orbit { top: -10%; right: -34%; width: 560px; opacity: .32; }
+  .hero-glow-a { width: 320px; height: 320px; top: -140px; }
+  .hero-glow-b { width: 280px; height: 280px; }
+  .hero-panel { padding: 1rem 1.05rem .95rem; gap: .9rem; border-radius: 15px; }
+  .hero-stats { flex-direction: row; gap: 0; }
+  .hero-stat {
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .3rem;
+    padding: 0 .65rem;
+    border-top: 0;
+    border-left: 1px solid rgba(233, 214, 170, .12);
+  }
+  .hero-stat:first-child { padding-left: 0; border-left: 0; }
+  .hero-stat-n { font-size: 1.55rem; }
+  .hero-stat-l { text-align: left; font-size: .62rem; }
+  .hero-panel-foot { padding-top: .7rem; }
+  .ad-banner img { border-radius: 11px; }
+  .ad-card { margin-top: 2.3rem; }
   .topics { margin-top: 2rem; }
   .topics-grid { grid-template-columns: minmax(0, 1fr); }
   .chapter-title { font-size: 1.08rem; }
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .ad-leaderboard { min-height: 84px; margin-top: 2.2rem; }
   .footer-main { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 2.4rem .9rem 2rem; }
   .footer-bottom-inner { padding: 1rem .9rem 1.4rem; }
 }
@@ -1178,7 +1425,11 @@ textarea.form-input { resize: vertical; min-height: 84px; }
   .topic-item { transition: none; }
   .topic-item:hover { transform: none; }
   .btn { transition: none; }
+  .btn svg { transition: none; }
   .brand-mark { transition: none; }
   .wiki-side { transition: none; }
   .modal-panel { animation: none; }
+  .hero-glow-a { animation: none; }
+  .ad-banner, .ad-card-link { transition: none; }
+  .ad-banner:hover, .ad-card-link:hover { transform: none; }
 }

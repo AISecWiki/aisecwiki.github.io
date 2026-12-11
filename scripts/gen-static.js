@@ -458,7 +458,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261211a">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261211b">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -613,7 +613,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261211a">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261211b">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1230,7 +1230,10 @@ function main() {
   const countEn = out.shown + ' entries · ' + R.SECS.length + (R.SECS.length === 1 ? ' section' : ' sections') + (updated ? ' · Updated ' + updated : '');
   const dirHead =
     '      <div class="directory-head">\n' +
-    '        <h2 class="directory-title"><span data-zh="全部收录" data-en="All entries">全部收录</span></h2>\n' +
+    '        <div class="directory-title-wrap">\n' +
+    '          <p class="directory-kicker">CURATED DIRECTORY</p>\n' +
+    '          <h2 class="directory-title"><span data-zh="全部收录" data-en="All entries">全部收录</span></h2>\n' +
+    '        </div>\n' +
     '        <p class="directory-meta"><span data-zh="' + esc(countZh) + '" data-en="' + esc(countEn) + '">' + esc(countZh) + '</span></p>\n' +
     '      </div>\n';
 
@@ -1268,6 +1271,24 @@ function main() {
     });
 
     html = inject(html, 'TOPICS', topicBand(info), '  ');
+
+    /* Hero 右侧的收录概览：数字全部来自本次构建，不手写。
+       「标准 / 框架」按标签统计，「红队产品」按 kind 统计。 */
+    const heroStandards = R.ALL.filter(function (e) {
+      return (e.tags || []).indexOf('标准') >= 0;
+    }).length;
+    const heroProducts = R.ALL.filter(function (e) { return e.kind === 'product'; }).length;
+    const heroTopics = TJ.topics.length;
+    const heroFootZh = heroTopics + ' 个主题' + (updated ? ' · 更新于 ' + updated : '');
+    const heroFootEn = heroTopics + (heroTopics === 1 ? ' topic' : ' topics') + (updated ? ' · Updated ' + updated : '');
+    const heroStats =
+      '          <div class="hero-stat"><span class="hero-stat-n" data-zh="' + out.shown + '" data-en="' + out.shown + '">' + out.shown + '</span><span class="hero-stat-l" data-zh="收录条目" data-en="entries">收录条目</span></div>\n' +
+      '          <div class="hero-stat"><span class="hero-stat-n" data-zh="' + heroStandards + '" data-en="' + heroStandards + '">' + heroStandards + '</span><span class="hero-stat-l" data-zh="标准 / 框架" data-en="standards">标准 / 框架</span></div>\n' +
+      '          <div class="hero-stat"><span class="hero-stat-n" data-zh="' + heroProducts + '" data-en="' + heroProducts + '">' + heroProducts + '</span><span class="hero-stat-l" data-zh="红队产品" data-en="products">红队产品</span></div>';
+    html = inject(html, 'HEROSTATS', heroStats, '          ');
+    html = inject(html, 'HEROFOOT',
+      '            <span data-zh="' + esc(heroFootZh) + '" data-en="' + esc(heroFootEn) + '">' + esc(heroFootZh) + '</span>',
+      '          ');
 
     fs.mkdirSync(TOPICS_DIR, { recursive: true });
     const keep = new Set();

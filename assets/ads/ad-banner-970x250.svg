@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 250" width="970" height="250" role="img" aria-label="AD 广告位招租 970 × 250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16130e"/>
+      <stop offset=".55" stop-color="#0e0d0b"/>
+      <stop offset="1" stop-color="#090806"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".84" cy=".18" r=".72">
+      <stop offset="0" stop-color="#c9a45e" stop-opacity=".26"/>
+      <stop offset=".5" stop-color="#8a6a34" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#8a6a34" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9d09c"/>
+      <stop offset="1" stop-color="#bf9448"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+    <mask id="fade">
+      <rect width="970" height="250" fill="#fff"/>
+      <rect width="970" height="250" fill="url(#fadeGrad)"/>
+    </mask>
+    <linearGradient id="fadeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="970" height="250" rx="16" fill="url(#bg)"/>
+  <rect width="970" height="250" rx="16" fill="url(#glow)"/>
+  <g mask="url(#fade)"><rect width="970" height="250" fill="url(#grid)"/></g>
+
+  <g fill="none" stroke="#c9a45e">
+    <circle cx="815" cy="125" r="152" stroke-opacity=".13"/>
+    <circle cx="815" cy="125" r="112" stroke-opacity=".18" stroke-dasharray="2 9"/>
+    <circle cx="815" cy="125" r="68" stroke-opacity=".12"/>
+    <path d="M815 5v28M815 217v28M695 125h28M907 125h28" stroke-opacity=".35"/>
+    <path d="M742 52h-18v18M888 52h18v18M742 198h-18v-18M888 198h18v-18" stroke-opacity=".4"/>
+    <path d="M815 0v70M815 180v70" stroke="url(#gold)" stroke-opacity=".28"/>
+  </g>
+  <g fill="#c9a45e">
+    <circle cx="815" cy="18" r="2.5" opacity=".8"/>
+    <circle cx="940" cy="125" r="2.5" opacity=".55"/>
+    <circle cx="815" cy="232" r="2.5" opacity=".45"/>
+  </g>
+  <g transform="translate(815 125)" fill="none" stroke="url(#gold)">
+    <path d="M-24 0a24 24 0 0 1 48 0" stroke-width="2" stroke-opacity=".85"/>
+    <path d="M-34 8a34 34 0 0 0 68 0" stroke-width="1.2" stroke-opacity=".5"/>
+    <circle r="5" fill="#c9a45e" stroke="none" opacity=".85"/>
+  </g>
+
+  <g font-family="Inter, 'Noto Sans CJK SC', 'PingFang SC', sans-serif">
+    <g transform="translate(56 46)">
+      <rect width="112" height="22" rx="11" fill="none" stroke="#c9a45e" stroke-opacity=".55"/>
+      <text x="14" y="15" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" letter-spacing="2.4" fill="#cfb277">AD · SPONSORED</text>
+    </g>
+    <text x="54" y="128" font-size="44" font-weight="700" letter-spacing="1" fill="#f6f1e4">广告位招租</text>
+    <text x="56" y="162" font-size="15" fill="#a99f8b">品牌赞助 · 内容合作 · 与 AI 安全从业者同行</text>
+    <g transform="translate(56 190)">
+      <rect width="132" height="32" rx="16" fill="url(#gold)"/>
+      <text x="24" y="21" font-size="12" font-weight="700" letter-spacing="1.6" fill="#171208">BRAND SLOT</text>
+    </g>
+    <text x="210" y="211" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" letter-spacing="2" fill="#7d735f">970 × 250 · AI SECURITY WIKI</text>
+  </g>
+
+  <rect x=".5" y=".5" width="969" height="249" rx="15.5" fill="none" stroke="#c9a45e" stroke-opacity=".22"/>
+</svg>

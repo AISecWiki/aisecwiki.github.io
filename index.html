@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://aisecwiki.github.io/">
-<link rel="stylesheet" href="assets/style.css?v=20261211a">
+<link rel="stylesheet" href="assets/style.css?v=20261211b">
 <!-- 结构化数据：WebSite + Organization。alternateName 只保留仍在使用的两个别名；
      站内搜索已经撤掉，potentialAction / SearchAction 一并移除。 -->
 <script type="application/ld+json">
@@ -933,12 +933,31 @@
 </div>
 
 <!-- Hero：整幅墨色门面，与上方 masthead 连成一条通栏深色带（.hero-band）。
-     深浅两套主题下都是同一块墨色；右侧是预留的品牌赞助位，空结构，
-     不挂任何第三方脚本。统计条由 scripts/gen-static.js 预生成。 -->
+     背景是纯 CSS 渐变 + 内联 SVG 轨道图，不加载大图；右侧收录概览由
+     scripts/gen-static.js 注入真实计数。 -->
 <section class="hero-band" aria-label="AI 安全百科">
+  <div class="hero-decor" aria-hidden="true">
+    <span class="hero-glow hero-glow-a"></span>
+    <span class="hero-glow hero-glow-b"></span>
+    <svg class="hero-orbit" viewBox="0 0 640 640" fill="none">
+      <g stroke="currentColor">
+        <circle cx="320" cy="320" r="300" opacity=".14"/>
+        <circle cx="320" cy="320" r="238" opacity=".13" stroke-dasharray="2 10"/>
+        <circle cx="320" cy="320" r="156" opacity=".1"/>
+        <path d="M320 20v46M320 574v46M20 320h46M574 320h46" opacity=".4"/>
+        <path d="M110 110h30M110 110v30M530 110h-30M530 110v30M110 530h30M110 530v-30M530 530h-30M530 530v-30" opacity=".32"/>
+        <path d="M320 0v220M320 420v220" opacity=".2"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="320" cy="26" r="2.6" opacity=".7"/>
+        <circle cx="614" cy="320" r="2.6" opacity=".55"/>
+        <circle cx="320" cy="614" r="2.6" opacity=".4"/>
+      </g>
+    </svg>
+  </div>
   <div class="hero">
     <div class="hero-copy">
-      <p class="hero-kicker">AI SECURITY WIKI</p>
+      <p class="hero-kicker"><span class="hero-kicker-dot"></span>AI SECURITY WIKI · CURATED INDEX</p>
       <h1 class="hero-title"><span data-zh="评测基准、攻击实现与数据集" data-en="Benchmarks, Attack Implementations &amp; Datasets">评测基准、攻击实现与数据集</span></h1>
       <p class="hero-lede"><span data-zh="收录 AI 安全领域的评测基准、攻击实现与数据集，以及可引用的标准框架与红队产品，每一条都指向可核实的来源。" data-en="AI security benchmarks, attack implementations and datasets, plus citable standards and AI red-team products — each entry points to a verifiable source.">收录 AI 安全领域的评测基准、攻击实现与数据集，以及可引用的标准框架与红队产品，每一条都指向可核实的来源。</span></p>
       <div class="hero-tags">
@@ -957,16 +976,40 @@
           <span data-zh="提交收录" data-en="Submit an entry">提交收录</span>
         </a>
       </div>
+      <p class="hero-foot"><span class="hero-foot-mark" aria-hidden="true"></span><span data-zh="数据来自 AISecDB，官方来源逐条可追溯" data-en="Data from AISecDB — every source traceable">数据来自 AISecDB，官方来源逐条可追溯</span></p>
     </div>
-    <aside class="hero-side" aria-label="广告位 / Ad slot">
-      <div class="ad-slot ad-slot-hero">
-        <span class="ad-tag">AD</span>
-        <p class="ad-main" data-zh="品牌赞助位" data-en="Brand sponsor slot">品牌赞助位</p>
-        <p class="ad-sub">300 × 250</p>
+    <aside class="hero-side" aria-label="收录概览 / Collection snapshot">
+      <div class="hero-panel">
+        <div class="hero-panel-head">
+          <p class="hero-panel-kicker">COLLECTION / 2026</p>
+          <span class="hero-panel-live"><i aria-hidden="true"></i>LIVE</span>
+        </div>
+        <div class="hero-stats">
+          <!-- PRERENDER:HEROSTATS:START -->
+          <div class="hero-stat"><span class="hero-stat-n" data-zh="37" data-en="37">37</span><span class="hero-stat-l" data-zh="收录条目" data-en="entries">收录条目</span></div>
+          <div class="hero-stat"><span class="hero-stat-n" data-zh="14" data-en="14">14</span><span class="hero-stat-l" data-zh="标准 / 框架" data-en="standards">标准 / 框架</span></div>
+          <div class="hero-stat"><span class="hero-stat-n" data-zh="9" data-en="9">9</span><span class="hero-stat-l" data-zh="红队产品" data-en="products">红队产品</span></div>
+          <!-- PRERENDER:HEROSTATS:END -->
+        </div>
+        <p class="hero-panel-foot">
+          <!-- PRERENDER:HEROFOOT:START -->
+            <span data-zh="6 个主题 · 更新于 2026-12-11" data-en="6 topics · Updated 2026-12-11">6 个主题 · 更新于 2026-12-11</span>
+          <!-- PRERENDER:HEROFOOT:END -->
+        </p>
       </div>
     </aside>
   </div>
 </section>
+
+<!-- 首页横向品牌位：970×250，静态 SVG，无第三方脚本；懒加载，不影响首屏。 -->
+<aside class="ad-band" aria-label="广告位 / Advertisement">
+  <a class="ad-banner" href="#" aria-label="广告位招租 970 × 250">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/ads/ad-banner-600x320.svg">
+      <img src="assets/ads/ad-banner-970x250.svg" width="970" height="250" alt="AD · 广告位招租 970 × 250" loading="lazy" decoding="async">
+    </picture>
+  </a>
+</aside>
 
 <main class="page page-wiki">
 
@@ -1024,7 +1067,10 @@
            目录头（条目数 / 板块数 / 更新日期）和 #list 一起整块覆盖；
            首页没有浏览器端重绘，这里生成的就是最终内容。 -->
       <div class="directory-head">
-        <h2 class="directory-title"><span data-zh="全部收录" data-en="All entries">全部收录</span></h2>
+        <div class="directory-title-wrap">
+          <p class="directory-kicker">CURATED DIRECTORY</p>
+          <h2 class="directory-title"><span data-zh="全部收录" data-en="All entries">全部收录</span></h2>
+        </div>
         <p class="directory-meta"><span data-zh="37 个条目 · 2 个板块 · 更新于 2026-12-11" data-en="37 entries · 2 sections · Updated 2026-12-11">37 个条目 · 2 个板块 · 更新于 2026-12-11</span></p>
       </div>
       <div id="list">
@@ -1095,11 +1141,12 @@
       <!-- PRERENDER:LIST:END -->
       </section>
 
-      <!-- 底部通栏广告位：预留，空结构，不挂脚本 -->
-      <aside class="ad-slot ad-leaderboard" aria-label="广告位 / Ad slot">
-        <span class="ad-tag">AD</span>
-        <p class="ad-main" data-zh="广告位" data-en="Ad slot">广告位</p>
-        <p class="ad-sub">LEADERBOARD · 970 × 90</p>
+      <!-- 内容间广告位：300×250 静态 SVG，占位不挂脚本 -->
+      <aside class="ad-card" aria-label="广告位 / Ad slot">
+        <a class="ad-card-link" href="#" aria-label="广告位招租 300 × 250">
+          <img src="assets/ads/ad-card-300x250.svg" width="300" height="250" alt="AD · 广告位招租 300 × 250" loading="lazy" decoding="async">
+        </a>
+        <p class="ad-card-note"><span data-zh="AD · 赞助 / 合作" data-en="AD · Sponsorship">AD · 赞助 / 合作</span></p>
       </aside>
     </div>
   </div>
