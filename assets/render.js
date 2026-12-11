@@ -38,7 +38,12 @@
     '对抗攻击': 'Adversarial attacks', '数据集': 'Dataset', '工具集': 'Tool collection',
     '索引': 'Index', '漏洞': 'Vulnerabilities', '档案': 'Case files',
     '越狱': 'Jailbreak', '可信': 'Trustworthiness', 'CTF': 'CTF',
-    '安全对齐': 'Safety alignment', '生物安全': 'Biosecurity'
+    '安全对齐': 'Safety alignment', '生物安全': 'Biosecurity',
+    '治理': 'Governance', '红队产品': 'Red-team product', 'AI 渗透': 'AI pentesting',
+    '自主渗透': 'Autonomous pentesting', '多智能体': 'Multi-agent',
+    'AI 安全平台': 'AI security platform', '攻击模拟': 'Attack simulation',
+    '运行时防护': 'Runtime protection', '模型评测': 'Model evaluation',
+    '开源': 'Open source', 'Agent 安全': 'Agent security'
   };
 
   function create(D, getState) {
@@ -73,6 +78,11 @@
     function t(zh, en) { return isEn() ? en : zh; }
 
     function tagLabel(g) { return isEn() ? (TAG_EN[g] || g) : g; }
+
+    /* 条目名与发布方：中文条目在英文界面用 name_en / publisher_en，缺省回退原文 */
+    function displayName(e) { return isEn() ? (e.name_en || e.name) : e.name; }
+    function pub(e) { return isEn() ? (e.publisher_en || e.publisher || '') : (e.publisher || e.publisher_en || ''); }
+    function vend(e) { return isEn() ? (e.vendor_en || e.vendor || '') : (e.vendor || e.vendor_en || ''); }
 
     /* 品牌图标只认本地文件（scripts/fetch-logos.sh 抓的）。
        试过运行时现取 favicon.im：抓不到时它会回一张通用的 "f" 占位图，
@@ -113,31 +123,69 @@
     function card(e, opts) {
       opts = opts || {};
       var s = byKey[e.section] || {};
-      var meta = [];
-      if (e.star) meta.push('<span class="card-star" title="GitHub stars">' + ICON.star + ' ' + esc(fmtStar(e.star)) + '</span>');
-      if (e.post) meta.push('<a class="card-post" href="' + esc(e.post) + '" target="_blank" rel="noopener noreferrer">' + ICON.doc + ' ' + esc(t('深度长文', 'Deep dive')) + '</a>');
+      var nm = displayName(e);
+      var featured = e.status === 'featured' ? '<span class="badge-featured">' + esc(t('推荐', 'PICK')) + '</span>' : '';
       var tags = (e.tags || []).map(function (g) {
         return '<span class="tag">' + esc(tagLabel(g)) + '</span>';
       }).join('');
 
       /* data-search：中英双语的检索文本，由 page.js 的顶栏搜索在浏览器里
          过滤用。两种语言版本卡片带的是同一份文本，切换语言不影响命中。 */
-      var hay = [e.name, e.desc || '', e.desc_en || ''].concat((e.tags || []).map(function (g) {
+      var hay = [e.name, e.name_en || '', e.publisher || '', e.publisher_en || '', e.vendor || '',
+        e.vendor_en || '', e.desc || '', e.desc_en || '', e.intro || '', e.intro_en || ''
+      ].concat((e.tags || []).map(function (g) {
         return g + ' ' + (TAG_EN[g] || '');
       })).join(' ');
+
+      /* 产品卡片：整卡是一个打开弹窗的按钮。官方链接放在弹窗里，
+         卡片本身不再嵌套 <a>，避免点击区域与可访问名称打架。 */
+      if (e.kind === 'product') {
+        var payload = {
+          name: nm,
+          vendor: vend(e),
+          url: e.url,
+          kicker: t('AI 红队产品', 'AI red-team product'),
+          tags: (e.tags || []).map(tagLabel),
+          intro: isEn() ? (e.intro_en || e.intro || desc(e)) : (e.intro || e.intro_en || desc(e))
+        };
+        return '<article class="card card-product" data-search="' + esc(hay) +
+          '" data-product="' + esc(JSON.stringify(payload)) +
+          '" style="--cat:' + esc(s.color || 'var(--accent)') + '">' +
+          '<button class="card-hit" type="button" aria-haspopup="dialog" aria-label="' +
+            esc(t('查看 ' + nm + ' 的简介', 'View the ' + nm + ' profile')) + '"></button>' +
+          '<div class="card-top">' +
+            markHtml(e, 'card-mark') +
+            '<span class="card-id">' +
+              '<span class="card-name">' + esc(nm) + featured + '</span>' +
+              '<span class="card-sub">' + esc(vend(e)) + '</span>' +
+              '<p class="card-desc">' + esc(desc(e)) + '</p>' +
+            '</span>' +
+          '</div>' +
+          '<div class="card-foot">' + tags +
+            '<span class="card-more">' + esc(t('查看简介', 'View profile')) +
+              '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+            '</span>' +
+          '</div>' +
+        '</article>';
+      }
+
+      var meta = [];
+      if (e.star) meta.push('<span class="card-star" title="GitHub stars">' + ICON.star + ' ' + esc(fmtStar(e.star)) + '</span>');
+      if (e.post) meta.push('<a class="card-post" href="' + esc(e.post) + '" target="_blank" rel="noopener noreferrer">' + ICON.doc + ' ' + esc(t('深度长文', 'Deep dive')) + '</a>');
+      var by = pub(e);
 
       return '<article class="card" data-search="' + esc(hay) + '" style="--cat:' + esc(s.color || 'var(--accent)') + '">' +
         '<div class="card-top">' +
           markHtml(e, 'card-mark') +
           '<span class="card-id">' +
             '<span class="card-name">' +
-              '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.name) +
+              '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(nm) +
                 '<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">' +
                 '<path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
-              '</a>' +
-              (e.status === 'featured' ? '<span class="badge-featured">' + esc(t('推荐', 'PICK')) + '</span>' : '') +
+              '</a>' + featured +
               (e.region ? '<span class="card-region">' + esc(e.region) + '</span>' : '') +
             '</span>' +
+            (by ? '<span class="card-sub">' + esc(by) + '</span>' : '') +
             '<p class="card-desc">' + esc(desc(e)) + '</p>' +
           '</span>' +
         '</div>' +
@@ -158,15 +206,16 @@
         if (!list.length) return;
         shown += list.length;
         var blurb = isEn() ? (s.desc_en || s.desc) : (s.desc || s.desc_en);
-        /* 单板块视图不重复渲染板块标题：侧栏和面包屑已经说过同一个词了 */
-        var head = sec === 'all'
+        /* 单板块视图不重复渲染板块标题：侧栏和面包屑已经说过同一个词了；
+           主题页也传 noSectionHead —— 页面 H1 就是主题名，板块标题反而是噪音 */
+        var head = sec === 'all' && !opts.noSectionHead
           ? '<h2 class="block-head"><span>' + esc(isEn() ? s.en : s.zh) + '</span>' +
             '<span class="block-n">' + list.length + '</span></h2>'
           : '';
         html += '<section class="block"' + (opts.noSectionId ? '' : ' id="sec-' + esc(s.key) + '"') +
           ' style="--cat:' + esc(s.color || '') + '">' +
           head +
-          (blurb ? '<p class="block-desc">' + esc(blurb) + '</p>' : '') +
+          (blurb && !opts.noSectionHead ? '<p class="block-desc">' + esc(blurb) + '</p>' : '') +
           '<div class="grid">' + list.map(function (e) { return card(e, opts); }).join('') + '</div>' +
         '</section>';
       });

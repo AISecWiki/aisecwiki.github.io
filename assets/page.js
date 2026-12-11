@@ -64,8 +64,10 @@
 
   function fillUpdated() {
     var el = document.getElementById('footer-updated');
-    if (!el || !window.AISECPEDIA || !window.AISECPEDIA.updated) return;
-    el.textContent = (lang === 'en' ? 'Updated ' : '更新于 ') + window.AISECPEDIA.updated;
+    var cat = window.AISECWIKI_CATALOG;
+    var updated = (cat && cat.updated) || (window.AISECPEDIA && window.AISECPEDIA.updated);
+    if (!el || !updated) return;
+    el.textContent = (lang === 'en' ? 'Updated ' : '更新于 ') + updated;
   }
 
   function applyLang() {
@@ -165,7 +167,14 @@
   if (searchClose) searchClose.addEventListener('click', closeSearch);
   if (searchInput) searchInput.addEventListener('input', function () { applySearch(searchInput.value); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeSearch();
+    if (e.key === 'Escape') {
+      if (modalOpen()) { closeProductModal(); return; }
+      if (drawerOpen()) { setDrawer(false); return; }
+      closeSearch();
+      return;
+    }
+    if (modalOpen()) trapFocus(e, productModalPanel);
+    else if (drawerOpen()) trapFocus(e, wikiSide);
   });
   if (searchPanel && location.hash === '#search') openSearch(true);
   if (searchPanel && typeof URLSearchParams === 'function') {
@@ -202,6 +211,162 @@
         })
         .catch(function () {});
     });
+  }
+
+  /* ── 知识地图抽屉（窄屏） ──────────────────────────────────
+     同一份 aside 在桌面端是 sticky 侧栏，<768px 时变成 off-canvas 抽屉：
+     开合按钮、遮罩、ESC、焦点回落、滚动锁定都在这里；不复制 DOM。 */
+  var wikiSide = document.getElementById('topics');
+  var wikiToggle = document.getElementById('wiki-toggle');
+  var wikiClose = document.getElementById('wiki-side-close');
+  var wikiBackdrop = document.getElementById('wiki-side-backdrop');
+  var lastDrawerTrigger = null;
+  var drawerMq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+
+  function isDrawerMode() { return !!(drawerMq && drawerMq.matches); }
+  function drawerOpen() { return !!(wikiSide && wikiSide.classList.contains('is-open')); }
+  function modalOpen() { return !!(productModal && !productModal.hidden); }
+  function syncLock() {
+    document.body.classList.toggle('is-locked', drawerOpen() || modalOpen());
+  }
+
+  function setDrawer(open) {
+    if (!wikiSide) return;
+    if (open && !isDrawerMode()) return;
+    if (open) {
+      lastDrawerTrigger = document.activeElement;
+      wikiSide.classList.add('is-open');
+      wikiSide.removeAttribute('inert');
+      wikiSide.setAttribute('aria-hidden', 'false');
+      if (wikiBackdrop) wikiBackdrop.hidden = false;
+      if (wikiToggle) wikiToggle.setAttribute('aria-expanded', 'true');
+      syncLock();
+      if (wikiClose) wikiClose.focus();
+    } else {
+      wikiSide.classList.remove('is-open');
+      if (wikiBackdrop) wikiBackdrop.hidden = true;
+      if (isDrawerMode()) {
+        wikiSide.setAttribute('inert', '');
+        wikiSide.setAttribute('aria-hidden', 'true');
+      }
+      if (wikiToggle) wikiToggle.setAttribute('aria-expanded', 'false');
+      syncLock();
+      if (lastDrawerTrigger && lastDrawerTrigger.focus) lastDrawerTrigger.focus();
+      lastDrawerTrigger = null;
+    }
+  }
+
+  function syncDrawerA11y() {
+    if (!wikiSide) return;
+    if (isDrawerMode()) {
+      if (!drawerOpen()) {
+        wikiSide.setAttribute('inert', '');
+        wikiSide.setAttribute('aria-hidden', 'true');
+      }
+    } else {
+      wikiSide.removeAttribute('inert');
+      wikiSide.removeAttribute('aria-hidden');
+      if (drawerOpen()) {
+        wikiSide.classList.remove('is-open');
+        if (wikiBackdrop) wikiBackdrop.hidden = true;
+        if (wikiToggle) wikiToggle.setAttribute('aria-expanded', 'false');
+        syncLock();
+      }
+    }
+  }
+
+  if (wikiToggle) wikiToggle.addEventListener('click', function () {
+    if (drawerOpen()) setDrawer(false);
+    else setDrawer(true);
+  });
+  if (wikiClose) wikiClose.addEventListener('click', function () { setDrawer(false); });
+  if (wikiBackdrop) wikiBackdrop.addEventListener('click', function () { setDrawer(false); });
+
+  /* 顶栏 / 页脚的「知识地图」在窄屏不再跳到被藏起来的 aside，而是直接开抽屉 */
+  document.querySelectorAll('a[href="#topics"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!isDrawerMode()) return;
+      e.preventDefault();
+      if (!drawerOpen()) setDrawer(true);
+    });
+  });
+
+  if (drawerMq && drawerMq.addEventListener) drawerMq.addEventListener('change', syncDrawerA11y);
+  syncDrawerA11y();
+
+  /* ── 产品简介弹窗 ──────────────────────────────────────────
+     卡片把本地化后的字段放在 data-product 里；弹窗只做 textContent 填充，
+     不拼 HTML。打开时锁滚动、焦点进弹窗，关闭时回到触发卡片。 */
+  var productModal = document.getElementById('product-modal');
+  var productModalPanel = productModal ? productModal.querySelector('.modal-panel') : null;
+  var productModalClose = document.getElementById('product-modal-close');
+  var productTrigger = null;
+
+  function openProductModal(card, trigger) {
+    if (!productModal) return;
+    var p;
+    try { p = JSON.parse(card.getAttribute('data-product') || '{}'); } catch (e) { return; }
+    if (!p || !p.name) return;
+    var kicker = document.getElementById('product-modal-kicker');
+    var title = document.getElementById('product-modal-title');
+    var vendor = document.getElementById('product-modal-vendor');
+    var tags = document.getElementById('product-modal-tags');
+    var intro = document.getElementById('product-modal-intro');
+    var link = document.getElementById('product-modal-link');
+    if (kicker) kicker.textContent = p.kicker || '';
+    if (title) title.textContent = p.name;
+    if (vendor) vendor.textContent = p.vendor || '';
+    if (tags) {
+      tags.textContent = '';
+      (p.tags || []).forEach(function (g) {
+        var s = document.createElement('span');
+        s.className = 'tag';
+        s.textContent = g;
+        tags.appendChild(s);
+      });
+    }
+    if (intro) intro.textContent = p.intro || '';
+    if (link) {
+      link.href = p.url || '#';
+      link.setAttribute('aria-label', (lang === 'en' ? 'Visit the official site of ' : '访问 ') + p.name + (lang === 'en' ? '' : ' 官方网站'));
+    }
+    productTrigger = trigger || card.querySelector('.card-hit');
+    productModal.hidden = false;
+    syncLock();
+    if (productModalClose) productModalClose.focus();
+  }
+
+  function closeProductModal() {
+    if (!productModal || productModal.hidden) return;
+    productModal.hidden = true;
+    syncLock();
+    if (productTrigger && productTrigger.focus) productTrigger.focus();
+    productTrigger = null;
+  }
+
+  document.querySelectorAll('.card-product').forEach(function (card) {
+    var hit = card.querySelector('.card-hit');
+    if (!hit) return;
+    hit.addEventListener('click', function () { openProductModal(card, hit); });
+  });
+  if (productModalClose) productModalClose.addEventListener('click', closeProductModal);
+  if (productModal) {
+    productModal.querySelectorAll('[data-modal-close]').forEach(function (el) {
+      el.addEventListener('click', closeProductModal);
+    });
+  }
+
+  function trapFocus(e, box) {
+    if (e.key !== 'Tab' || !box) return;
+    var f = Array.prototype.filter.call(
+      box.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      function (el) { return el.offsetParent !== null; }
+    );
+    if (!f.length) return;
+    var first = f[0];
+    var last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
   mountStars();

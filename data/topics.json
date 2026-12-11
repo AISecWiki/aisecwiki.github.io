@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "topics": [
     {
       "key": "eval-redteam",
@@ -104,6 +104,79 @@
           "name": "InjecAgent",
           "note_zh": "Agent 场景的注入数据集",
           "note_en": "Injection data for agent settings"
+        }
+      ]
+    },
+    {
+      "key": "standards",
+      "zh": "标准与治理",
+      "en": "Standards & governance",
+      "line_zh": "能引用的条款，能对照的框架",
+      "line_en": "Citable clauses, comparable frameworks.",
+      "intro_zh": "标准与治理把「怎么做才算安全」写成可引用的条款：威胁清单、风险管理框架、管理体系与法规。这一域收录官方发布的框架、标准与合规文本，写方案、做评审和准备认证时可以逐条对照。",
+      "intro_en": "Standards and governance turn 'what good looks like' into citable clauses: threat lists, risk-management frameworks, management systems and regulation. This topic collects official frameworks, standards and compliance texts to check against when writing proposals, running reviews or preparing certification.",
+      "tags": [
+        "标准",
+        "框架",
+        "合规",
+        "治理",
+        "清单",
+        "威胁矩阵"
+      ],
+      "path": [
+        {
+          "name": "OWASP Top 10 for LLM Applications",
+          "note_zh": "先看最常被引用的风险清单",
+          "note_en": "Start with the most cited risk list"
+        },
+        {
+          "name": "MITRE ATLAS",
+          "note_zh": "再把攻击技术对到威胁矩阵",
+          "note_en": "Then map attack techniques to a threat matrix"
+        },
+        {
+          "name": "NIST AI Risk Management Framework",
+          "note_zh": "用四个职能组织风险管理",
+          "note_en": "Organise risk work around four functions"
+        },
+        {
+          "name": "ISO/IEC 42001:2023",
+          "note_zh": "最后落到可认证的管理体系",
+          "note_en": "Finally, land in a certifiable management system"
+        }
+      ]
+    },
+    {
+      "key": "redteam-products",
+      "zh": "AI 红队产品",
+      "en": "AI red-team products",
+      "line_zh": "把红队做成持续运行的软件",
+      "line_en": "Red teaming as software that keeps running.",
+      "intro_zh": "AI 红队产品把攻击能力做成了可持续运行的软件：自主渗透、攻击模拟、评测与运行时防护各有侧重。这一域收录国内外厂商的官方产品页，卡片点开是产品定位与简介，外链直达官网。",
+      "intro_en": "AI red-team products turn offensive capability into software that runs continuously: autonomous pentesting, attack simulation, evaluation and runtime protection each have a different focus. This topic collects official product pages from vendors at home and abroad; open a card for its positioning and a short profile, with a link to the vendor site.",
+      "tags": [
+        "红队产品"
+      ],
+      "path": [
+        {
+          "name": "RedAgents",
+          "note_zh": "多智能体并发的自主渗透",
+          "note_en": "Concurrent autonomous agents for pentesting"
+        },
+        {
+          "name": "XBOW",
+          "note_zh": "大规模自主测试与可复现利用链",
+          "note_en": "Autonomous testing at scale with reproducible exploits"
+        },
+        {
+          "name": "HiddenLayer",
+          "note_zh": "从资产发现到运行时防护的平台",
+          "note_en": "A platform from discovery to runtime protection"
+        },
+        {
+          "name": "Promptfoo",
+          "note_zh": "开源的 LLM 红队与评测入口",
+          "note_en": "An open-source entry point for LLM red teaming"
         }
       ]
     },

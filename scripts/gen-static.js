@@ -32,6 +32,7 @@ const ROOT = path.join(__dirname, '..');
 const INDEX = path.join(ROOT, 'index.html');
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const TOPICS_SRC = path.join(ROOT, 'data', 'topics.json');
+const CATALOG_SRC = path.join(ROOT, 'data', 'site-catalog.js');
 const TOPICS_DIR = path.join(ROOT, 'topics');
 const SITE = 'https://aisecwiki.github.io/';
 
@@ -50,6 +51,41 @@ function loadData() {
   return win.AISECPEDIA;
 }
 
+/* 站点侧补充目录：标准/框架与 AI 红队产品。与 AISecDB 快照分开维护，
+   每次构建时合并，pull-data.js 覆盖 entries.js 不会冲掉这里的内容。 */
+function loadCatalog() {
+  if (!fs.existsSync(CATALOG_SRC)) return { updated: '', sections: [], entries: [] };
+  const src = fs.readFileSync(CATALOG_SRC, 'utf8');
+  const win = {};
+  new Function('window', src)(win);
+  const C = win.AISECWIKI_CATALOG;
+  if (!C) throw new Error('data/site-catalog.js 没有设置 window.AISECWIKI_CATALOG');
+  return {
+    updated: C.updated || '',
+    sections: Array.isArray(C.sections) ? C.sections : [],
+    entries: Array.isArray(C.entries) ? C.entries : []
+  };
+}
+
+function mergeCatalog(D, C) {
+  const byKey = new Map(D.sections.map(function (s) { return [s.key, s]; }));
+  C.sections.forEach(function (s) {
+    if (byKey.has(s.key)) Object.assign(byKey.get(s.key), s);
+    else { D.sections.push(s); byKey.set(s.key, s); }
+  });
+  const names = new Set(D.entries.map(function (e) { return e.name; }));
+  C.entries.forEach(function (e) {
+    if (names.has(e.name)) {
+      console.warn('  warn: site-catalog 条目与 AISecDB 重名，已跳过: ' + e.name);
+      return;
+    }
+    D.entries.push(e);
+    names.add(e.name);
+  });
+  if (C.updated && (!D.updated || C.updated > D.updated)) D.updated = C.updated;
+  return D;
+}
+
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -58,7 +94,8 @@ function esc(s) {
 
 /* 板块 → schema.org 类型 */
 const SCHEMA_TYPE = {
-  resources: 'CreativeWork'
+  resources: 'CreativeWork',
+  redteam: 'SoftwareApplication'
 };
 
 /* 「标准与数据集」板块是混装的，带这两个标签的按 Dataset 声明更准确 */
@@ -92,8 +129,12 @@ function buildLd(ALL) {
 
     const type = entryType(e);
     const node = { '@type': type, '@id': id, name: e.name, url: e.url };
-    const d = e.desc || e.desc_en;
+    if (e.name_en) node.alternateName = e.name_en;
+    const d = e.kind === 'product' ? (e.intro || e.desc) : (e.desc || e.desc_en);
     if (d) node.description = d;
+    if (e.publisher) node.publisher = { '@type': 'Organization', name: e.publisher };
+    if (e.vendor) node.brand = { '@type': 'Brand', name: e.vendor };
+    if (e.section === 'redteam') node.applicationCategory = 'SecurityApplication';
     /* tags 是图谱里的边：同一标签下的文章、标准、数据集因此互相关联 */
     if (e.tags && e.tags.length) node.knowsAbout = e.tags.slice();
     if (e.github) {
@@ -199,8 +240,30 @@ function validateTopics(topics, ALL) {
   return { errs: errs, warns: warns };
 }
 
-/* 首页的知识地图条带：每个问题域一张索引卡片，排在 hero 之下、
-   「全部收录」目录之上，视觉层级低一级，不抢卡片目录。 */
+/* 产品弹窗：首页与带产品卡的主题页共用同一套 DOM，脚本在 assets/page.js。
+   内容由卡片上的 data-product 填充，这里只保留空壳与可访问性属性。 */
+function modalHtml() {
+  return '<div class="modal" id="product-modal" hidden>\n' +
+'  <div class="modal-backdrop" data-modal-close></div>\n' +
+'  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" aria-describedby="product-modal-intro">\n' +
+'    <button class="modal-close" id="product-modal-close" type="button" aria-label="关闭 / Close">\n' +
+'      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>\n' +
+'    </button>\n' +
+'    <p class="modal-kicker" id="product-modal-kicker"></p>\n' +
+'    <h2 class="modal-title" id="product-modal-title"></h2>\n' +
+'    <p class="modal-vendor" id="product-modal-vendor"></p>\n' +
+'    <div class="modal-tags" id="product-modal-tags"></div>\n' +
+'    <p class="modal-intro" id="product-modal-intro"></p>\n' +
+'    <a class="modal-link" id="product-modal-link" href="#" target="_blank" rel="noopener noreferrer">\n' +
+'      <span class="i18n-zh">访问官方网站</span><span class="i18n-en">Visit official site</span>\n' +
+'      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
+'    </a>\n' +
+'  </div>\n' +
+'</div>';
+}
+
+/* 首页左侧的知识地图：每个问题域一条索引，放进 aside；
+   窄屏时同一块内容变成抽屉，不另生成一份 DOM。 */
 function topicBand(info) {
   const items = info.map(function (x, i) {
     const T = x.T;
@@ -221,15 +284,12 @@ function topicBand(info) {
     '    </a>';
   }).join('\n');
 
-  return '  <section class="topics" id="topics" aria-label="知识地图 / Knowledge map">\n' +
-    '    <div class="topics-head">\n' +
-    '      <h2 class="topics-title"><span data-zh="知识地图" data-en="Knowledge map">知识地图</span></h2>\n' +
-    '      <p class="topics-hint" data-zh="按问题域读 · ' + info.length + ' 个主题" data-en="By problem domain · ' + info.length + (info.length === 1 ? ' topic' : ' topics') + '">按问题域读 · ' + info.length + ' 个主题</p>\n' +
-    '    </div>\n' +
+  return '  <div class="topics">\n' +
+    '    <p class="topics-hint" data-zh="' + info.length + ' 个主题" data-en="' + info.length + (info.length === 1 ? ' topic' : ' topics') + '">' + info.length + ' 个主题</p>\n' +
     '    <div class="topics-grid">\n' +
     items + '\n' +
     '    </div>\n' +
-    '  </section>';
+    '  </div>';
 }
 
 /* 主题页之间按「共享条目数」算相关度：主题的标签集基本互不重叠，
@@ -252,8 +312,8 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
   const num = String(idx + 1).padStart(2, '0');
   const updated = TJ.updated || D.updated || '';
 
-  const zhBlocks = RZ.blocksHtml(x.members, { noSectionId: true }).html;
-  const enBlocks = RE.blocksHtml(x.members, { noSectionId: true }).html;
+  const zhBlocks = RZ.blocksHtml(x.members, { noSectionId: true, noSectionHead: true }).html;
+  const enBlocks = RE.blocksHtml(x.members, { noSectionId: true, noSectionHead: true }).html;
 
   const byName = new Map();
   D.entries.forEach(function (e) { byName.set(e.name, e); });
@@ -398,7 +458,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261209e">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261211a">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -490,7 +550,7 @@ tocHtml + bookHtml +
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现与数据集，按问题域整理。</span><span class="i18n-en">Benchmarks, attack implementations and datasets, organised by problem domain.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现、标准框架与红队产品。</span><span class="i18n-en">Benchmarks, attack implementations, standards and red-team products.</span></p>\n' +
 '    </div>\n' +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
@@ -518,7 +578,8 @@ tocHtml + bookHtml +
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="../assets/page.js?v=20261209e"></script>\n' +
+modalHtml() + '\n' +
+'<script src="../assets/page.js?v=20261211a"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -552,7 +613,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261209e">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261211a">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -615,7 +676,7 @@ function bookShell(o) {
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现与数据集，按问题域整理。</span><span class="i18n-en">Benchmarks, attack implementations and datasets, organised by problem domain.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现、标准框架与红队产品。</span><span class="i18n-en">Benchmarks, attack implementations, standards and red-team products.</span></p>\n' +
 '    </div>\n' +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
@@ -643,7 +704,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261209e"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261211a"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1141,7 +1202,9 @@ function pruneTopicPages(keep) {
 }
 
 function main() {
-  const D = loadData();
+  /* AISecDB 快照 + 站点补充目录（标准/框架、AI 红队产品），合并后再预渲染。
+     补充目录独立于 entries.js，pull-data.js 更新快照不会丢站点侧条目。 */
+  const D = mergeCatalog(loadData(), loadCatalog());
   const render = require(path.join(ROOT, 'assets', 'render.js'));
 
   /* 预渲染状态：中文 / 全部板块 / 推荐排序。首页没有搜索和筛选，这就是唯一的一版。 */

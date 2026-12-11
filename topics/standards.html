@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标准与治理 · AI 安全知识库｜AI 安全百科</title>
+<meta name="description" content="标准与治理把「怎么做才算安全」写成可引用的条款：威胁清单、风险管理框架、管理体系与法规。这一域收录官方发布的框架、标准与合规文本，写方案、做评审和准备认证时可以逐条对照。收录 14 个条目：OWASP Top 10 for LLM Applications、MITRE ATLAS、NIST AI Risk Management Framework、ISO/IEC 42001:2023、TC260-003 生成式人工智能服务安全基本要求 等。">
+<link rel="canonical" href="https://aisecwiki.github.io/topics/standards.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="标准与治理 · AI 安全知识库｜AI 安全百科">
+<meta property="og:description" content="标准与治理把「怎么做才算安全」写成可引用的条款：威胁清单、风险管理框架、管理体系与法规。这一域收录官方发布的框架、标准与合规文本，写方案、做评审和准备认证时可以逐条对照。收录 14 个条目：OWASP Top 10 for LLM Applications、MITRE ATLAS、NIST AI Risk Management Framework、ISO/IEC 42001:2023、TC260-003 生成式人工智能服务安全基本要求 等。">
+<meta property="og:url" content="https://aisecwiki.github.io/topics/standards.html">
+<meta property="og:site_name" content="AI 安全百科">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261211a">
+<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->
+<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://aisecwiki.github.io/topics/standards.html",
+      "name": "标准与治理",
+      "alternateName": "Standards & governance",
+      "description": "标准与治理把「怎么做才算安全」写成可引用的条款：威胁清单、风险管理框架、管理体系与法规。这一域收录官方发布的框架、标准与合规文本，写方案、做评审和准备认证时可以逐条对照。",
+      "url": "https://aisecwiki.github.io/topics/standards.html",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AI 安全百科",
+        "url": "https://aisecwiki.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "标准"
+        },
+        {
+          "@type": "Thing",
+          "name": "框架"
+        },
+        {
+          "@type": "Thing",
+          "name": "合规"
+        },
+        {
+          "@type": "Thing",
+          "name": "治理"
+        },
+        {
+          "@type": "Thing",
+          "name": "清单"
+        },
+        {
+          "@type": "Thing",
+          "name": "威胁矩阵"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 安全百科",
+          "item": "https://aisecwiki.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "知识地图",
+          "item": "https://aisecwiki.github.io/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "标准与治理",
+          "item": "https://aisecwiki.github.io/topics/standards.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "标准与治理 · 收录条目",
+      "numberOfItems": 14,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "OWASP Top 10 for LLM Applications",
+            "url": "https://genai.owasp.org/llm-top-10/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "MITRE ATLAS",
+            "url": "https://atlas.mitre.org/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "NIST AI Risk Management Framework",
+            "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "ISO/IEC 42001:2023",
+            "url": "https://www.iso.org/standard/81230.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "TC260-003 生成式人工智能服务安全基本要求",
+            "url": "https://www.tc260.org.cn/front/postDetail.html?id=20240301164054"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "EU AI Act（Regulation (EU) 2024/1689）",
+            "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "NIST AI 600-1 Generative AI Profile",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "NIST AI 100-2 Adversarial Machine Learning",
+            "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "ISO/IEC 23894:2023",
+            "url": "https://www.iso.org/standard/77304.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "人工智能安全治理框架 1.0",
+            "url": "https://www.tc260.org.cn/front/postDetail.html?id=20240906174148"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Google Secure AI Framework (SAIF)",
+            "url": "https://saif.google/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "CSA AI Controls Matrix v1.1",
+            "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Guidelines for Secure AI System Development",
+            "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "OWASP AI Exchange",
+            "url": "https://owaspai.org/"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="topic-page">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="../">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>
+      </a>
+      <a class="nav-submit" href="../submit.html">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span class="i18n-zh">提交收录</span><span class="i18n-en">Submit</span>
+      </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · AISecWiki/aisecwiki.github.io">
+        <svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <a class="icon-btn" href="../#search" title="搜索 / Search" aria-label="搜索 / Search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </a>
+      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="topic-crumb" aria-label="Breadcrumb">
+    <a href="../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">标准与治理</span><span class="i18n-en">Standards &amp; governance</span></b>
+  </nav>
+
+  <header class="topic-hero">
+    <p class="topic-kicker"><span class="topic-num">04</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>
+    <h1 class="topic-title"><span class="i18n-zh">标准与治理</span><span class="i18n-en">Standards &amp; governance</span></h1>
+    <p class="topic-intro"><span class="i18n-zh">标准与治理把「怎么做才算安全」写成可引用的条款：威胁清单、风险管理框架、管理体系与法规。这一域收录官方发布的框架、标准与合规文本，写方案、做评审和准备认证时可以逐条对照。</span><span class="i18n-en">Standards and governance turn &#39;what good looks like&#39; into citable clauses: threat lists, risk-management frameworks, management systems and regulation. This topic collects official frameworks, standards and compliance texts to check against when writing proposals, running reviews or preparing certification.</span></p>
+    <p class="topic-meta"><span><span class="i18n-zh">14 个条目</span><span class="i18n-en">14 entries</span></span><span class="crumb-sep" aria-hidden="true">·</span><span><span class="i18n-zh">更新于 2026-12-11</span><span class="i18n-en">Updated 2026-12-11</span></span></p>
+  </header>
+
+  <section class="topic-path" aria-label="Start here / 从这里读起">
+    <h2 class="topic-path-title"><span class="i18n-zh">从这里读起</span><span class="i18n-en">Start here</span></h2>
+    <ol class="topic-path-list">
+      <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications</a><span class="topic-path-note"><span class="i18n-zh">先看最常被引用的风险清单</span><span class="i18n-en">Start with the most cited risk list</span></span></li>
+      <li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><span class="topic-path-note"><span class="i18n-zh">再把攻击技术对到威胁矩阵</span><span class="i18n-en">Then map attack techniques to a threat matrix</span></span></li>
+      <li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework</a><span class="topic-path-note"><span class="i18n-zh">用四个职能组织风险管理</span><span class="i18n-en">Organise risk work around four functions</span></span></li>
+      <li><a href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener noreferrer">ISO/IEC 42001:2023</a><span class="topic-path-note"><span class="i18n-zh">最后落到可认证的管理体系</span><span class="i18n-en">Finally, land in a certifiable management system</span></span></li>
+    </ol>
+  </section>
+
+  <div class="topic-body" data-lang-group="zh">
+<section class="block" style="--cat:#b0803a"><div class="grid"><article class="card" data-search="OWASP Top 10 for LLM Applications  OWASP GenAI Security Project    生成式 AI 应用最常被引用的风险清单，2025 版覆盖提示注入、敏感信息泄露、供应链与智能体过度授权等十类风险。 The most cited risk list for LLM applications; the 2025 edition covers ten categories, from prompt injection and sensitive-information disclosure to supply chain and excessive agency.   标准 Standards 清单 Checklist" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/owasp-org.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">O</i></span><span class="card-id"><span class="card-name"><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><span class="card-sub">OWASP GenAI Security Project</span><p class="card-desc">生成式 AI 应用最常被引用的风险清单，2025 版覆盖提示注入、敏感信息泄露、供应链与智能体过度授权等十类风险。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">清单</span></div></article><article class="card" data-search="MITRE ATLAS  MITRE    以 ATT&amp;CK 风格整理的 AI 对抗战术与技术知识库，附真实攻击案例与缓解建议。 An ATT&amp;CK-style knowledge base of adversarial tactics and techniques against AI systems, with real-world case studies and mitigations.   标准 Standards 威胁矩阵 Threat matrix 框架 Framework" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/atlas-mitre-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">M</i></span><span class="card-id"><span class="card-name"><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><span class="card-sub">MITRE</span><p class="card-desc">以 ATT&amp;CK 风格整理的 AI 对抗战术与技术知识库，附真实攻击案例与缓解建议。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">威胁矩阵</span><span class="tag">框架</span></div></article><article class="card" data-search="NIST AI Risk Management Framework  NIST    美国 NIST 的 AI 风险管理框架，以治理、映射、度量、管理四个职能组织风险工作。 NIST&#39;s AI Risk Management Framework, organised around four functions: govern, map, measure and manage.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><span class="card-sub">NIST</span><p class="card-desc">美国 NIST 的 AI 风险管理框架，以治理、映射、度量、管理四个职能组织风险工作。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article><article class="card" data-search="ISO/IEC 42001:2023  ISO/IEC    首个 AI 管理体系国际标准，规定组织建立、运行并持续改进 AI 管理体系的要求。 The first international management-system standard for AI, specifying requirements to establish, run and continually improve an AI management system.   标准 Standards 合规 Compliance 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">I</i></span><span class="card-id"><span class="card-name"><a href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener noreferrer">ISO/IEC 42001:2023<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">ISO/IEC</span><p class="card-desc">首个 AI 管理体系国际标准，规定组织建立、运行并持续改进 AI 管理体系的要求。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">合规</span><span class="tag">治理</span></div></article><article class="card" data-search="TC260-003 生成式人工智能服务安全基本要求 TC260-003 Basic Security Requirements for Generative AI Services 全国网络安全标准化技术委员会（TC260） TC260 (China)   从语料来源、模型输出、安全措施到评估方法，给出生成式 AI 服务应满足的基本安全要求。 Basic security requirements for generative AI services, covering corpus sources, model output, security measures and evaluation methods.   标准 Standards 合规 Compliance 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/tc260-org-cn.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">T</i></span><span class="card-id"><span class="card-name"><a href="https://www.tc260.org.cn/front/postDetail.html?id=20240301164054" target="_blank" rel="noopener noreferrer">TC260-003 生成式人工智能服务安全基本要求<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">全国网络安全标准化技术委员会（TC260）</span><p class="card-desc">从语料来源、模型输出、安全措施到评估方法，给出生成式 AI 服务应满足的基本安全要求。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">合规</span><span class="tag">治理</span></div></article><article class="card" data-search="EU AI Act（Regulation (EU) 2024/1689）  European Union    欧盟具有法律约束力的 AI 监管条例，按风险等级规定禁止性用途、透明度与合规义务。 The EU&#39;s binding AI regulation, setting prohibited practices, transparency duties and compliance obligations according to risk level.   标准 Standards 合规 Compliance 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">E</i></span><span class="card-id"><span class="card-name"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">EU AI Act（Regulation (EU) 2024/1689）<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">European Union</span><p class="card-desc">欧盟具有法律约束力的 AI 监管条例，按风险等级规定禁止性用途、透明度与合规义务。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">合规</span><span class="tag">治理</span></div></article><article class="card" data-search="NIST AI 600-1 Generative AI Profile  NIST    配合 AI RMF 使用的生成式 AI 专项画像，列出 12 类风险并给出对应建议动作。 The Generative AI Profile that accompanies the AI RMF, listing 12 risk categories with suggested actions.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">NIST AI 600-1 Generative AI Profile<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">NIST</span><p class="card-desc">配合 AI RMF 使用的生成式 AI 专项画像，列出 12 类风险并给出对应建议动作。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article><article class="card" data-search="NIST AI 100-2 Adversarial Machine Learning  NIST    对抗机器学习的概念分类与术语，系统梳理预测时攻击、训练时投毒与隐私攻击。 A taxonomy and terminology for adversarial machine learning, covering evasion, poisoning and privacy attacks.   标准 Standards 框架 Framework" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener noreferrer">NIST AI 100-2 Adversarial Machine Learning<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">NIST</span><p class="card-desc">对抗机器学习的概念分类与术语，系统梳理预测时攻击、训练时投毒与隐私攻击。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span></div></article><article class="card" data-search="ISO/IEC 23894:2023  ISO/IEC    AI 风险管理指南，把风险管理流程落到 AI 系统全生命周期的具体实践。 Guidance on AI risk management, translating the risk process into concrete practice across the AI system lifecycle.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">I</i></span><span class="card-id"><span class="card-name"><a href="https://www.iso.org/standard/77304.html" target="_blank" rel="noopener noreferrer">ISO/IEC 23894:2023<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">ISO/IEC</span><p class="card-desc">AI 风险管理指南，把风险管理流程落到 AI 系统全生命周期的具体实践。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article><article class="card" data-search="人工智能安全治理框架 1.0 AI Safety Governance Framework 1.0 全国网络安全标准化技术委员会（TC260） TC260 (China)   面向 AI 全生命周期的治理框架，按风险来源分级并给出技术、管理与综合治理措施。 A governance framework for the AI lifecycle, classifying risks by source and setting out technical, management and governance responses.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/tc260-org-cn.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">人</i></span><span class="card-id"><span class="card-name"><a href="https://www.tc260.org.cn/front/postDetail.html?id=20240906174148" target="_blank" rel="noopener noreferrer">人工智能安全治理框架 1.0<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">全国网络安全标准化技术委员会（TC260）</span><p class="card-desc">面向 AI 全生命周期的治理框架，按风险来源分级并给出技术、管理与综合治理措施。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article><article class="card" data-search="Google Secure AI Framework (SAIF)  Google    Google 的安全 AI 框架，用风险地图、控制措施与参考实现把安全要求落到开发流程。 Google&#39;s Secure AI Framework, with a risk map, controls and reference implementations for embedding security into AI development.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/saif-google.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://saif.google/" target="_blank" rel="noopener noreferrer">Google Secure AI Framework (SAIF)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">Google</span><p class="card-desc">Google 的安全 AI 框架，用风险地图、控制措施与参考实现把安全要求落到开发流程。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article><article class="card" data-search="CSA AI Controls Matrix v1.1  Cloud Security Alliance    面向 AI 的云安全控制矩阵，按控制域组织安全目标，并提供与主流 AI 框架的对照。 A cloud-security control matrix for AI, organising objectives by control domain with mappings to major AI frameworks.   标准 Standards 清单 Checklist 合规 Compliance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1" target="_blank" rel="noopener noreferrer">CSA AI Controls Matrix v1.1<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">Cloud Security Alliance</span><p class="card-desc">面向 AI 的云安全控制矩阵，按控制域组织安全目标，并提供与主流 AI 框架的对照。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">清单</span><span class="tag">合规</span></div></article><article class="card" data-search="Guidelines for Secure AI System Development  UK NCSC / CISA 等 UK NCSC / CISA et al.   多国网络安全机构联合发布的 AI 系统开发指引，按设计、开发、部署、运维四个阶段组织。 Joint guidance from international cyber agencies, organised around secure design, development, deployment, and operation and maintenance.   标准 Standards 框架 Framework 合规 Compliance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development" target="_blank" rel="noopener noreferrer">Guidelines for Secure AI System Development<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">UK NCSC / CISA 等</span><p class="card-desc">多国网络安全机构联合发布的 AI 系统开发指引，按设计、开发、部署、运维四个阶段组织。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">合规</span></div></article><article class="card" data-search="OWASP AI Exchange  OWASP    开放协作的 AI 安全控制知识库，围绕威胁、控制措施与标准映射持续更新。 An open, collaborative knowledge base of AI security controls, continuously updated around threats, mitigations and standards mapping.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/owasp-org.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">O</i></span><span class="card-id"><span class="card-name"><a href="https://owaspai.org/" target="_blank" rel="noopener noreferrer">OWASP AI Exchange<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">OWASP</span><p class="card-desc">开放协作的 AI 安全控制知识库，围绕威胁、控制措施与标准映射持续更新。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article></div></section>
+  </div>
+  <div class="topic-body" data-lang-group="en">
+<section class="block" style="--cat:#b0803a"><div class="grid"><article class="card" data-search="OWASP Top 10 for LLM Applications  OWASP GenAI Security Project    生成式 AI 应用最常被引用的风险清单，2025 版覆盖提示注入、敏感信息泄露、供应链与智能体过度授权等十类风险。 The most cited risk list for LLM applications; the 2025 edition covers ten categories, from prompt injection and sensitive-information disclosure to supply chain and excessive agency.   标准 Standards 清单 Checklist" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/owasp-org.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">O</i></span><span class="card-id"><span class="card-name"><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">PICK</span></span><span class="card-sub">OWASP GenAI Security Project</span><p class="card-desc">The most cited risk list for LLM applications; the 2025 edition covers ten categories, from prompt injection and sensitive-information disclosure to supply chain and excessive agency.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Checklist</span></div></article><article class="card" data-search="MITRE ATLAS  MITRE    以 ATT&amp;CK 风格整理的 AI 对抗战术与技术知识库，附真实攻击案例与缓解建议。 An ATT&amp;CK-style knowledge base of adversarial tactics and techniques against AI systems, with real-world case studies and mitigations.   标准 Standards 威胁矩阵 Threat matrix 框架 Framework" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/atlas-mitre-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">M</i></span><span class="card-id"><span class="card-name"><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">PICK</span></span><span class="card-sub">MITRE</span><p class="card-desc">An ATT&amp;CK-style knowledge base of adversarial tactics and techniques against AI systems, with real-world case studies and mitigations.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Threat matrix</span><span class="tag">Framework</span></div></article><article class="card" data-search="NIST AI Risk Management Framework  NIST    美国 NIST 的 AI 风险管理框架，以治理、映射、度量、管理四个职能组织风险工作。 NIST&#39;s AI Risk Management Framework, organised around four functions: govern, map, measure and manage.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">PICK</span></span><span class="card-sub">NIST</span><p class="card-desc">NIST&#39;s AI Risk Management Framework, organised around four functions: govern, map, measure and manage.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article><article class="card" data-search="ISO/IEC 42001:2023  ISO/IEC    首个 AI 管理体系国际标准，规定组织建立、运行并持续改进 AI 管理体系的要求。 The first international management-system standard for AI, specifying requirements to establish, run and continually improve an AI management system.   标准 Standards 合规 Compliance 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">I</i></span><span class="card-id"><span class="card-name"><a href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener noreferrer">ISO/IEC 42001:2023<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">ISO/IEC</span><p class="card-desc">The first international management-system standard for AI, specifying requirements to establish, run and continually improve an AI management system.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Compliance</span><span class="tag">Governance</span></div></article><article class="card" data-search="TC260-003 生成式人工智能服务安全基本要求 TC260-003 Basic Security Requirements for Generative AI Services 全国网络安全标准化技术委员会（TC260） TC260 (China)   从语料来源、模型输出、安全措施到评估方法，给出生成式 AI 服务应满足的基本安全要求。 Basic security requirements for generative AI services, covering corpus sources, model output, security measures and evaluation methods.   标准 Standards 合规 Compliance 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/tc260-org-cn.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">T</i></span><span class="card-id"><span class="card-name"><a href="https://www.tc260.org.cn/front/postDetail.html?id=20240301164054" target="_blank" rel="noopener noreferrer">TC260-003 Basic Security Requirements for Generative AI Services<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">TC260 (China)</span><p class="card-desc">Basic security requirements for generative AI services, covering corpus sources, model output, security measures and evaluation methods.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Compliance</span><span class="tag">Governance</span></div></article><article class="card" data-search="EU AI Act（Regulation (EU) 2024/1689）  European Union    欧盟具有法律约束力的 AI 监管条例，按风险等级规定禁止性用途、透明度与合规义务。 The EU&#39;s binding AI regulation, setting prohibited practices, transparency duties and compliance obligations according to risk level.   标准 Standards 合规 Compliance 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">E</i></span><span class="card-id"><span class="card-name"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">EU AI Act（Regulation (EU) 2024/1689）<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">European Union</span><p class="card-desc">The EU&#39;s binding AI regulation, setting prohibited practices, transparency duties and compliance obligations according to risk level.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Compliance</span><span class="tag">Governance</span></div></article><article class="card" data-search="NIST AI 600-1 Generative AI Profile  NIST    配合 AI RMF 使用的生成式 AI 专项画像，列出 12 类风险并给出对应建议动作。 The Generative AI Profile that accompanies the AI RMF, listing 12 risk categories with suggested actions.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">NIST AI 600-1 Generative AI Profile<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">NIST</span><p class="card-desc">The Generative AI Profile that accompanies the AI RMF, listing 12 risk categories with suggested actions.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article><article class="card" data-search="NIST AI 100-2 Adversarial Machine Learning  NIST    对抗机器学习的概念分类与术语，系统梳理预测时攻击、训练时投毒与隐私攻击。 A taxonomy and terminology for adversarial machine learning, covering evasion, poisoning and privacy attacks.   标准 Standards 框架 Framework" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener noreferrer">NIST AI 100-2 Adversarial Machine Learning<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">NIST</span><p class="card-desc">A taxonomy and terminology for adversarial machine learning, covering evasion, poisoning and privacy attacks.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span></div></article><article class="card" data-search="ISO/IEC 23894:2023  ISO/IEC    AI 风险管理指南，把风险管理流程落到 AI 系统全生命周期的具体实践。 Guidance on AI risk management, translating the risk process into concrete practice across the AI system lifecycle.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">I</i></span><span class="card-id"><span class="card-name"><a href="https://www.iso.org/standard/77304.html" target="_blank" rel="noopener noreferrer">ISO/IEC 23894:2023<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">ISO/IEC</span><p class="card-desc">Guidance on AI risk management, translating the risk process into concrete practice across the AI system lifecycle.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article><article class="card" data-search="人工智能安全治理框架 1.0 AI Safety Governance Framework 1.0 全国网络安全标准化技术委员会（TC260） TC260 (China)   面向 AI 全生命周期的治理框架，按风险来源分级并给出技术、管理与综合治理措施。 A governance framework for the AI lifecycle, classifying risks by source and setting out technical, management and governance responses.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/tc260-org-cn.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">人</i></span><span class="card-id"><span class="card-name"><a href="https://www.tc260.org.cn/front/postDetail.html?id=20240906174148" target="_blank" rel="noopener noreferrer">AI Safety Governance Framework 1.0<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">TC260 (China)</span><p class="card-desc">A governance framework for the AI lifecycle, classifying risks by source and setting out technical, management and governance responses.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article><article class="card" data-search="Google Secure AI Framework (SAIF)  Google    Google 的安全 AI 框架，用风险地图、控制措施与参考实现把安全要求落到开发流程。 Google&#39;s Secure AI Framework, with a risk map, controls and reference implementations for embedding security into AI development.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/saif-google.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://saif.google/" target="_blank" rel="noopener noreferrer">Google Secure AI Framework (SAIF)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">Google</span><p class="card-desc">Google&#39;s Secure AI Framework, with a risk map, controls and reference implementations for embedding security into AI development.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article><article class="card" data-search="CSA AI Controls Matrix v1.1  Cloud Security Alliance    面向 AI 的云安全控制矩阵，按控制域组织安全目标，并提供与主流 AI 框架的对照。 A cloud-security control matrix for AI, organising objectives by control domain with mappings to major AI frameworks.   标准 Standards 清单 Checklist 合规 Compliance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1" target="_blank" rel="noopener noreferrer">CSA AI Controls Matrix v1.1<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">Cloud Security Alliance</span><p class="card-desc">A cloud-security control matrix for AI, organising objectives by control domain with mappings to major AI frameworks.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Checklist</span><span class="tag">Compliance</span></div></article><article class="card" data-search="Guidelines for Secure AI System Development  UK NCSC / CISA 等 UK NCSC / CISA et al.   多国网络安全机构联合发布的 AI 系统开发指引，按设计、开发、部署、运维四个阶段组织。 Joint guidance from international cyber agencies, organised around secure design, development, deployment, and operation and maintenance.   标准 Standards 框架 Framework 合规 Compliance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development" target="_blank" rel="noopener noreferrer">Guidelines for Secure AI System Development<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">UK NCSC / CISA et al.</span><p class="card-desc">Joint guidance from international cyber agencies, organised around secure design, development, deployment, and operation and maintenance.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Compliance</span></div></article><article class="card" data-search="OWASP AI Exchange  OWASP    开放协作的 AI 安全控制知识库，围绕威胁、控制措施与标准映射持续更新。 An open, collaborative knowledge base of AI security controls, continuously updated around threats, mitigations and standards mapping.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#b0803a"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/owasp-org.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">O</i></span><span class="card-id"><span class="card-name"><a href="https://owaspai.org/" target="_blank" rel="noopener noreferrer">OWASP AI Exchange<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">OWASP</span><p class="card-desc">An open, collaborative knowledge base of AI security controls, continuously updated around threats, mitigations and standards mapping.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article></div></section>
+  </div>
+
+  <nav class="topic-related" aria-label="Related topics / 相关主题">
+    <h2 class="topic-related-title"><span class="i18n-zh">相关主题</span><span class="i18n-en">Related topics</span></h2>
+    <div class="topic-related-links">
+      <a href="safety-datasets.html"><span class="i18n-zh">安全数据集</span><span class="i18n-en">Safety datasets</span><span class="cnt">4</span></a>
+      <a href="redteam-products.html"><span class="i18n-zh">AI 红队产品</span><span class="i18n-en">AI red-team products</span><span class="cnt">9</span></a>
+      <a href="jailbreak-injection.html"><span class="i18n-zh">越狱与提示注入</span><span class="i18n-en">Jailbreaks &amp; prompt injection</span><span class="cnt">8</span></a>
+    </div>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brandcol">
+      <a class="footer-brand" href="../">
+        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd6a4"></stop>
+              <stop offset="1" stop-color="#b8893f"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>
+          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+        </svg>
+        <span class="footer-word">AI 安全百科</span>
+      </a>
+      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现、标准框架与红队产品。</span><span class="i18n-en">Benchmarks, attack implementations, standards and red-team products.</span></p>
+    </div>
+    <nav class="footer-col" aria-label="Browse / 浏览">
+      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>
+      <a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>
+      <a href="../"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>
+      <a href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>
+    </nav>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>
+      <a class="footer-gh" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span></a>
+      <a class="footer-gh" href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span>AISecDB</span><span class="gh-stars" data-gh-stars="AISecWiki/AISecDB" hidden></span></a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>
+      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester's blog</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span class="i18n-zh">更新于 2026-12-11</span><span class="i18n-en">Updated 2026-12-11</span></p>
+      <a class="to-top" href="../">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">回到顶部</span><span class="i18n-en">Back to top</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="product-modal" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" aria-describedby="product-modal-intro">
+    <button class="modal-close" id="product-modal-close" type="button" aria-label="关闭 / Close">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+    </button>
+    <p class="modal-kicker" id="product-modal-kicker"></p>
+    <h2 class="modal-title" id="product-modal-title"></h2>
+    <p class="modal-vendor" id="product-modal-vendor"></p>
+    <div class="modal-tags" id="product-modal-tags"></div>
+    <p class="modal-intro" id="product-modal-intro"></p>
+    <a class="modal-link" id="product-modal-link" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="i18n-zh">访问官方网站</span><span class="i18n-en">Visit official site</span>
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </a>
+  </div>
+</div>
+<script src="../assets/page.js?v=20261211a"></script>
+</body>
+</html>
