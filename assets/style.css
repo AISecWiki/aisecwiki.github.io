@@ -1386,6 +1386,16 @@ body.is-locked { overflow: hidden; }
 .chapter-figure .f-flag { fill: var(--accent-soft); stroke: var(--gold); stroke-width: 1.1; }
 .book-cover-figure { margin-top: 1.4rem; }
 
+/* 目录页上的并入子分组（如「越狱与提示注入」）：标题 + 起点 + 卡片网格，锚点直落 */
+.book-group { margin-top: 2.3rem; padding-top: 1.4rem; border-top: 1px solid var(--border); scroll-margin-top: calc(var(--mast-h) + 24px); }
+.book-group-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .65rem; margin: 0 0 .35rem; }
+.book-group-title { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -.005em; line-height: 1.4; }
+.book-group-n { font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); }
+.book-group-line { margin: 0 0 .45rem; font-size: .84rem; font-weight: 600; color: var(--accent); }
+.book-group-intro { margin: 0 0 1rem; max-width: 72ch; font-size: .84rem; line-height: 1.75; color: var(--text-muted); }
+.book-group-body .block { margin-bottom: 1.2rem; }
+.book-group-body .block:last-child { margin-bottom: 0; }
+
 /* 主题页的静态双语：zh/en 两版都在 DOM 里，按 html[data-lang] 显隐。
    主站是 page.js 逐节点换 textContent，主题页不跑 app.js，纯 CSS 切换。 */
 .i18n-en { display: none; }
@@ -1516,6 +1526,15 @@ body.is-locked { overflow: hidden; }
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* 超窄屏（≤360px）：主题页保留面包屑与提交/语言/主题按钮，
+   顶栏的返回箭头与搜索入口让位，避免 masthead 横向溢出。 */
+@media (max-width: 360px) {
+  .topic-page .topnav .nav-link,
+  .topic-page .topnav a.icon-btn,
+  .submit-page .topnav .nav-link,
+  .submit-page .topnav a.icon-btn { display: none; }
 }
 
 /* ── 提交收录表单（submit.html） ────────────────────────────

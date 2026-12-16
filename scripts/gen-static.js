@@ -198,9 +198,13 @@ function inject(file, name, content, indent) {
 /* ── 知识地图（data/topics.json） ───────────────────────────── */
 
 function loadTopics() {
-  if (!fs.existsSync(TOPICS_SRC)) return { updated: '', topics: [] };
+  if (!fs.existsSync(TOPICS_SRC)) return { updated: '', topics: [], redirects: [] };
   const x = JSON.parse(fs.readFileSync(TOPICS_SRC, 'utf8'));
-  return { updated: x.updated || '', topics: Array.isArray(x.topics) ? x.topics : [] };
+  return {
+    updated: x.updated || '',
+    topics: Array.isArray(x.topics) ? x.topics : [],
+    redirects: Array.isArray(x.redirects) ? x.redirects : []
+  };
 }
 
 /* 主题成员由板块与标签共同决定：sections 可选，用来把主题限定在特定板块；
@@ -266,8 +270,65 @@ function validateTopics(topics, ALL) {
         });
       }
     }
+    if (T.subgroups !== undefined) {
+      if (!Array.isArray(T.subgroups) || !T.subgroups.length) {
+        errs.push(T.key + ': subgroups 必须是非空数组');
+      } else {
+        const gIds = new Set();
+        (T.chapters || []).forEach(function (ch) { if (ch && ch.id) gIds.add(ch.id); });
+        T.subgroups.forEach(function (g, j) {
+          const at2 = T.key + '.subgroups[' + j + ']';
+          if (!g || !g.id || !g.zh) { errs.push(at2 + ' 缺 id 或 zh'); return; }
+          if (!/^[a-z][a-z0-9-]*$/.test(g.id)) errs.push(at2 + ' id 不符合 ^[a-z][a-z0-9-]*$: ' + g.id);
+          if (gIds.has(g.id)) errs.push(T.key + ': subgroup id 重复: ' + g.id);
+          else gIds.add(g.id);
+          if (!Array.isArray(g.tags) || !g.tags.length) {
+            errs.push(at2 + ': tags 必须是非空数组');
+          } else {
+            g.tags.forEach(function (t) {
+              if (!tagsInData.has(t)) warns.push(at2 + ': 标签「' + t + '」在当前数据集里没有条目使用');
+            });
+          }
+          if (g.sections !== undefined) {
+            if (!Array.isArray(g.sections) || !g.sections.length) {
+              errs.push(at2 + ': sections 必须是非空数组');
+            } else {
+              g.sections.forEach(function (s) {
+                if (!sectionsInData.has(s)) errs.push(at2 + ': 板块「' + s + '」在当前数据集里不存在');
+              });
+            }
+          }
+          (g.path || []).forEach(function (p) {
+            if (!p || !p.name) errs.push(at2 + ': path 项缺 name');
+            else if (!names.has(p.name)) warns.push(at2 + ': path 里的条目「' + p.name + '」不在数据集里，已跳过');
+          });
+        });
+      }
+    }
   });
   return { errs: errs, warns: warns };
+}
+
+function validateRedirects(redirects, topics) {
+  const errs = [];
+  const keys = new Set(topics.map(function (T) { return T.key; }));
+  const seen = new Set();
+  redirects.forEach(function (r, i) {
+    const at = 'redirects[' + i + ']';
+    if (!r || !r.from) { errs.push(at + ' 缺 from'); return; }
+    if (!/^[a-z][a-z0-9-]*$/.test(r.from)) errs.push(at + ' from 不符合 ^[a-z][a-z0-9-]*$: ' + r.from);
+    if (keys.has(r.from)) errs.push(at + ' from 与主题 key 冲突: ' + r.from);
+    if (seen.has(r.from)) errs.push(at + ' from 重复: ' + r.from);
+    else seen.add(r.from);
+    if (!r.to || typeof r.to !== 'string') { errs.push(at + ' 缺 to'); return; }
+    if (/["'<>\\\s]/.test(r.to) || /^[a-z]+:/.test(r.to) || r.to.charAt(0) === '/') {
+      errs.push(at + ' to 必须是站内相对路径: ' + r.to);
+      return;
+    }
+    const targetKey = r.to.split('#')[0].replace(/\/$/, '').split('/')[0];
+    if (!keys.has(targetKey)) errs.push(at + ' to 指向的主题不存在: ' + r.to);
+  });
+  return { errs: errs, warns: [] };
 }
 
 /* 产品弹窗：首页与带产品卡的主题页共用同一套 DOM，脚本在 assets/page.js。
@@ -359,6 +420,20 @@ function relatedOf(info, i, n) {
     .slice(0, n);
 }
 
+function topicPathHtml(T, byName) {
+  const pathItems = (T.path || []).map(function (p) {
+    const e = byName.get(p.name);
+    if (!e) return '';
+    return '      <li><a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.name) + '</a>' +
+      '<span class="topic-path-note"><span class="i18n-zh">' + esc(p.note_zh || '') + '</span><span class="i18n-en">' + esc(p.note_en || p.note_zh || '') + '</span></span></li>';
+  }).filter(Boolean).join('\n');
+  if (!pathItems) return '';
+  return '  <section class="topic-path" aria-label="Start here / 从这里读起">\n' +
+    '    <h2 class="topic-path-title"><span class="i18n-zh">从这里读起</span><span class="i18n-en">Start here</span></h2>\n' +
+    '    <ol class="topic-path-list">\n' + pathItems + '\n    </ol>\n' +
+    '  </section>\n\n';
+}
+
 function buildTopicPage(D, TJ, info, idx, RZ, RE) {
   const x = info[idx];
   const T = x.T;
@@ -371,12 +446,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 
   const byName = new Map();
   D.entries.forEach(function (e) { byName.set(e.name, e); });
-  const pathItems = (T.path || []).map(function (p) {
-    const e = byName.get(p.name);
-    if (!e) return '';
-    return '      <li><a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.name) + '</a>' +
-      '<span class="topic-path-note"><span class="i18n-zh">' + esc(p.note_zh || '') + '</span><span class="i18n-en">' + esc(p.note_en || p.note_zh || '') + '</span></span></li>';
-  }).filter(Boolean).join('\n');
+  const pathHtml = topicPathHtml(T, byName);
 
   /* 书本式主题：章节正文 + 要点 + 延伸阅读，目录锚点直落各章 */
   const chapters = Array.isArray(T.chapters) && T.chapters.length ? T.chapters : null;
@@ -513,7 +583,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261211f">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261216a">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -573,11 +643,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
       '<span><span class="i18n-zh">更新于 ' + esc(updated) + '</span><span class="i18n-en">Updated ' + esc(updated) + '</span></span>' +
     '</p>\n' +
 '  </header>\n\n' +
-(pathItems ?
-'  <section class="topic-path" aria-label="Start here / 从这里读起">\n' +
-'    <h2 class="topic-path-title"><span class="i18n-zh">从这里读起</span><span class="i18n-en">Start here</span></h2>\n' +
-'    <ol class="topic-path-list">\n' + pathItems + '\n    </ol>\n' +
-'  </section>\n\n' : '') +
+pathHtml +
 tocHtml + bookHtml +
 (chapters ? '' :
 '  <div class="topic-body" data-lang-group="zh">\n' + zhBlocks + '\n  </div>\n' +
@@ -634,7 +700,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261211c"></script>\n' +
+'<script src="../assets/page.js?v=20261216a"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -668,7 +734,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261211f">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261216a">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -759,7 +825,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261211c"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261216a"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1052,7 +1118,7 @@ const BOOK_FIGURES = {
           </svg>`
 };
 
-function buildBookPages(D, TJ, info, idx) {
+function buildBookPages(D, TJ, info, idx, RZ, RE) {
   const x = info[idx];
   const T = x.T;
   const chapters = T.chapters;
@@ -1062,6 +1128,24 @@ function buildBookPages(D, TJ, info, idx) {
 
   const byName = new Map();
   D.entries.forEach(function (e) { byName.set(e.name, e); });
+
+  const subgroups = Array.isArray(T.subgroups) ? T.subgroups : [];
+  const subHtml = subgroups.map(function (g) {
+    const gMembers = memberOf(g, D.entries);
+    const zhHtml = RZ.blocksHtml(gMembers, { noSectionId: true, noSectionHead: true }).html;
+    const enHtml = RE.blocksHtml(gMembers, { noSectionId: true, noSectionHead: true }).html;
+    return '      <section class="book-group" id="' + esc(g.id) + '">\n' +
+      '        <header class="book-group-head">\n' +
+      '          <h2 class="book-group-title"><span class="i18n-zh">' + esc(g.zh) + '</span><span class="i18n-en">' + esc(g.en || g.zh) + '</span></h2>\n' +
+      '          <span class="book-group-n"><span class="i18n-zh">' + gMembers.length + ' 个条目</span><span class="i18n-en">' + gMembers.length + (gMembers.length === 1 ? ' entry' : ' entries') + '</span></span>\n' +
+      '        </header>\n' +
+      (g.line_zh ? '        <p class="book-group-line"><span class="i18n-zh">' + esc(g.line_zh) + '</span><span class="i18n-en">' + esc(g.line_en || g.line_zh) + '</span></p>\n' : '') +
+      (g.intro_zh ? '        <p class="book-group-intro"><span class="i18n-zh">' + esc(g.intro_zh) + '</span><span class="i18n-en">' + esc(g.intro_en || g.intro_zh) + '</span></p>\n' : '') +
+      topicPathHtml(g, byName) +
+      '        <div class="book-group-body" data-lang-group="zh">' + zhHtml + '</div>\n' +
+      '        <div class="book-group-body" data-lang-group="en">' + enHtml + '</div>\n' +
+      '      </section>\n';
+  }).join('\n');
 
   const pages = [];
 
@@ -1090,6 +1174,7 @@ function buildBookPages(D, TJ, info, idx) {
     '      <figure class="chapter-figure book-cover-figure">' + BOOK_COVER_FIGURE + '\n' +
     '        <figcaption><span class="i18n-zh">全书骨架：五层攻击面，七章沿这条线展开。</span><span class="i18n-en">The book\'s skeleton: five attack-surface layers the seven chapters follow.</span></figcaption>\n' +
     '      </figure>\n' +
+    (subHtml ? '\n' + subHtml : '') +
     '    </div>\n' +
     '  </div>';
 
@@ -1223,6 +1308,32 @@ function buildBookPages(D, TJ, info, idx) {
   return pages;
 }
 
+function buildRedirectPage(r, topics) {
+  const targetKey = r.to.split('#')[0].replace(/\/$/, '').split('/')[0];
+  const target = topics.find(function (T) { return T.key === targetKey; });
+  const zh = r.zh || r.from;
+  const en = r.en || zh;
+  const tzh = target ? target.zh : targetKey;
+  const ten = target ? (target.en || target.zh) : targetKey;
+  const href = r.to;
+  return '<!DOCTYPE html>\n' +
+    '<html lang="zh-CN">\n' +
+    '<head>\n' +
+    '<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '<title>' + esc(zh) + ' · 已并入 ' + esc(tzh) + '｜AI 安全百科</title>\n' +
+    '<meta name="robots" content="noindex, follow">\n' +
+    '<link rel="canonical" href="' + esc(SITE + 'topics/' + href) + '">\n' +
+    '<meta http-equiv="refresh" content="0; url=' + esc(href) + '">\n' +
+    '<script>location.replace(' + JSON.stringify(href) + ');</script>\n' +
+    '</head>\n' +
+    '<body>\n' +
+    '<p>「' + esc(zh) + '」已并入「<a href="' + esc(href) + '">' + esc(tzh) + '</a>」，正在前往新位置。</p>\n' +
+    '<p lang="en">“' + esc(en) + '” is now part of the <a href="' + esc(href) + '">' + esc(ten) + '</a>. Redirecting…</p>\n' +
+    '</body>\n' +
+    '</html>\n';
+}
+
 function buildTopicUrls(info, lastmod) {
   const rows = [];
   info.forEach(function (x) {
@@ -1328,6 +1439,11 @@ function main() {
       v.errs.forEach(function (e) { console.error('  error: ' + e); });
       throw new Error('topics.json 校验未通过，共 ' + v.errs.length + ' 处错误。没有写入任何文件。');
     }
+    const rv = validateRedirects(TJ.redirects || [], TJ.topics);
+    rv.errs.forEach(function (e) { console.error('  error: ' + e); });
+    if (rv.errs.length) {
+      throw new Error('topics.json redirects 校验未通过，共 ' + rv.errs.length + ' 处错误。没有写入任何文件。');
+    }
 
     info = TJ.topics.map(function (T) { return { T: T, members: memberOf(T, R.ALL) }; });
 
@@ -1381,7 +1497,7 @@ function main() {
         const dir = path.join(TOPICS_DIR, x.T.key);
         fs.mkdirSync(dir, { recursive: true });
         const keepCh = new Set();
-        buildBookPages(D, TJ, info, i).forEach(function (p) {
+        buildBookPages(D, TJ, info, i, R, RE).forEach(function (p) {
           fs.writeFileSync(path.join(dir, p.file), p.html);
           keepCh.add(p.file);
         });
@@ -1395,6 +1511,10 @@ function main() {
         fs.writeFileSync(path.join(TOPICS_DIR, x.T.key + '.html'), buildTopicPage(D, TJ, info, i, R, RE));
         keep.add(x.T.key + '.html');
       }
+    });
+    (TJ.redirects || []).forEach(function (r) {
+      fs.writeFileSync(path.join(TOPICS_DIR, r.from + '.html'), buildRedirectPage(r, TJ.topics));
+      keep.add(r.from + '.html');
     });
     pruneTopicPages(keep);
   } else if (html.indexOf('PRERENDER:TOPICS:START') >= 0) {

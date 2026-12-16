@@ -18,9 +18,11 @@
   var lang = get('lang', 'zh');
   var theme = get('theme', window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-  /* 站内相对路径的基准：topics/<key>.html 在深一层目录，统一补 ../；首页原样。
+  /* 站内相对路径的基准：topics/<key>.html 在深一层目录，统一补 ../；
+     书本式主题在 topics/<key>/ 下更深一层，补 ../../；首页原样。
      file:// 打开的本地预览同样适用。 */
-  var BASE = /\/topics\/[^/]*$/.test(location.pathname) ? '../' : '';
+  var BASE = /\/topics\/[^/]+\.html$/.test(location.pathname) ? '../'
+    : /\/topics\/[^/]+\//.test(location.pathname) ? '../../' : '';
 
   var TITLE_ZH = document.title;
   var TITLE_EN = (document.body && document.body.getAttribute('data-title-en')) ||

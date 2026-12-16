@@ -45,48 +45,6 @@
       ]
     },
     {
-      "key": "jailbreak-injection",
-      "zh": "越狱与提示注入",
-      "en": "Jailbreaks & prompt injection",
-      "nav": true,
-      "nav_en": "Jailbreaks & injection",
-      "line_zh": "从话术绕过到 Agent 劫持",
-      "line_en": "From wording tricks to agent hijacking.",
-      "intro_zh": "越狱和提示注入是目前最活跃的攻击面：话术、密码语言、自动化搜索，最后都落到 Agent 的工具调用上。这一域收录攻击实现与对应评测 —— 先看「拒绝」怎么打分，再看攻击怎么构造。",
-      "intro_en": "Jailbreaks and prompt injection are the most active attack surface right now — wording tricks, cipher languages, automated search, all ending in an agent's tool call. Attack implementations and the evaluations that measure them: first how refusal is scored, then how the attacks are built.",
-      "tags": [
-        "越狱",
-        "提示注入",
-        "对抗攻击"
-      ],
-      "sections": [
-        "datasets",
-        "standards"
-      ],
-      "path": [
-        {
-          "name": "StrongREJECT",
-          "note_zh": "先明确「拒绝」怎么打分",
-          "note_en": "Start with how refusals are scored"
-        },
-        {
-          "name": "AutoDAN",
-          "note_zh": "再看自动化的越狱提示生成",
-          "note_en": "Then automated jailbreak generation"
-        },
-        {
-          "name": "CipherChat",
-          "note_zh": "绕开语义审查的密码语言路线",
-          "note_en": "The cipher-language route around semantic filters"
-        },
-        {
-          "name": "InjecAgent",
-          "note_zh": "把视角切到 Agent 间接注入",
-          "note_en": "Switch to indirect injection in agents"
-        }
-      ]
-    },
-    {
       "key": "safety-datasets",
       "zh": "安全数据集",
       "en": "Safety datasets",
@@ -201,10 +159,10 @@
     },
     {
       "key": "security-for-ai",
-      "zh": "AI 安全常见风险",
-      "en": "Security for AI",
+      "zh": "AI 安全白皮书",
+      "en": "AI security whitepaper",
       "nav": true,
-      "nav_en": "AI security risks",
+      "nav_en": "AI security whitepaper",
       "line_zh": "按攻击面分章的一本小书",
       "line_en": "A short book organised by attack surface.",
       "intro_zh": "按攻击面分章的一本小书：提示层的注入与越狱、模型层的对抗样本、Agent 的工具滥用、训练数据与对齐留下的风险，最后收在评测方法与上线检查清单。每章末尾附上相关条目，作为延伸阅读。",
@@ -223,7 +181,50 @@
         "对抗攻击"
       ],
       "sections": [
-        "datasets"
+        "datasets",
+        "standards"
+      ],
+      "subgroups": [
+        {
+          "id": "jailbreak-injection",
+          "zh": "越狱与提示注入",
+          "en": "Jailbreaks & prompt injection",
+          "line_zh": "从话术绕过到 Agent 劫持",
+          "line_en": "From wording tricks to agent hijacking.",
+          "intro_zh": "越狱和提示注入是目前最活跃的攻击面：话术、密码语言、自动化搜索，最后都落到 Agent 的工具调用上。这一域收录攻击实现与对应评测 —— 先看「拒绝」怎么打分，再看攻击怎么构造。",
+          "intro_en": "Jailbreaks and prompt injection are the most active attack surface right now — wording tricks, cipher languages, automated search, all ending in an agent's tool call. Attack implementations and the evaluations that measure them: first how refusal is scored, then how the attacks are built.",
+          "tags": [
+            "越狱",
+            "提示注入",
+            "对抗攻击"
+          ],
+          "sections": [
+            "datasets",
+            "standards"
+          ],
+          "path": [
+            {
+              "name": "StrongREJECT",
+              "note_zh": "先明确「拒绝」怎么打分",
+              "note_en": "Start with how refusals are scored"
+            },
+            {
+              "name": "AutoDAN",
+              "note_zh": "再看自动化的越狱提示生成",
+              "note_en": "Then automated jailbreak generation"
+            },
+            {
+              "name": "CipherChat",
+              "note_zh": "绕开语义审查的密码语言路线",
+              "note_en": "The cipher-language route around semantic filters"
+            },
+            {
+              "name": "InjecAgent",
+              "note_zh": "把视角切到 Agent 间接注入",
+              "note_en": "Switch to indirect injection in agents"
+            }
+          ]
+        }
       ],
       "chapters": [
         {
@@ -588,6 +589,14 @@
           "note_en": "A conference dedicated to AI security"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "from": "jailbreak-injection",
+      "to": "security-for-ai/#jailbreak-injection",
+      "zh": "越狱与提示注入",
+      "en": "Jailbreaks & prompt injection"
     }
   ]
 }
