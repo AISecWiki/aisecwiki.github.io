@@ -279,7 +279,7 @@ button, select, input { font: inherit; color: inherit; }
 }
 .nav-link svg { opacity: .8; }
 .nav-link:hover { color: var(--mast-hover-ink); background: var(--mast-hover-bg); text-decoration: none; }
-/* 顶栏里的主题入口：用一枚小圆点与「目录 / 开放数据集」区分 */
+/* 顶栏里的主题入口：用一枚小圆点与「目录 / 开放数据」区分 */
 .nav-link-topic::before {
   content: '';
   width: 4px;
@@ -1028,7 +1028,7 @@ button, select, input { font: inherit; color: inherit; }
   background: color-mix(in srgb, var(--accent) 7%, transparent);
   box-shadow: none;
 }
-.wiki-side .topic-item-top { gap: .45rem; }
+.wiki-side .topic-item-top { gap: .35rem; }
 .wiki-side .topic-item-name { font-size: .84rem; }
 .wiki-side .topic-item-cnt { font-size: .64rem; }
 .wiki-main { min-width: 0; }
@@ -1719,29 +1719,6 @@ body.is-locked { overflow: hidden; }
 .topic-intro { margin: 0 0 .7rem; max-width: 72ch; font-size: .9375rem; line-height: 1.75; }
 .topic-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; margin: 0; font-size: .75rem; color: var(--text-muted); }
 
-/* 「从这里读起」：一页主题的阅读路径，是主题页相对纯筛选视图唯一多出来的东西 */
-.topic-path {
-  margin: 1.3rem 0 0;
-  padding: .85rem 1rem .9rem;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 5%, var(--bg-soft)) 0%, var(--bg-soft) 55%);
-  box-shadow: var(--shadow-card);
-}
-.topic-path-title { margin: 0 0 .5rem; font-family: var(--font-mono); font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-.topic-path-list { display: flex; flex-direction: column; gap: .4rem; margin: 0; padding: 0; list-style: none; counter-reset: read; }
-.topic-path-list li { display: flex; align-items: baseline; gap: .55rem; min-width: 0; font-size: .875rem; counter-increment: read; }
-.topic-path-list li::before {
-  content: counter(read);
-  display: inline-flex; align-items: center; justify-content: center;
-  flex: none; width: 1.15rem; height: 1.15rem;
-  border-radius: 50%; background: var(--accent-soft); color: var(--accent);
-  font-family: var(--font-mono); font-size: .6875rem;
-  transform: translateY(.15em);
-}
-.topic-path-list a { font-weight: 600; }
-.topic-path-note { min-width: 0; color: var(--text-muted); font-size: .8125rem; }
-
 .topic-body { margin-top: 2rem; }
 .topic-body .block:last-child { margin-bottom: 0; }
 
@@ -2143,11 +2120,43 @@ textarea.form-input { resize: vertical; min-height: 84px; }
 .form-actions { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin-top: 1.15rem; }
 .form-hint { font-size: .75rem; color: var(--text-muted); }
 
-/* ── 开放数据集（open-data.html） ───────────────────────────
+/* ── 开放数据（open-data.html） ────────────────────────────
    结构同主题页：顶部面包屑与标题，下方概览统计、板块构成、
    下载卡片、使用示例与许可说明。 */
-.open-data-page { --topic-accent: #1e6f68; }
-.open-data-page .page { max-width: 960px; }
+.open-data-page { --topic-accent: #0f8f86; }
+.open-data-page .topic-hero { --topic-accent: #0f8f86; }
+
+.open-slogan {
+  position: relative;
+  margin: 0 0 .55rem;
+  padding-left: .8rem;
+  font-size: clamp(1.05rem, 2.1vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .01em;
+  color: var(--text);
+}
+.open-slogan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .22em;
+  bottom: .22em;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--topic-accent));
+}
+.open-values { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .8rem; }
+.open-values span {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .62rem;
+  border: 1px solid color-mix(in srgb, var(--topic-accent) 28%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--topic-accent) 8%, var(--bg-soft));
+  font-size: .75rem;
+  color: var(--text);
+}
 
 .open-section { margin-top: 2.3rem; }
 .open-section-title {

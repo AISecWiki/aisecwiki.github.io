@@ -169,7 +169,7 @@
   }
 
   /* ── 窄屏导航菜单 ─────────────────────────────────────────
-     980px 以下顶栏只留图标，文字链接（目录 / 开放数据集 /
+     980px 以下顶栏只留图标，文字链接（目录 / 开放数据 /
      主题入口）收进这张面板；点击外部、Esc 或选中链接后关闭。 */
   var navMenu = document.getElementById('nav-menu');
   var navMore = document.getElementById('nav-more');

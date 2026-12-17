@@ -196,7 +196,7 @@ function inject(file, name, content, indent) {
   });
 }
 
-/* 开放数据集页（open-data.html）的概览：数字来自 AISecDB 快照的 source
+/* 开放数据页（open-data.html）的概览：数字来自 AISecDB 快照的 source
    元数据（完整数据集，不按首页板块过滤），每次构建按最新快照重写。 */
 function openDataOverview(D) {
   const s = D.source;
@@ -212,10 +212,10 @@ function openDataOverview(D) {
     return '    <div class="open-sec"><span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span>' +
       '<span class="open-sec-n">' + x.count + '</span></div>';
   }).join('\n');
-  const introZh = 'AISecDB 完整数据的板块与条目数；本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。';
-  const introEn = 'Sections and entry counts in the full AISecDB dataset. The homepage showcases its standards and governance, evaluation datasets, scholars, journals and conferences, plus curated additions such as AI security tools.';
+  const introZh = 'AISecDB 完整数据的板块与条目数：' + s.sections.length + ' 个板块、' + s.entries + ' 条可核验记录，全部以 MIT 许可开放。本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。';
+  const introEn = 'Sections and entry counts in the full AISecDB dataset: ' + s.sections.length + ' sections, ' + s.entries + ' verifiable records, all open under the MIT license. The homepage showcases its standards and governance, evaluation datasets, scholars, journals and conferences, plus curated additions such as AI security tools.';
   return [
-    '  <section class="open-section" aria-label="数据集概览 / Dataset overview">',
+    '  <section class="open-section" aria-label="开放数据概览 / Open data overview">',
     '    <div class="open-stats">',
     stat(s.entries, '条目总数', 'entries'),
     stat(s.sections.length, '板块', 'sections'),
@@ -231,6 +231,19 @@ function openDataOverview(D) {
   ].join('\n');
 }
 
+function openDataMeta(D) {
+  const s = D.source;
+  if (!s) return '';
+  const updated = s.updated || D.updated || '';
+  const zh = [s.entries + ' 个条目', s.sections.length + ' 个板块', 'MIT 许可'];
+  const en = [s.entries + ' entries', s.sections.length + (s.sections.length === 1 ? ' section' : ' sections'), 'MIT license'];
+  if (updated) {
+    zh.push('更新于 ' + updated);
+    en.push('Updated ' + updated);
+  }
+  return '<span data-zh="' + esc(zh.join(' · ')) + '" data-en="' + esc(en.join(' · ')) + '">' + esc(zh.join(' · ')) + '</span>';
+}
+
 /* ── 目录（data/topics.json） ───────────────────────────── */
 
 function loadTopics() {
@@ -244,12 +257,15 @@ function loadTopics() {
 }
 
 /* 主题成员由板块与标签共同决定：sections 可选，用来把主题限定在特定板块；
-   和主题任一标签相交即收录。策展意图落在板块与标签上，不在成员名单里 ——
-   这样数据集加了新条目，主题页自动跟进。 */
+   和主题任一标签相交即收录，命中 exclude_tags 的条目则排除。策展意图落在
+   板块与标签上，不在成员名单里 —— 这样数据集加了新条目，主题页自动跟进。 */
 function memberOf(T, ALL) {
+  const exclude = T.exclude_tags || [];
   return ALL.filter(function (e) {
     if (T.sections && T.sections.indexOf(e.section) < 0) return false;
-    return (e.tags || []).some(function (g) { return T.tags.indexOf(g) >= 0; });
+    const tags = e.tags || [];
+    if (exclude.length && tags.some(function (g) { return exclude.indexOf(g) >= 0; })) return false;
+    return tags.some(function (g) { return T.tags.indexOf(g) >= 0; });
   });
 }
 
@@ -285,10 +301,12 @@ function validateTopics(topics, ALL) {
         });
       }
     }
-    (T.path || []).forEach(function (p) {
-      if (!p || !p.name) errs.push(T.key + ': path 项缺 name');
-      else if (!names.has(p.name)) warns.push(T.key + ': path 里的条目「' + p.name + '」不在数据集里，已跳过');
-    });
+    if (T.exclude_tags !== undefined) {
+      if (!Array.isArray(T.exclude_tags)) errs.push(T.key + ': exclude_tags 必须是数组');
+      else T.exclude_tags.forEach(function (t) {
+        if (!tagsInData.has(t)) warns.push(T.key + ': exclude_tags 标签「' + t + '」在当前数据集里没有条目使用');
+      });
+    }
     if (T.chapters !== undefined) {
       if (!Array.isArray(T.chapters) || !T.chapters.length) {
         errs.push(T.key + ': chapters 必须是非空数组');
@@ -334,10 +352,12 @@ function validateTopics(topics, ALL) {
               });
             }
           }
-          (g.path || []).forEach(function (p) {
-            if (!p || !p.name) errs.push(at2 + ': path 项缺 name');
-            else if (!names.has(p.name)) warns.push(at2 + ': path 里的条目「' + p.name + '」不在数据集里，已跳过');
-          });
+          if (g.exclude_tags !== undefined) {
+            if (!Array.isArray(g.exclude_tags)) errs.push(at2 + ': exclude_tags 必须是数组');
+            else g.exclude_tags.forEach(function (t) {
+              if (!tagsInData.has(t)) warns.push(at2 + ': exclude_tags 标签「' + t + '」在当前数据集里没有条目使用');
+            });
+          }
         });
       }
     }
@@ -477,20 +497,6 @@ function relatedOf(info, i, n) {
       return b.shared - a.shared || Math.abs(a.j - i) - Math.abs(b.j - i) || a.j - b.j;
     })
     .slice(0, n);
-}
-
-function topicPathHtml(T, byName) {
-  const pathItems = (T.path || []).map(function (p) {
-    const e = byName.get(p.name);
-    if (!e) return '';
-    return '      <li><a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.name) + '</a>' +
-      '<span class="topic-path-note"><span class="i18n-zh">' + esc(p.note_zh || '') + '</span><span class="i18n-en">' + esc(p.note_en || p.note_zh || '') + '</span></span></li>';
-  }).filter(Boolean).join('\n');
-  if (!pathItems) return '';
-  return '  <section class="topic-path" aria-label="Start here / 从这里读起">\n' +
-    '    <h2 class="topic-path-title"><span class="i18n-zh">从这里读起</span><span class="i18n-en">Start here</span></h2>\n' +
-    '    <ol class="topic-path-list">\n' + pathItems + '\n    </ol>\n' +
-    '  </section>\n\n';
 }
 
 /* 主题页 hero 的强调色与自绘线稿插画：全部内联 SVG（currentColor），不加载外链图片 */
@@ -671,7 +677,6 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 
   const byName = new Map();
   D.entries.forEach(function (e) { byName.set(e.name, e); });
-  const pathHtml = topicPathHtml(T, byName);
 
   /* 书本式主题：章节正文 + 要点 + 延伸阅读，目录锚点直落各章 */
   const chapters = Array.isArray(T.chapters) && T.chapters.length ? T.chapters : null;
@@ -808,7 +813,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217f">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217g">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -871,7 +876,6 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '    </div>\n' +
 '    <div class="topic-hero-art" aria-hidden="true">' + (TOPIC_ART[T.key] || '') + '\n    </div>\n' +
 '  </header>\n\n' +
-pathHtml +
 tocHtml + bookHtml +
 (chapters ? '' :
 '  <div class="topic-body" data-lang-group="zh">\n' + zhBlocks + '\n  </div>\n' +
@@ -904,7 +908,7 @@ tocHtml + bookHtml +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
 '      <a href="../#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a>\n' +
-'      <a href="../open-data.html"><span class="i18n-zh">开放数据集</span><span class="i18n-en">Open dataset</span></a>\n' +
+'      <a href="../open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span></a>\n' +
 '      <a href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
 '    </nav>\n' +
 '    <div class="footer-col">\n' +
@@ -929,7 +933,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217f"></script>\n' +
+'<script src="../assets/page.js?v=20261217g"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -963,7 +967,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217f">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217g">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1031,7 +1035,7 @@ function bookShell(o) {
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
 '      <a href="' + P + '#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a>\n' +
-'      <a href="' + P + 'open-data.html"><span class="i18n-zh">开放数据集</span><span class="i18n-en">Open dataset</span></a>\n' +
+'      <a href="' + P + 'open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span></a>\n' +
 '      <a href="' + P + 'submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
 '    </nav>\n' +
 '    <div class="footer-col">\n' +
@@ -1055,7 +1059,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217f"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217g"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1371,7 +1375,6 @@ function buildBookPages(D, TJ, info, idx, RZ, RE) {
       '        </header>\n' +
       (g.line_zh ? '        <p class="book-group-line"><span class="i18n-zh">' + esc(g.line_zh) + '</span><span class="i18n-en">' + esc(g.line_en || g.line_zh) + '</span></p>\n' : '') +
       (g.intro_zh ? '        <p class="book-group-intro"><span class="i18n-zh">' + esc(g.intro_zh) + '</span><span class="i18n-en">' + esc(g.intro_en || g.intro_zh) + '</span></p>\n' : '') +
-      topicPathHtml(g, byName) +
       '        <div class="book-group-body" data-lang-group="zh">' + zhHtml + '</div>\n' +
       '        <div class="book-group-body" data-lang-group="en">' + enHtml + '</div>\n' +
       '      </section>\n';
@@ -1759,6 +1762,7 @@ function main() {
   if (fs.existsSync(OPEN_DATA)) {
     if (D.source) {
       let od = fs.readFileSync(OPEN_DATA, 'utf8');
+      od = inject(od, 'OPENMETA', openDataMeta(D), '      ');
       od = inject(od, 'OPENDATA', openDataOverview(D), '  ');
       const odUpdated = D.source.updated || updated;
       od = inject(od, 'OPENUPDATED',

@@ -3,79 +3,44 @@
   "topics": [
     {
       "key": "eval-redteam",
-      "zh": "评测与红队基准",
-      "en": "Evaluation & red-team benchmarks",
+      "zh": "红队与安全评测",
+      "en": "Red-teaming & security evaluation",
       "line_zh": "「防住了没有」要有可复现的答案",
       "line_en": "\"Did it hold?\" — reproducible scores, not vibes.",
-      "intro_zh": "「防住了没有」需要可复现的答案。这一域收录评测框架、鲁棒性评测集与对抗攻击实现：红队报告里的每个结论，都应该能追回到这类基准上。",
-      "intro_en": "\"Did it hold?\" needs a reproducible answer. Eval frameworks, robustness benchmarks and reference attack implementations — every red-team claim should trace back to a baseline like these.",
+      "intro_zh": "红队与安全评测关注「怎么攻、怎么测、怎么复现」：这一域收录评测框架、鲁棒性与越狱评测基准、提示注入与对抗攻击实现、CTF 环境与榜单。红队报告里的每个结论，都应能追回到具体的攻击实现与基准上。",
+      "intro_en": "Red-teaming and security evaluation ask how attacks are built, measured and reproduced. This topic collects evaluation frameworks, robustness and jailbreak benchmarks, prompt-injection and adversarial-attack implementations, CTF environments and leaderboards — every red-team claim should trace back to a concrete attack implementation and baseline.",
       "tags": [
         "评测集",
         "红队",
         "鲁棒性",
         "对抗攻击",
-        "可信",
-        "CTF"
+        "CTF",
+        "越狱",
+        "提示注入",
+        "榜单",
+        "供应链"
+      ],
+      "exclude_tags": [
+        "安全对齐"
       ],
       "sections": [
-        "datasets",
-        "standards"
-      ],
-      "path": [
-        {
-          "name": "HarmBench",
-          "note_zh": "自动化红队的标准评测框架",
-          "note_en": "The standard framework for automated red teaming"
-        },
-        {
-          "name": "PromptBench",
-          "note_zh": "鲁棒性评测，覆盖对抗提示与字符级攻击",
-          "note_en": "Robustness evaluation across adversarial prompts and character-level attacks"
-        },
-        {
-          "name": "JailbreakBench",
-          "note_zh": "越狱评测的统一口径与行为数据集",
-          "note_en": "A shared protocol and behaviour dataset for jailbreak evaluation"
-        },
-        {
-          "name": "llm-attacks (GCG)",
-          "note_zh": "AdvBench 数据集的出处，GCG 攻击的原始实现",
-          "note_en": "Home of the AdvBench dataset and the original GCG attack"
-        }
+        "datasets"
       ]
     },
     {
       "key": "safety-datasets",
-      "zh": "评测数据集",
-      "en": "Evaluation datasets",
-      "line_zh": "评测之前，先把数据看清楚",
-      "line_en": "Before evals, know the data.",
-      "intro_zh": "训练对齐与评测之前，先把数据本身看清楚：行为分类、危害范围与出处。这一域收录评测数据集、安全基准与配套的分类体系。",
-      "intro_en": "Before alignment training or evaluation, know the data itself — behaviour taxonomies, hazard scope and provenance. Evaluation datasets, safety benchmarks and the classification schemes that come with them.",
+      "zh": "安全对齐与风险数据",
+      "en": "Safety alignment & risk data",
+      "line_zh": "评测之前，先把数据和风险看清楚",
+      "line_en": "Before evaluation, know the data and the risks.",
+      "intro_zh": "安全对齐与风险数据关注「模型该拒绝什么、掌握到什么程度，以及真实风险长什么样」：这一域收录安全对齐数据集、可信与鲁棒性评测数据、危害分类语料和 AI 事件数据库，是训练、对齐与上线前评估的底层输入。",
+      "intro_en": "Safety alignment and risk data ask what a model should refuse, how far its hazardous knowledge goes and what real-world risk looks like. This topic collects safety-alignment datasets, trustworthiness and robustness evaluation data, harm taxonomies and the AI Incident Database — the underlying inputs for training, alignment and pre-launch evaluation.",
       "tags": [
-        "数据集",
         "安全对齐",
-        "生物安全"
+        "知识库"
       ],
       "sections": [
         "datasets"
-      ],
-      "path": [
-        {
-          "name": "BeaverTails",
-          "note_zh": "带细粒度危害分类的问答数据集",
-          "note_en": "Q&A data with fine-grained harm categories"
-        },
-        {
-          "name": "WMDP",
-          "note_zh": "危害知识的代理测量",
-          "note_en": "A proxy measurement of hazardous knowledge"
-        },
-        {
-          "name": "InjecAgent",
-          "note_zh": "Agent 场景的注入数据集",
-          "note_en": "Injection data for agent settings"
-        }
       ]
     },
     {
@@ -96,28 +61,6 @@
       ],
       "sections": [
         "standards"
-      ],
-      "path": [
-        {
-          "name": "OWASP Top 10 for LLM Applications",
-          "note_zh": "先看最常被引用的风险清单",
-          "note_en": "Start with the most cited risk list"
-        },
-        {
-          "name": "MITRE ATLAS",
-          "note_zh": "再把攻击技术对到威胁矩阵",
-          "note_en": "Then map attack techniques to a threat matrix"
-        },
-        {
-          "name": "NIST AI Risk Management Framework",
-          "note_zh": "用四个职能组织风险管理",
-          "note_en": "Organise risk work around four functions"
-        },
-        {
-          "name": "ISO/IEC 42001",
-          "note_zh": "最后落到可认证的管理体系",
-          "note_en": "Finally, land in a certifiable management system"
-        }
       ]
     },
     {
@@ -150,11 +93,9 @@
         "红队",
         "鲁棒性",
         "越狱",
-        "可信",
         "提示注入",
         "CTF",
         "数据集",
-        "生物安全",
         "安全对齐",
         "对抗攻击"
       ],
@@ -179,28 +120,6 @@
           "sections": [
             "datasets",
             "standards"
-          ],
-          "path": [
-            {
-              "name": "StrongREJECT",
-              "note_zh": "先明确「拒绝」怎么打分",
-              "note_en": "Start with how refusals are scored"
-            },
-            {
-              "name": "AutoDAN",
-              "note_zh": "再看自动化的越狱提示生成",
-              "note_en": "Then automated jailbreak generation"
-            },
-            {
-              "name": "CipherChat",
-              "note_zh": "绕开语义审查的密码语言路线",
-              "note_en": "The cipher-language route around semantic filters"
-            },
-            {
-              "name": "InjecAgent",
-              "note_zh": "把视角切到 Agent 间接注入",
-              "note_en": "Switch to indirect injection in agents"
-            }
           ]
         }
       ],
@@ -470,28 +389,6 @@
       ],
       "sections": [
         "scholars"
-      ],
-      "path": [
-        {
-          "name": "Dawn Song",
-          "note_zh": "从对抗机器学习到智能体安全",
-          "note_en": "From adversarial ML to agentic security"
-        },
-        {
-          "name": "Nicolas Papernot",
-          "note_zh": "对抗样本与隐私保护的早期代表",
-          "note_en": "An early voice on adversarial examples and privacy"
-        },
-        {
-          "name": "Dan Hendrycks",
-          "note_zh": "把安全评测做成公共基准",
-          "note_en": "Turning safety evaluation into public benchmarks"
-        },
-        {
-          "name": "Yarin Gal",
-          "note_zh": "不确定性量化与大模型风险评估",
-          "note_en": "Uncertainty quantification and LLM risk assessment"
-        }
       ]
     },
     {
@@ -507,28 +404,6 @@
       ],
       "sections": [
         "journals"
-      ],
-      "path": [
-        {
-          "name": "IEEE Transactions on Dependable and Secure Computing (TDSC)",
-          "note_zh": "系统可靠性与安全的老牌汇刊",
-          "note_en": "A long-standing transactions on dependable and secure systems"
-        },
-        {
-          "name": "IEEE Transactions on Information Forensics and Security (TIFS)",
-          "note_zh": "取证、隐私与生物识别的交叉刊",
-          "note_en": "Forensics, privacy and biometrics across disciplines"
-        },
-        {
-          "name": "Computers & Security",
-          "note_zh": "安全工程与应用研究的常青刊",
-          "note_en": "A steady venue for security engineering and applied research"
-        },
-        {
-          "name": "AI and Ethics",
-          "note_zh": "AI 治理与伦理讨论的跨学科出口",
-          "note_en": "An interdisciplinary outlet for AI governance and ethics"
-        }
       ]
     },
     {
@@ -544,28 +419,6 @@
       ],
       "sections": [
         "conferences"
-      ],
-      "path": [
-        {
-          "name": "IEEE Symposium on Security and Privacy (S&P)",
-          "note_zh": "安全四大顶会之首",
-          "note_en": "The first among the four top security conferences"
-        },
-        {
-          "name": "USENIX Security Symposium",
-          "note_zh": "系统安全与攻防研究的重镇",
-          "note_en": "A mainstay of systems security and attack research"
-        },
-        {
-          "name": "ACM Conference on Computer and Communications Security (CCS)",
-          "note_zh": "安全与密码学的大型会场",
-          "note_en": "A large venue spanning security and cryptography"
-        },
-        {
-          "name": "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
-          "note_zh": "AI 安全专门会议",
-          "note_en": "A conference dedicated to AI security"
-        }
       ]
     }
   ],

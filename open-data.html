@@ -3,26 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>开放数据集｜AI 安全百科</title>
-<meta name="description" content="AISecDB 开放数据下载：entries.json 数据本体、schema.json 字段约束、GitHub 仓库与 MIT 许可，覆盖标准与评测数据集、学者、期刊、会议、AI 安全公司、开源项目与文章。">
+<title>开放数据 · 面向全行业的 AI 安全数据底座｜AI 安全百科</title>
+<meta name="description" content="AISecDB 开放数据：面向全行业的 AI 安全数据底座。391 条结构化条目与完整 Schema 以 MIT 许可免费开放，覆盖标准与治理、评测数据集、学者、期刊、会议与 AI 安全公司、开源项目、文章；提供 entries.json / schema.json 直接下载，可自由接入、校验与复用。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="开放数据集｜AI 安全百科">
-<meta property="og:description" content="AISecDB 开放数据下载：entries.json 数据本体、schema.json 字段约束、GitHub 仓库与 MIT 许可。">
+<meta property="og:title" content="开放数据 · 面向全行业的 AI 安全数据底座｜AI 安全百科">
+<meta property="og:description" content="面向全行业的 AI 安全数据底座：AISecDB 以 MIT 许可开放 entries.json 与 schema.json，覆盖标准与治理、评测数据集、学者、期刊、会议等板块。">
 <meta property="og:url" content="https://aisecwiki.github.io/open-data.html">
 <meta property="og:site_name" content="AI 安全百科">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aisecwiki.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="开放数据 · 面向全行业的 AI 安全数据底座｜AI 安全百科">
+<meta name="twitter:description" content="面向全行业的 AI 安全数据底座：AISecDB 以 MIT 许可开放 entries.json 与 schema.json，覆盖标准与治理、评测数据集、学者、期刊、会议等板块。">
+<meta name="twitter:image" content="https://aisecwiki.github.io/assets/og.png">
 <meta name="theme-color" content="#f3f6fb">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://aisecwiki.github.io/open-data.html">
-<link rel="stylesheet" href="assets/style.css?v=20261217f">
+<link rel="stylesheet" href="assets/style.css?v=20261217g">
 <!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 assets/page.js。 -->
 <script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "name": "AISecDB 开放数据",
+      "alternateName": "AISecDB Open Data",
+      "description": "面向全行业的 AI 安全数据底座：覆盖标准与治理、评测数据集、学者、期刊、会议、AI 安全公司、开源项目与文章的结构化数据，以 MIT 许可免费开放。",
+      "url": "https://aisecwiki.github.io/open-data.html",
+      "license": "https://github.com/AISecWiki/AISecDB/blob/main/LICENSE",
+      "isAccessibleForFree": true,
+      "inLanguage": ["zh-CN", "en"],
+      "creator": {
+        "@type": "Organization",
+        "name": "AI 安全百科",
+        "url": "https://aisecwiki.github.io/"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "name": "entries.json",
+          "contentUrl": "https://raw.githubusercontent.com/AISecWiki/AISecDB/main/entries.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "name": "schema.json",
+          "contentUrl": "https://raw.githubusercontent.com/AISecWiki/AISecDB/main/schema.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 安全百科",
+          "item": "https://aisecwiki.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "目录",
+          "item": "https://aisecwiki.github.io/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "开放数据",
+          "item": "https://aisecwiki.github.io/open-data.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <!-- 静态文档（data-zh/data-en 由 page.js 换文本），所以不带 topic-page 类；
      data-title-en 让 page.js 在英文模式下换掉本文档的标题。 -->
-<body class="open-data-page" data-title-en="Open dataset｜AI Security Wiki">
+<body class="open-data-page" data-title-en="Open data · An AI security data foundation for the whole industry｜AI Security Wiki">
 
 <header class="masthead">
   <div class="masthead-inner">
@@ -68,14 +134,25 @@
 <main class="page">
 
   <nav class="topic-crumb" aria-label="Breadcrumb">
-    <a href="./">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><b><span data-zh="开放数据集" data-en="Open dataset">开放数据集</span></b>
+    <a href="./">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="./#topics"><span data-zh="目录" data-en="Directory">目录</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span data-zh="开放数据" data-en="Open data">开放数据</span></b>
   </nav>
 
-  <header class="topic-hero" style="--topic-accent:#0f8f86">
+  <header class="topic-hero">
     <div class="topic-hero-copy">
-      <p class="topic-kicker">OPEN DATA</p>
-      <h1 class="topic-title"><span data-zh="开放数据集" data-en="Open dataset">开放数据集</span></h1>
-      <p class="topic-intro"><span data-zh="AISecDB 是本站的主要数据来源，数据与 Schema 以 MIT 许可开放。完整数据集涵盖标准与评测数据集、学者、期刊、会议，以及 AI 安全公司、开源项目与文章；本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等少量策展条目。" data-en="AISecDB is the primary source behind this site, with its data and schema released under the MIT license. The full dataset covers standards &amp; evaluation datasets, scholars, journals and conferences, along with AI security companies, open-source projects and articles. The homepage showcases its standards and governance, evaluation datasets, scholars, journals and conferences, plus a few curated additions such as AI security tools.">AISecDB 是本站的主要数据来源，数据与 Schema 以 MIT 许可开放。完整数据集涵盖标准与评测数据集、学者、期刊、会议，以及 AI 安全公司、开源项目与文章；本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等少量策展条目。</span></p>
+      <p class="topic-kicker">OPEN DATA · FOR THE WHOLE INDUSTRY</p>
+      <h1 class="topic-title"><span data-zh="开放数据" data-en="Open data">开放数据</span></h1>
+      <p class="open-slogan"><span data-zh="面向全行业的 AI 安全数据底座" data-en="An open AI security data foundation for the whole industry">面向全行业的 AI 安全数据底座</span></p>
+      <p class="open-values">
+        <span data-zh="全量 MIT 开放" data-en="MIT-licensed &amp; open">全量 MIT 开放</span>
+        <span data-zh="条目可溯源" data-en="Verifiable sources">条目可溯源</span>
+        <span data-zh="全行业可复用" data-en="Reusable across industries">全行业可复用</span>
+      </p>
+      <p class="topic-intro"><span data-zh="AISecDB 是本站的核心数据来源，也是面向全行业免费开放的 AI 安全数据底座：覆盖标准与治理、评测数据集、学者、期刊、会议，以及 AI 安全公司、开源项目与文章。数据与 Schema 均以 MIT 许可开放，可直接下载、校验与接入，也可按板块和标签切分后用于研究、产品与合规工作；本站首页展示其中经策展的核心板块，并补充 AI 安全工具等条目。" data-en="AISecDB is the primary source behind this site and an open AI security data foundation for the whole industry. It covers standards and governance, evaluation datasets, scholars, journals and conferences, along with AI security companies, open-source projects and articles. Data and schema are released under the MIT license — free to download, validate and integrate, or slice by section and tag for research, products and compliance. The homepage showcases a curated core of the dataset, plus additions such as AI security tools.">AISecDB 是本站的核心数据来源，也是面向全行业免费开放的 AI 安全数据底座：覆盖标准与治理、评测数据集、学者、期刊、会议，以及 AI 安全公司、开源项目与文章。数据与 Schema 均以 MIT 许可开放，可直接下载、校验与接入，也可按板块和标签切分后用于研究、产品与合规工作；本站首页展示其中经策展的核心板块，并补充 AI 安全工具等条目。</span></p>
+      <p class="topic-meta">
+      <!-- PRERENDER:OPENMETA:START -->
+<span data-zh="391 个条目 · 7 个板块 · MIT 许可 · 更新于 2026-12-17" data-en="391 entries · 7 sections · MIT license · Updated 2026-12-17">391 个条目 · 7 个板块 · MIT 许可 · 更新于 2026-12-17</span>
+      <!-- PRERENDER:OPENMETA:END -->
+      </p>
     </div>
     <div class="topic-hero-art" aria-hidden="true">
       <svg viewBox="0 0 280 200" fill="none">
@@ -100,7 +177,7 @@
   </header>
 
   <!-- PRERENDER:OPENDATA:START 由 scripts/gen-static.js 从 data/entries.js 的 source 统计生成，勿手改 -->
-  <section class="open-section" aria-label="数据集概览 / Dataset overview">
+  <section class="open-section" aria-label="开放数据概览 / Open data overview">
     <div class="open-stats">
     <div class="open-stat"><b>391</b><span data-zh="条目总数" data-en="entries">条目总数</span></div>
     <div class="open-stat"><b>7</b><span data-zh="板块" data-en="sections">板块</span></div>
@@ -108,7 +185,7 @@
     <div class="open-stat"><b>2026-12-17</b><span data-zh="更新日期" data-en="updated">更新日期</span></div>
     </div>
     <h2 class="open-section-title"><span data-zh="板块构成" data-en="Sections">板块构成</span></h2>
-    <p class="open-section-intro"><span data-zh="AISecDB 完整数据的板块与条目数；本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。" data-en="Sections and entry counts in the full AISecDB dataset. The homepage showcases its standards and governance, evaluation datasets, scholars, journals and conferences, plus curated additions such as AI security tools.">AISecDB 完整数据的板块与条目数；本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。</span></p>
+    <p class="open-section-intro"><span data-zh="AISecDB 完整数据的板块与条目数：7 个板块、391 条可核验记录，全部以 MIT 许可开放。本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。" data-en="Sections and entry counts in the full AISecDB dataset: 7 sections, 391 verifiable records, all open under the MIT license. The homepage showcases its standards and governance, evaluation datasets, scholars, journals and conferences, plus curated additions such as AI security tools.">AISecDB 完整数据的板块与条目数：7 个板块、391 条可核验记录，全部以 MIT 许可开放。本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。</span></p>
     <div class="open-sections">
     <div class="open-sec"><span data-zh="AI 安全公司" data-en="Companies">AI 安全公司</span><span class="open-sec-n">41</span></div>
     <div class="open-sec"><span data-zh="开源项目" data-en="Open Source">开源项目</span><span class="open-sec-n">149</span></div>
@@ -123,12 +200,12 @@
 
   <section class="open-section" aria-label="下载 / Download">
     <h2 class="open-section-title"><span data-zh="下载" data-en="Download">下载</span></h2>
-    <p class="open-section-intro"><span data-zh="文件托管在 AISecDB 仓库的 main 分支，点击按钮即可直接下载；需要固定版本时，可以克隆仓库或改用具体的提交哈希。" data-en="Both files live on the main branch of the AISecDB repository and download directly. For a pinned version, clone the repository or switch to a specific commit hash.">文件托管在 AISecDB 仓库的 main 分支，点击按钮即可直接下载；需要固定版本时，可以克隆仓库或改用具体的提交哈希。</span></p>
+    <p class="open-section-intro"><span data-zh="数据托管在 AISecDB 仓库的 main 分支，entries.json 与 schema.json 可直接下载；需要固定版本时，克隆仓库或改用具体提交哈希。整份数据为标准 JSON，便于程序读取、校验与接入。" data-en="Both files live on the main branch of the AISecDB repository and download directly. For a pinned version, clone the repository or switch to a specific commit hash. Everything is plain JSON, ready to read, validate and integrate.">数据托管在 AISecDB 仓库的 main 分支，entries.json 与 schema.json 可直接下载；需要固定版本时，克隆仓库或改用具体提交哈希。整份数据为标准 JSON，便于程序读取、校验与接入。</span></p>
     <div class="open-downloads">
       <article class="open-file">
         <p class="open-file-kicker">JSON · FULL DATASET</p>
         <h3>entries.json</h3>
-        <p class="open-file-desc" data-zh="完整数据本体：板块定义与全部条目记录，包含中英文名称与描述、标签、链接及扩展字段。" data-en="The full dataset: section definitions and every entry, with bilingual names and descriptions, tags, links and extra fields.">完整数据本体：板块定义与全部条目记录，包含中英文名称与描述、标签、链接及扩展字段。</p>
+        <p class="open-file-desc" data-zh="完整数据本体：板块定义与全部条目记录，包含中英文名称与描述、标签、链接及扩展字段，一份文件即可接入全行业可复用的 AI 安全数据。" data-en="The full dataset: section definitions and every entry, with bilingual names and descriptions, tags, links and extra fields — one file to integrate reusable AI security data.">完整数据本体：板块定义与全部条目记录，包含中英文名称与描述、标签、链接及扩展字段，一份文件即可接入全行业可复用的 AI 安全数据。</p>
         <a class="btn btn-primary" href="https://raw.githubusercontent.com/AISecWiki/AISecDB/main/entries.json" target="_blank" rel="noopener noreferrer">
           <span data-zh="下载 entries.json" data-en="Download entries.json">下载 entries.json</span>
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v9M4.5 8.5L8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -137,7 +214,7 @@
       <article class="open-file">
         <p class="open-file-kicker">JSON SCHEMA · DRAFT-07</p>
         <h3>schema.json</h3>
-        <p class="open-file-desc" data-zh="字段定义与约束：必填项、板块引用、标签规范，以及学者、期刊、会议等扩展字段。" data-en="Field definitions and constraints: required fields, section references, tag rules and extensions for scholars, journals and conferences.">字段定义与约束：必填项、板块引用、标签规范，以及学者、期刊、会议等扩展字段。</p>
+        <p class="open-file-desc" data-zh="字段定义与约束：必填项、板块引用、标签规范，以及学者、期刊、会议等扩展字段，可直接用于校验和代码生成。" data-en="Field definitions and constraints: required fields, section references, tag rules and extensions for scholars, journals and conferences — ready for validation and code generation.">字段定义与约束：必填项、板块引用、标签规范，以及学者、期刊、会议等扩展字段，可直接用于校验和代码生成。</p>
         <a class="btn btn-primary" href="https://raw.githubusercontent.com/AISecWiki/AISecDB/main/schema.json" target="_blank" rel="noopener noreferrer">
           <span data-zh="下载 schema.json" data-en="Download schema.json">下载 schema.json</span>
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v9M4.5 8.5L8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -152,7 +229,7 @@
 
   <section class="open-section" aria-label="使用 / Usage">
     <h2 class="open-section-title"><span data-zh="使用" data-en="Usage">使用</span></h2>
-    <p class="open-section-intro"><span data-zh="raw.githubusercontent.com 支持跨域读取，脚本、Notebook 或前端应用都可以直接 fetch 最新快照；如果所在网络访问 raw 或 GitHub 不稳定，建议克隆仓库后读取本地文件。" data-en="raw.githubusercontent.com serves CORS-enabled responses, so scripts, notebooks and web apps can fetch the latest snapshot directly. If raw or GitHub is unreliable from your network, clone the repository and read the local file instead.">raw.githubusercontent.com 支持跨域读取，脚本、Notebook 或前端应用都可以直接 fetch 最新快照；如果所在网络访问 raw 或 GitHub 不稳定，建议克隆仓库后读取本地文件。</span></p>
+    <p class="open-section-intro"><span data-zh="raw.githubusercontent.com 支持跨域读取，脚本、Notebook、数据管线或前端应用都可以直接 fetch 最新快照；可按板块、标签或 section 过滤后接入自有系统。如果所在网络访问 raw 或 GitHub 不稳定，建议克隆仓库后读取本地文件。" data-en="raw.githubusercontent.com serves CORS-enabled responses, so scripts, notebooks, data pipelines and web apps can fetch the latest snapshot directly and filter it by section or tag for their own systems. If raw or GitHub is unreliable from your network, clone the repository and read the local file instead.">raw.githubusercontent.com 支持跨域读取，脚本、Notebook、数据管线或前端应用都可以直接 fetch 最新快照；可按板块、标签或 section 过滤后接入自有系统。如果所在网络访问 raw 或 GitHub 不稳定，建议克隆仓库后读取本地文件。</span></p>
     <pre class="open-code"><code>curl -s https://raw.githubusercontent.com/AISecWiki/AISecDB/main/entries.json | jq '.entries | length'</code></pre>
     <pre class="open-code"><code>fetch('https://raw.githubusercontent.com/AISecWiki/AISecDB/main/entries.json')
   .then((r) =&gt; r.json())
@@ -161,7 +238,7 @@
 
   <section class="open-section" aria-label="许可 / License">
     <h2 class="open-section-title"><span data-zh="许可" data-en="License">许可</span></h2>
-    <p class="open-section-intro"><span data-zh="AISecDB 的数据与 Schema 均以 MIT 许可发布：可以自由使用、修改与再分发，只需保留版权与许可声明；转载或二次发布时请注明来源。" data-en="The AISecDB data and schema are released under the MIT license: free to use, modify and redistribute, provided the copyright and permission notice are kept. Please credit the source when republishing.">AISecDB 的数据与 Schema 均以 MIT 许可发布：可以自由使用、修改与再分发，只需保留版权与许可声明；转载或二次发布时请注明来源。</span></p>
+    <p class="open-section-intro"><span data-zh="AISecDB 的数据与 Schema 均以 MIT 许可发布：个人与商业产品均可免费使用、修改与再分发，只需保留版权与许可声明；转载或二次发布时请注明来源。" data-en="The AISecDB data and schema are released under the MIT license: free to use, modify and redistribute in personal and commercial products, provided the copyright and permission notice are kept. Please credit the source when republishing.">AISecDB 的数据与 Schema 均以 MIT 许可发布：个人与商业产品均可免费使用、修改与再分发，只需保留版权与许可声明；转载或二次发布时请注明来源。</span></p>
   </section>
 
 </main>
@@ -188,7 +265,7 @@
     <nav class="footer-col" aria-label="浏览 / Browse">
       <span class="footer-col-title" data-zh="浏览" data-en="Browse">浏览</span>
       <a href="./#topics"><span data-zh="目录" data-en="Directory">目录</span></a>
-      <a href="open-data.html"><span data-zh="开放数据集" data-en="Open dataset">开放数据集</span></a>
+      <a href="open-data.html"><span data-zh="开放数据" data-en="Open data">开放数据</span></a>
       <a href="submit.html"><span data-zh="提交收录" data-en="Submit an entry">提交收录</span></a>
     </nav>
     <div class="footer-col">
@@ -227,6 +304,6 @@
   </div>
 </footer>
 
-<script src="assets/page.js?v=20261217f"></script>
+<script src="assets/page.js?v=20261217g"></script>
 </body>
 </html>

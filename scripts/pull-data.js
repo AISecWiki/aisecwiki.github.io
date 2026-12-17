@@ -141,7 +141,7 @@ function main() {
       return keep.has(e.section) && !EXCLUDE_URLS.has(e.url);
     });
     const dropped = D.entries.length - entries.length;
-    /* 完整数据集的统计留在快照里，开放数据集页面据此渲染总条数、板块构成与更新日期；
+    /* 完整数据集的统计留在快照里，开放数据页面据此渲染总条数、板块构成与更新日期；
        entries 只保留站点展示的板块，不把公司/开源/文章带上首页。 */
     const sourceBySec = {};
     D.entries.forEach(function (e) { sourceBySec[e.section] = (sourceBySec[e.section] || 0) + 1; });
