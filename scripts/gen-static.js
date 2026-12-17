@@ -493,6 +493,172 @@ function topicPathHtml(T, byName) {
     '  </section>\n\n';
 }
 
+/* 主题页 hero 的强调色与自绘线稿插画：全部内联 SVG（currentColor），不加载外链图片 */
+const TOPIC_ACCENTS = {
+  'eval-redteam': '#2563eb',
+  'safety-datasets': '#0d9488',
+  'standards': '#b7791f',
+  'redteam-products': '#d1492e',
+  'scholars': '#4f46e5',
+  'journals': '#0e7490',
+  'conferences': '#b83280',
+  'security-for-ai': '#1e40af'
+};
+
+const TOPIC_ART = {
+  'eval-redteam': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2">
+            <circle cx="122" cy="100" r="72" opacity=".16"/>
+            <circle cx="122" cy="100" r="48" opacity=".34"/>
+            <circle cx="122" cy="100" r="24" opacity=".68"/>
+            <circle cx="122" cy="100" r="6" fill="currentColor" stroke="none"/>
+            <path d="M122 16v28M122 156v28M38 100h28M178 100h28" opacity=".45"/>
+            <path d="M150 72l82-52" opacity=".6" stroke-linecap="round"/>
+            <path d="M206 20l26-2-4 26" opacity=".6" stroke-linejoin="round"/>
+          </g>
+          <g stroke="currentColor" stroke-width="2" opacity=".55">
+            <rect x="212" y="116" width="12" height="48" rx="3"/>
+            <rect x="230" y="98" width="12" height="66" rx="3"/>
+            <rect x="248" y="132" width="12" height="32" rx="3"/>
+            <path d="M206 182h62" opacity=".5"/>
+          </g>
+          <g fill="currentColor" opacity=".7">
+            <circle cx="56" cy="44" r="3"/>
+            <circle cx="236" cy="48" r="3"/>
+            <circle cx="52" cy="154" r="2.5"/>
+          </g>
+        </svg>`,
+  'safety-datasets': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2">
+            <ellipse cx="108" cy="46" rx="52" ry="18" opacity=".55"/>
+            <path d="M56 46v34c0 10 23.3 18 52 18s52-8 52-18V46" opacity=".45"/>
+            <path d="M56 80v34c0 10 23.3 18 52 18s52-8 52-18V80" opacity=".32"/>
+            <path d="M56 114v34c0 10 23.3 18 52 18s52-8 52-18v-34" opacity=".22"/>
+            <path d="M196 56l34-14 34 14v34c0 24-15 41-34 52-19-11-34-28-34-52V56z" opacity=".75"/>
+            <path d="M212 88l12 12 24-26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="84" cy="47" r="3" opacity=".7"/>
+            <circle cx="108" cy="60" r="2.5" opacity=".5"/>
+            <circle cx="132" cy="47" r="2.5" opacity=".5"/>
+            <circle cx="36" cy="148" r="3" opacity=".4"/>
+            <circle cx="240" cy="170" r="3" opacity=".4"/>
+          </g>
+        </svg>`,
+  'standards': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2">
+            <path d="M74 24h88l40 40v112H74z" opacity=".55" stroke-linejoin="round"/>
+            <path d="M162 24v40h40" opacity=".5" stroke-linejoin="round"/>
+            <path d="M100 92h72M100 114h72M100 136h44" opacity=".32" stroke-linecap="round"/>
+            <circle cx="206" cy="138" r="30" opacity=".7"/>
+            <circle cx="206" cy="138" r="20" stroke-dasharray="3 5" opacity=".5"/>
+            <path d="M194 138l8 8 16-18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M196 166l-6 20 16-8 16 8-6-20" opacity=".55" stroke-linejoin="round"/>
+          </g>
+          <g fill="currentColor" opacity=".6">
+            <circle cx="46" cy="56" r="3"/>
+            <circle cx="234" cy="44" r="3"/>
+            <circle cx="42" cy="164" r="2.5"/>
+          </g>
+        </svg>`,
+  'redteam-products': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2">
+            <circle cx="112" cy="100" r="76" opacity=".16"/>
+            <circle cx="112" cy="100" r="50" opacity=".3"/>
+            <circle cx="112" cy="100" r="24" opacity=".5" stroke-dasharray="4 5"/>
+            <path d="M112 24v152M36 100h152" opacity=".3"/>
+            <path d="M112 100l52-52" opacity=".7" stroke-linecap="round"/>
+            <path d="M112 100l-34 38" opacity=".4" stroke-linecap="round"/>
+            <circle cx="164" cy="48" r="5" fill="currentColor" stroke="none"/>
+            <circle cx="78" cy="138" r="3.5" fill="currentColor" stroke="none" opacity=".6"/>
+            <path d="M204 78l32-16 32 16v42l-32 16-32-16V78z" opacity=".65" stroke-linejoin="round"/>
+            <path d="M204 78l32 16 32-16M236 94v42" opacity=".42" stroke-linejoin="round"/>
+          </g>
+          <g fill="currentColor" opacity=".55">
+            <circle cx="226" cy="40" r="2.6"/>
+            <circle cx="248" cy="28" r="2.6"/>
+            <circle cx="48" cy="42" r="2.6"/>
+          </g>
+        </svg>`,
+  'scholars': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2">
+            <circle cx="140" cy="84" r="26" opacity=".75"/>
+            <path d="M100 166c4-26 19-40 40-40s36 14 40 40" opacity=".6" stroke-linecap="round"/>
+            <path d="M140 110L64 58M140 110l76-46M140 110l-74 42M140 110l78 38M64 58l-18-20M216 64l18-26M66 152l-22 14M218 148l24 18" opacity=".3"/>
+            <circle cx="64" cy="58" r="11" opacity=".65"/>
+            <circle cx="216" cy="64" r="11" opacity=".65"/>
+            <circle cx="66" cy="152" r="9" opacity=".5"/>
+            <circle cx="218" cy="148" r="9" opacity=".5"/>
+            <circle cx="46" cy="38" r="5" opacity=".45"/>
+            <circle cx="234" cy="38" r="5" opacity=".45"/>
+            <circle cx="44" cy="166" r="5" opacity=".45"/>
+            <circle cx="242" cy="166" r="5" opacity=".45"/>
+          </g>
+          <g fill="currentColor" opacity=".65">
+            <circle cx="64" cy="58" r="3.5"/>
+            <circle cx="216" cy="64" r="3.5"/>
+            <circle cx="140" cy="76" r="3"/>
+          </g>
+        </svg>`,
+  'journals': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M140 62c-22-14-52-18-80-14v100c28-4 58 0 80 14 22-14 52-18 80-14V48c-28-4-58 0-80 14z" opacity=".6"/>
+            <path d="M140 62v100" opacity=".45"/>
+            <path d="M78 76c14-2 28 0 42 6M78 98c14-2 28 0 42 6M78 120c14-2 28 0 42 6" opacity=".3" stroke-linecap="round"/>
+            <path d="M160 82c14-6 28-8 42-6M160 104c14-6 28-8 42-6M160 126c14-6 28-8 42-6" opacity=".3" stroke-linecap="round"/>
+            <path d="M140 36V16M140 16l24 8-24 10" opacity=".65" stroke-linecap="round"/>
+          </g>
+          <g fill="currentColor" opacity=".6">
+            <circle cx="46" cy="164" r="4"/>
+            <circle cx="234" cy="44" r="4"/>
+          </g>
+        </svg>`,
+  'conferences': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <rect x="62" y="34" width="156" height="96" rx="10" opacity=".6"/>
+            <path d="M140 130v26M110 156h60" opacity=".5" stroke-linecap="round"/>
+            <path d="M96 104l26-30 20 24 18-18 24 24" opacity=".7" stroke-linecap="round"/>
+            <path d="M96 56h42" opacity=".3" stroke-linecap="round"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="58" cy="182" r="7" opacity=".5"/>
+            <circle cx="96" cy="182" r="7" opacity=".4"/>
+            <circle cx="140" cy="182" r="7" opacity=".55"/>
+            <circle cx="184" cy="182" r="7" opacity=".4"/>
+            <circle cx="222" cy="182" r="7" opacity=".5"/>
+            <circle cx="140" cy="102" r="4"/>
+          </g>
+          <g stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M40 64c-8 14-8 30 0 44M240 64c8 14 8 30 0 44" opacity=".4" stroke-linecap="round"/>
+            <path d="M52 52c-12 20-12 48 0 68M228 52c12 20 12 48 0 68" opacity=".25" stroke-linecap="round"/>
+          </g>
+        </svg>`,
+  'security-for-ai': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M140 18l84 30v46c0 44-34 76-84 92-50-16-84-48-84-92V48l84-30z" opacity=".55"/>
+            <path d="M140 40l62 22v34c0 32-25 56-62 68-37-12-62-36-62-68V62l62-22z" opacity=".35" stroke-dasharray="4 6"/>
+            <path d="M108 98l22 22 44-46" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="140" cy="18" r="4"/>
+            <circle cx="224" cy="48" r="3.5" opacity=".7"/>
+            <circle cx="56" cy="48" r="3.5" opacity=".7"/>
+            <circle cx="140" cy="186" r="3.5" opacity=".7"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4">
+            <path d="M44 112h-14M36 130l-12 6M64 158l-10 10M236 112h14M244 130l12 6M216 158l10 10"/>
+          </g>
+        </svg>`
+};
+
 function buildTopicPage(D, TJ, info, idx, RZ, RE) {
   const x = info[idx];
   const T = x.T;
@@ -638,11 +804,11 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<meta property="og:url" content="' + url + '">\n' +
 '<meta property="og:site_name" content="AI 安全百科">\n' +
 '<meta property="og:locale" content="zh_CN">\n' +
-'<meta name="theme-color" content="#0e0d0b">\n' +
+'<meta name="theme-color" content="#f3f6fb">\n' +
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217c">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217d">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -692,15 +858,18 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '  <nav class="topic-crumb" aria-label="Breadcrumb">\n' +
 '    <a href="../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></b>\n' +
 '  </nav>\n\n' +
-'  <header class="topic-hero">\n' +
-'    <p class="topic-kicker"><span class="topic-num">' + num + '</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>\n' +
-'    <h1 class="topic-title"><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></h1>\n' +
-'    <p class="topic-intro"><span class="i18n-zh">' + esc(T.intro_zh || '') + '</span><span class="i18n-en">' + esc(T.intro_en || T.intro_zh || '') + '</span></p>\n' +
-'    <p class="topic-meta">' +
+'  <header class="topic-hero" style="--topic-accent:' + (TOPIC_ACCENTS[T.key] || '#1a56c4') + '">\n' +
+'    <div class="topic-hero-copy">\n' +
+'      <p class="topic-kicker"><span class="topic-num">' + num + '</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>\n' +
+'      <h1 class="topic-title"><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></h1>\n' +
+'      <p class="topic-intro"><span class="i18n-zh">' + esc(T.intro_zh || '') + '</span><span class="i18n-en">' + esc(T.intro_en || T.intro_zh || '') + '</span></p>\n' +
+'      <p class="topic-meta">' +
       metaCount +
       '<span class="crumb-sep" aria-hidden="true">·</span>' +
       '<span><span class="i18n-zh">更新于 ' + esc(updated) + '</span><span class="i18n-en">Updated ' + esc(updated) + '</span></span>' +
     '</p>\n' +
+'    </div>\n' +
+'    <div class="topic-hero-art" aria-hidden="true">' + (TOPIC_ART[T.key] || '') + '\n    </div>\n' +
 '  </header>\n\n' +
 pathHtml +
 tocHtml + bookHtml +
@@ -759,7 +928,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217c"></script>\n' +
+'<script src="../assets/page.js?v=20261217d"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -789,11 +958,11 @@ function bookShell(o) {
 '<meta property="og:url" content="' + esc(o.url) + '">\n' +
 '<meta property="og:site_name" content="AI 安全百科">\n' +
 '<meta property="og:locale" content="zh_CN">\n' +
-'<meta name="theme-color" content="#0e0d0b">\n' +
+'<meta name="theme-color" content="#f3f6fb">\n' +
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217c">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217d">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -884,7 +1053,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217c"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217d"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1221,13 +1390,16 @@ function buildBookPages(D, TJ, info, idx, RZ, RE) {
     '  <div class="book-layout">\n' +
     bookSide(T, chapters, -1, updated) + '\n' +
     '    <div class="book-main">\n' +
-    '      <header class="topic-hero">\n' +
+    '      <header class="topic-hero" style="--topic-accent:' + (TOPIC_ACCENTS[T.key] || '#1a56c4') + '">\n' +
+    '        <div class="topic-hero-copy">\n' +
     '        <p class="topic-kicker"><span class="topic-num">' + num + '</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>\n' +
     '        <h1 class="topic-title"><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></h1>\n' +
     '        <p class="topic-intro"><span class="i18n-zh">' + esc(T.intro_zh || '') + '</span><span class="i18n-en">' + esc(T.intro_en || T.intro_zh || '') + '</span></p>\n' +
     '        <p class="topic-meta"><span><span class="i18n-zh">' + chapters.length + ' 章</span><span class="i18n-en">' + chapters.length + ' chapters</span></span>' +
       '<span class="crumb-sep" aria-hidden="true">·</span>' +
       '<span><span class="i18n-zh">更新于 ' + esc(updated) + '</span><span class="i18n-en">Updated ' + esc(updated) + '</span></span></p>\n' +
+    '        </div>\n' +
+    '        <div class="topic-hero-art" aria-hidden="true">' + (TOPIC_ART[T.key] || '') + '\n        </div>\n' +
     '      </header>\n' +
     '      <ol class="book-cover-list">\n' + coverList + '\n      </ol>\n' +
     '      <figure class="chapter-figure book-cover-figure">' + BOOK_COVER_FIGURE + '\n' +

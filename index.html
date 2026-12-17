@@ -18,12 +18,12 @@
 <meta name="twitter:title" content="AI 安全百科｜行业标准、评测数据集、学者、期刊、会议与红队产品">
 <meta name="twitter:description" content="AI 安全百科：收录 AI 安全领域的行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品，每一条都指向可核实的来源。">
 <meta name="twitter:image" content="https://aisecwiki.github.io/assets/og.png">
-<meta name="theme-color" content="#0e0d0b">
+<meta name="theme-color" content="#f3f6fb">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://aisecwiki.github.io/">
-<link rel="stylesheet" href="assets/style.css?v=20261217c">
+<link rel="stylesheet" href="assets/style.css?v=20261217d">
 <!-- 结构化数据：WebSite + Organization。alternateName 只保留仍在使用的两个别名；
      站内搜索已经撤掉，potentialAction / SearchAction 一并移除。 -->
 <script type="application/ld+json">
@@ -2846,26 +2846,56 @@
   </div>
 </div>
 
-<!-- Hero：整幅墨色门面，与上方 masthead 连成一条通栏深色带（.hero-band）。
-     背景是纯 CSS 渐变 + 内联 SVG 轨道图，不加载大图；右侧收录概览由
+<!-- Hero：明亮浅色门面，与上方 masthead 连成一条通栏浅色带（.hero-band）。
+     背景是纯 CSS 渐变 + 内联 SVG 轨道网络图，不加载大图；右侧收录概览由
      scripts/gen-static.js 注入真实计数。 -->
 <section class="hero-band" aria-label="AI 安全百科">
   <div class="hero-decor" aria-hidden="true">
     <span class="hero-glow hero-glow-a"></span>
     <span class="hero-glow hero-glow-b"></span>
+    <span class="hero-glow hero-glow-c"></span>
     <svg class="hero-orbit" viewBox="0 0 640 640" fill="none">
+      <defs>
+        <linearGradient id="heroRing" x1="0" y1="0" x2="640" y2="640" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="currentColor" stop-opacity=".55"/>
+          <stop offset=".55" stop-color="currentColor" stop-opacity=".16"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity=".04"/>
+        </linearGradient>
+      </defs>
       <g stroke="currentColor">
-        <circle cx="320" cy="320" r="300" opacity=".14"/>
-        <circle cx="320" cy="320" r="238" opacity=".13" stroke-dasharray="2 10"/>
-        <circle cx="320" cy="320" r="156" opacity=".1"/>
-        <path d="M320 20v46M320 574v46M20 320h46M574 320h46" opacity=".4"/>
-        <path d="M110 110h30M110 110v30M530 110h-30M530 110v30M110 530h30M110 530v-30M530 530h-30M530 530v-30" opacity=".32"/>
-        <path d="M320 0v220M320 420v220" opacity=".2"/>
+        <circle cx="320" cy="320" r="300" opacity=".1"/>
+        <circle cx="320" cy="320" r="262" stroke="url(#heroRing)" stroke-width="1.4"/>
+        <circle cx="320" cy="320" r="212" opacity=".16" stroke-dasharray="2 10"/>
+        <circle cx="320" cy="320" r="156" opacity=".2"/>
+        <circle cx="320" cy="320" r="102" stroke-dasharray="5 7" opacity=".22"/>
+        <path d="M320 20v46M320 574v46M20 320h46M574 320h46" opacity=".42"/>
+        <path d="M110 110h30M110 110v30M530 110h-30M530 110v30M110 530h30M110 530v-30M530 530h-30M530 530v-30" opacity=".34"/>
+        <path d="M320 0v220M320 420v220M0 320h220M420 320h220" opacity=".14"/>
+        <path d="M174 174l86 86M466 174l-86 86M174 466l86-86M466 466l-86-86" opacity=".16" stroke-dasharray="3 7"/>
+        <path d="M76 320l40-22 28 34 34-26 26 30M564 320l-40-22-28 34-34-26-26 30" opacity=".28" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
       <g fill="currentColor">
-        <circle cx="320" cy="26" r="2.6" opacity=".7"/>
-        <circle cx="614" cy="320" r="2.6" opacity=".55"/>
-        <circle cx="320" cy="614" r="2.6" opacity=".4"/>
+        <circle cx="320" cy="26" r="2.8" opacity=".75"/>
+        <circle cx="614" cy="320" r="2.8" opacity=".6"/>
+        <circle cx="320" cy="614" r="2.8" opacity=".45"/>
+        <circle cx="26" cy="320" r="2.8" opacity=".55"/>
+        <circle cx="174" cy="174" r="4.5" opacity=".7"/>
+        <circle cx="466" cy="174" r="4.5" opacity=".7"/>
+        <circle cx="174" cy="466" r="4.5" opacity=".6"/>
+        <circle cx="466" cy="466" r="4.5" opacity=".6"/>
+        <circle cx="320" cy="164" r="5" opacity=".55"/>
+        <circle cx="492" cy="372" r="4" opacity=".5"/>
+        <circle cx="204" cy="414" r="4" opacity=".5"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.6" opacity=".45">
+        <path d="M320 164L174 174M320 164l146 10M174 174l146 288M466 174l26 198M204 414l262 52M492 372l-172 94"/>
+      </g>
+      <g>
+        <circle cx="320" cy="320" r="54" fill="currentColor" opacity=".08"/>
+        <circle cx="320" cy="320" r="54" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+        <circle cx="320" cy="320" r="40" stroke="currentColor" stroke-dasharray="4 6" opacity=".38"/>
+        <path d="M320 286l30 12v18c0 18-12 31-30 38-18-7-30-20-30-38v-18l30-12z" stroke="currentColor" stroke-width="2" opacity=".8"/>
+        <path d="M307 321l10 10 18-20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
       </g>
     </svg>
   </div>
@@ -3292,8 +3322,8 @@
 
 <!-- 首页没有 SPA：内容全部预渲染，浏览器只跑 page.js（主题 / 语言切换、logo、
      页脚日期）。entries.js 只用来读 updated 字段，不再参与渲染。 -->
-<script src="data/entries.js?v=20261217c"></script>
+<script src="data/entries.js?v=20261217d"></script>
 <script src="data/site-catalog.js?v=20261211a"></script>
-<script src="assets/page.js?v=20261217c"></script>
+<script src="assets/page.js?v=20261217d"></script>
 </body>
 </html>
