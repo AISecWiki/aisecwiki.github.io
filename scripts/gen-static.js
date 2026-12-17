@@ -196,29 +196,29 @@ function inject(file, name, content, indent) {
   });
 }
 
-/* 开放数据页（open-data.html）的概览：数字来自 AISecDB 快照的 source
-   元数据（完整数据集，不按首页板块过滤），每次构建按最新快照重写。 */
+/* 开放数据页（open-data.html）的概览：按站点实际构建后的板块统计，
+   与首页目录保持一致（含站点补充目录合并、resources 拆分后的结果）。 */
 function openDataOverview(D) {
-  const s = D.source;
-  if (!s) return '';
-  const updated = s.updated || D.updated || '';
+  const counts = {};
+  D.entries.forEach(function (e) { counts[e.section] = (counts[e.section] || 0) + 1; });
+  const updated = D.updated || '';
   const stat = function (v, zh, en) {
     return '    <div class="open-stat"><b>' + esc(String(v)) + '</b>' +
       '<span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span></div>';
   };
-  const secs = s.sections.map(function (x) {
-    const zh = x.key === 'resources' ? '行业标准与规范、LLM评测数据集' : x.zh;
-    const en = x.key === 'resources' ? 'Industry standards & specifications, LLM evaluation datasets' : x.en;
+  const secs = D.sections.map(function (x) {
+    const zh = x.zh || x.key;
+    const en = x.en || zh;
     return '    <div class="open-sec"><span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span>' +
-      '<span class="open-sec-n">' + x.count + '</span></div>';
+      '<span class="open-sec-n">' + (counts[x.key] || 0) + '</span></div>';
   }).join('\n');
-  const introZh = 'AISecDB 完整数据的板块与条目数：' + s.sections.length + ' 个板块、' + s.entries + ' 条可核验记录，全部以 MIT 许可开放。本站首页展示其中的行业标准与规范、LLM评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。';
-  const introEn = 'Sections and entry counts in the full AISecDB dataset: ' + s.sections.length + ' sections, ' + s.entries + ' verifiable records, all open under the MIT license. The homepage showcases its industry standards and specifications, LLM evaluation datasets, scholars, journals and conferences, plus curated additions such as AI security tools.';
+  const introZh = '本站收录的板块与条目数，与首页目录一致；完整 AISecDB 数据集与 Schema 可从下方下载。';
+  const introEn = 'Sections and entry counts across the site, matching the homepage directory; the full AISecDB dataset and schema are available for download below.';
   return [
     '  <section class="open-section" aria-label="开放数据概览 / Open data overview">',
     '    <div class="open-stats">',
-    stat(s.entries, '条目总数', 'entries'),
-    stat(s.sections.length, '板块', 'sections'),
+    stat(D.entries.length, '条目总数', 'entries'),
+    stat(D.sections.length, '板块', 'sections'),
     stat('MIT', '许可', 'license'),
     stat(updated, '更新日期', 'updated'),
     '    </div>',
@@ -232,11 +232,9 @@ function openDataOverview(D) {
 }
 
 function openDataMeta(D) {
-  const s = D.source;
-  if (!s) return '';
-  const updated = s.updated || D.updated || '';
-  const zh = [s.entries + ' 个条目', s.sections.length + ' 个板块', 'MIT 许可'];
-  const en = [s.entries + ' entries', s.sections.length + (s.sections.length === 1 ? ' section' : ' sections'), 'MIT license'];
+  const updated = D.updated || '';
+  const zh = [D.entries.length + ' 个条目', D.sections.length + ' 个板块', 'MIT 许可'];
+  const en = [D.entries.length + ' entries', D.sections.length + (D.sections.length === 1 ? ' section' : ' sections'), 'MIT license'];
   if (updated) {
     zh.push('更新于 ' + updated);
     en.push('Updated ' + updated);
@@ -794,7 +792,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217h">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217i">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -914,7 +912,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217h"></script>\n' +
+'<script src="../assets/page.js?v=20261217i"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -948,7 +946,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217h">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217i">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1040,7 +1038,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217h"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217i"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1741,18 +1739,14 @@ function main() {
   fs.writeFileSync(INDEX, html);
 
   if (fs.existsSync(OPEN_DATA)) {
-    if (D.source) {
-      let od = fs.readFileSync(OPEN_DATA, 'utf8');
-      od = inject(od, 'OPENMETA', openDataMeta(D), '      ');
-      od = inject(od, 'OPENDATA', openDataOverview(D), '  ');
-      const odUpdated = D.source.updated || updated;
-      od = inject(od, 'OPENUPDATED',
-        '<span data-zh="更新于 ' + esc(odUpdated) + '" data-en="Updated ' + esc(odUpdated) + '">更新于 ' + esc(odUpdated) + '</span>',
-        '      ');
-      fs.writeFileSync(OPEN_DATA, od);
-    } else {
-      console.warn('  warn: entries.js 缺少 source 元数据，open-data.html 统计未更新');
-    }
+    let od = fs.readFileSync(OPEN_DATA, 'utf8');
+    od = inject(od, 'OPENMETA', openDataMeta(D), '      ');
+    od = inject(od, 'OPENDATA', openDataOverview(D), '  ');
+    const odUpdated = updated || '';
+    od = inject(od, 'OPENUPDATED',
+      '<span data-zh="更新于 ' + esc(odUpdated) + '" data-en="Updated ' + esc(odUpdated) + '">更新于 ' + esc(odUpdated) + '</span>',
+      '      ');
+    fs.writeFileSync(OPEN_DATA, od);
   }
 
   /* lastmod 跟着数据走，只前进不后退：日期往回走会让搜索引擎以为页面变旧了。
