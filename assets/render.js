@@ -282,6 +282,7 @@
       var html = '';
       var shown = 0;
       var sec = st().sec || 'all';
+      var topicLinks = opts.topicLinks || {};
       SECS.forEach(function (s) {
         var list = sortList(hit.filter(function (e) { return e.section === s.key; }));
         if (!list.length) return;
@@ -292,6 +293,17 @@
         var head = sec === 'all' && !opts.noSectionHead
           ? '<h2 class="block-head"><span>' + esc(isEn() ? s.en : s.zh) + '</span>' +
             '<span class="block-n">' + list.length + '</span></h2>'
+          : '';
+        var more = topicLinks[s.key]
+          ? '<a class="block-more" href="' + esc(topicLinks[s.key]) + '">' +
+            (isEn() ? 'View topic page' : '查看主题页') +
+            ' <span aria-hidden="true">→</span></a>'
+          : '';
+        var intro = (!opts.noSectionHead && (blurb || more))
+          ? '<div class="block-intro">' +
+            (blurb ? '<p class="block-desc">' + esc(blurb) + '</p>' : '') +
+            more +
+            '</div>'
           : '';
         /* 板块内再分组（如 AI 安全工具的商用 / 开源）：每组一个小标题，
            卡片与排序逻辑不变，产品卡的弹窗入口也保持原样。 */
@@ -308,10 +320,11 @@
             '</div>';
           }).join('');
         }
-        html += '<section class="block"' + (opts.noSectionId ? '' : ' id="sec-' + esc(s.key) + '"') +
+        html += '<section class="block" data-sec="' + esc(s.key) + '"' +
+          (opts.noSectionId ? '' : ' id="sec-' + esc(s.key) + '"') +
           ' style="--cat:' + esc(s.color || '') + '">' +
           head +
-          (blurb && !opts.noSectionHead ? '<p class="block-desc">' + esc(blurb) + '</p>' : '') +
+          intro +
           body +
         '</section>';
       });

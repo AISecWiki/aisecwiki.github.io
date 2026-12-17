@@ -79,9 +79,7 @@
     if (lb) lb.textContent = lang === 'en' ? '中' : 'EN';
     swapText();
     fillUpdated();
-    var sp = document.getElementById('search-panel');
-    var si = document.getElementById('search-input');
-    if (sp && !sp.hidden && si) applySearch(si.value);
+    if (homeList) applyHome();
   }
 
   function applyTheme() {
@@ -116,7 +114,7 @@
 
   /* ── 顶栏搜索：只过滤已预渲染的卡片，不发请求、不渲染新内容 ──
      命中文本是卡片上的 data-search（中英双语），所以搜中文或英文都能
-     命中同一条目，切换语言不改变结果。关闭时清空查询并恢复全部卡片；
+     命中同一条目，切换语言不改变结果。关闭时清空查询并回到当前分区；
      支持 /#search 直接打开、?q= 预填查询。 */
   var searchPanel = document.getElementById('search-panel');
   var searchToggle = document.getElementById('search-toggle');
@@ -125,25 +123,78 @@
   var searchClose = document.getElementById('search-close');
   var listEmpty = document.getElementById('list-empty');
 
-  function applySearch(raw) {
-    var list = document.getElementById('list');
-    if (!list) return;
-    var q = String(raw || '').trim().toLowerCase();
+  /* ── 首页分区切换：左侧目录一次只显示一个分区 ──────────────
+     首页 #list 里每个 .block 都带 data-sec，左侧 .topic-item[data-section]
+     是切换器；同一分区在 zh / en 两个 data-lang-group 里各有一份，一起显隐。
+     URL hash（#standards，兼容 #sec-standards）可直达；搜索时临时显示全部
+     板块里命中的条目，清空或关闭搜索后回到当前分区。无 JS 时 CSS 不隐藏，
+     退化为原来的整页列表。 */
+  var homeList = document.getElementById('list');
+  var homeTabs = homeList
+    ? Array.prototype.slice.call(document.querySelectorAll('#topics .topic-item[data-section]'))
+    : [];
+  var homeSecs = [];
+  homeTabs.forEach(function (t) {
+    var s = t.getAttribute('data-section');
+    if (s && homeSecs.indexOf(s) < 0) homeSecs.push(s);
+  });
+  var homeDefault = homeSecs[0] || '';
+  var homeActive = homeDefault;
+
+  function sectionFromHash(h) {
+    var m = /^#(?:sec-)?([a-z0-9-]+)$/i.exec(h || '');
+    if (!m) return '';
+    var k = m[1].toLowerCase();
+    return homeSecs.indexOf(k) >= 0 ? k : '';
+  }
+  if (homeList) {
+    var h0 = sectionFromHash(location.hash);
+    if (h0) homeActive = h0;
+  }
+
+  function homeQuery() {
+    return String((searchInput && searchInput.value) || '').trim().toLowerCase();
+  }
+
+  function scrollToList() {
+    var all = document.getElementById('all');
+    if (!all) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    all.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function applyHome(raw) {
+    if (!homeList) return;
+    var q = String(raw === undefined ? homeQuery() : raw).trim().toLowerCase();
     var tokens = q ? q.split(/\s+/) : [];
-    list.querySelectorAll('.card').forEach(function (c) {
-      var hay = (c.getAttribute('data-search') || c.textContent || '').toLowerCase();
-      var ok = tokens.every(function (tk) { return hay.indexOf(tk) >= 0; });
-      c.hidden = !ok;
+    if (q) {
+      homeList.querySelectorAll('.card').forEach(function (c) {
+        var hay = (c.getAttribute('data-search') || c.textContent || '').toLowerCase();
+        var ok = tokens.every(function (tk) { return hay.indexOf(tk) >= 0; });
+        c.hidden = !ok;
+      });
+      homeList.querySelectorAll('.block').forEach(function (b) {
+        var any = Array.prototype.some.call(b.querySelectorAll('.card'), function (c) { return !c.hidden; });
+        b.hidden = !any;
+      });
+      homeList.querySelectorAll('.group').forEach(function (g) {
+        var any = Array.prototype.some.call(g.querySelectorAll('.card'), function (c) { return !c.hidden; });
+        g.hidden = !any;
+      });
+      root.setAttribute('data-home-sec', 'all');
+    } else {
+      homeList.querySelectorAll('.card').forEach(function (c) { c.hidden = false; });
+      homeList.querySelectorAll('.group').forEach(function (g) { g.hidden = false; });
+      homeList.querySelectorAll('.block').forEach(function (b) {
+        b.hidden = b.getAttribute('data-sec') !== homeActive;
+      });
+      root.setAttribute('data-home-sec', homeActive || 'all');
+    }
+    homeTabs.forEach(function (t) {
+      if (t.getAttribute('data-section') === homeActive) t.setAttribute('aria-current', 'true');
+      else t.removeAttribute('aria-current');
     });
-    list.querySelectorAll('.block').forEach(function (b) {
-      var any = Array.prototype.some.call(b.querySelectorAll('.card'), function (c) { return !c.hidden; });
-      b.hidden = !any;
-    });
-    list.querySelectorAll('.group').forEach(function (g) {
-      var any = Array.prototype.some.call(g.querySelectorAll('.card'), function (c) { return !c.hidden; });
-      g.hidden = !any;
-    });
-    var group = list.querySelector('[data-lang-group="zh"]');
+    var group = homeList.querySelector('[data-lang-group="zh"]');
     var n = group ? group.querySelectorAll('.card:not([hidden])').length : 0;
     if (listEmpty) listEmpty.hidden = !(q && !n);
     if (searchCount) {
@@ -152,6 +203,52 @@
         : '';
     }
   }
+
+  function applySearch(raw) {
+    applyHome(raw);
+  }
+
+  function writeHomeHash(sec) {
+    if (!sec || location.hash === '#' + sec) return;
+    try { history.pushState(null, '', '#' + sec); }
+    catch (e) { location.hash = sec; }
+  }
+
+  function setHomeSection(sec, scroll, updateHash) {
+    if (!homeList || homeSecs.indexOf(sec) < 0) return;
+    homeActive = sec;
+    if (searchInput && searchInput.value) searchInput.value = '';
+    if (searchPanel && !searchPanel.hidden) closeSearch();
+    else applyHome('');
+    if (updateHash) writeHomeHash(sec);
+    if (scroll) scrollToList();
+  }
+
+  function syncHomeHash(scroll) {
+    if (!homeList) return;
+    var raw = location.hash || '';
+    if (!raw) {
+      if (homeActive !== homeDefault) setHomeSection(homeDefault, false, false);
+      return;
+    }
+    if (raw === '#search') { openSearch(true); return; }
+    var sec = sectionFromHash(raw);
+    if (!sec) return;
+    if (sec === homeActive && !homeQuery()) { applyHome(); return; }
+    setHomeSection(sec, scroll, false);
+  }
+
+  homeTabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      var sec = t.getAttribute('data-section');
+      if (!sec || homeSecs.indexOf(sec) < 0) return;
+      e.preventDefault();
+      if (drawerOpen()) setDrawer(false);
+      setHomeSection(sec, true, true);
+    });
+  });
+  window.addEventListener('hashchange', function () { syncHomeHash(true); });
+  window.addEventListener('popstate', function () { syncHomeHash(true); });
 
   function openSearch(focus) {
     if (!searchPanel) return;

@@ -1028,6 +1028,17 @@ button, select, input { font: inherit; color: inherit; }
   background: color-mix(in srgb, var(--accent) 7%, transparent);
   box-shadow: none;
 }
+.wiki-side .topic-item[aria-current="true"] {
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, var(--accent) 4%, transparent));
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.wiki-side .topic-item[aria-current="true"]:hover {
+  border-color: color-mix(in srgb, var(--accent) 46%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
+}
+.wiki-side .topic-item[aria-current="true"] .topic-item-name { color: var(--accent); font-weight: 700; }
+.wiki-side .topic-item[aria-current="true"] .topic-item-num { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 .wiki-side .topic-item-top { gap: .35rem; }
 .wiki-side .topic-item-name { font-size: .84rem; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
 .wiki-side .topic-item-cnt { font-size: .64rem; }
@@ -1220,6 +1231,14 @@ body.is-locked { overflow: hidden; }
 /* ── Sections & cards ────────────────────────────────────── */
 .block { margin-bottom: 2.5rem; }
 .block[hidden] { display: none; }
+/* 首帧分区：<head> 前的小脚本先给 <html> 标记当前分区，避免整页列表闪现；
+   搜索时 data-home-sec="all"，由 page.js 直接控制 .block[hidden]。 */
+html[data-home-sec="datasets"] #list .block:not([data-sec="datasets"]),
+html[data-home-sec="standards"] #list .block:not([data-sec="standards"]),
+html[data-home-sec="redteam"] #list .block:not([data-sec="redteam"]),
+html[data-home-sec="scholars"] #list .block:not([data-sec="scholars"]),
+html[data-home-sec="journals"] #list .block:not([data-sec="journals"]),
+html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { display: none; }
 
 /* 搜索无结果时的空状态 */
 .list-empty {
@@ -1293,11 +1312,42 @@ body.is-locked { overflow: hidden; }
 }
 
 .block-desc {
-  margin: 0 0 1rem;
+  margin: 0;
   max-width: 70ch;
   color: var(--text-muted);
   font-size: .8125rem;
 }
+.block-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin: 0 0 1rem;
+}
+.block-more {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  flex: none;
+  margin-left: auto;
+  padding: .16rem .6rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg-soft));
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: border-color .15s, background-color .15s;
+}
+.block-more:hover {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+  background: color-mix(in srgb, var(--accent) 11%, var(--bg-soft));
+  text-decoration: none;
+}
+.block-more span { display: inline-block; transition: transform .15s; }
+.block-more:hover span { transform: translateX(2px); }
 
 /* 板块内分组（如AI 安全工具的商用 / 开源）：比板块标题轻一级，仍带板块色 */
 .group + .group { margin-top: 1.4rem; }
@@ -1522,8 +1572,8 @@ body.is-locked { overflow: hidden; }
   margin: 0 auto;
   padding: 3rem 1.25rem 2.4rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .72fr) minmax(0, 1.5fr) minmax(0, .78fr);
-  gap: 2.6rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .74fr) minmax(0, 1.48fr) minmax(0, .96fr);
+  gap: 2.2rem;
 }
 
 .footer-brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--footer-ink); }
@@ -1533,20 +1583,78 @@ body.is-locked { overflow: hidden; }
 
 .footer-tagline { margin: .85rem 0 0; max-width: 36ch; font-size: .8125rem; line-height: 1.75; color: var(--footer-muted); }
 
-.footer-col-title {
-  margin: 0 0 .6rem;
+.footer-col { min-width: 0; }
+
+/* ── 页脚次级栏目卡（站点地图 / 友情链接） ─────────────────
+   与下方「开源项目」卡同一套圆角、玻璃渐变与内阴影，但描边走中性白、
+   只留一层很淡的暖金，确保开源卡仍是页脚里最突出的块。 */
+.footer-mod { min-width: 0; }
+.foot-card {
+  position: relative;
+  isolation: isolate;
+  padding: .85rem .9rem .9rem;
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-radius: calc(var(--radius) + 4px);
+  background:
+    radial-gradient(110% 90% at 0% 0%, rgb(230 197 129 / 7%) 0%, rgb(230 197 129 / 0%) 60%),
+    linear-gradient(168deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, .015) 55%, rgba(255, 255, 255, .035) 100%);
+  box-shadow: 0 18px 38px -30px rgb(2 8 18 / 70%), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+[data-theme="dark"] .foot-card {
+  border-color: rgba(255, 255, 255, .14);
+  background:
+    radial-gradient(110% 90% at 0% 0%, rgb(230 197 129 / 9%) 0%, rgb(230 197 129 / 0%) 60%),
+    linear-gradient(168deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, .045) 100%);
+}
+.foot-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; }
+.foot-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--footer-accent) 42%, transparent);
+  border-radius: 7px;
+  background: rgb(230 197 129 / 10%);
+  color: var(--footer-accent);
+}
+.foot-title {
   font-family: var(--font-mono);
-  font-size: .66rem;
+  font-size: .68rem;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--footer-title);
+  color: var(--footer-ink);
 }
-.footer-col a { display: block; width: fit-content; padding: .24rem 0; font-size: .8125rem; color: var(--footer-link); }
-.footer-col a:hover { color: var(--footer-accent); text-decoration: none; }
+.foot-links { display: grid; gap: .35rem; }
+.foot-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .4rem .55rem;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .028);
+  color: var(--footer-link);
+  font-size: .8rem;
+  line-height: 1.45;
+  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+.foot-link:hover {
+  border-color: color-mix(in srgb, var(--footer-accent) 42%, transparent);
+  background: rgb(230 197 129 / 9%);
+  color: var(--footer-accent);
+  text-decoration: none;
+}
+.foot-link:focus-visible { outline: 2px solid var(--footer-accent); outline-offset: 2px; }
+.foot-link svg { flex: none; color: var(--footer-accent); opacity: .6; transition: transform .16s ease, opacity .16s ease; }
+.foot-link:hover svg { opacity: 1; transform: translateX(2px); }
+.foot-link:hover .foot-ext { transform: translate(1px, -1px); }
 
 /* ── 页脚「开源项目」强调卡 ─────────────────────────────────
-   页脚其它栏目是发丝线链接列表，这一栏要承担引流，所以做成整张
+   页脚其它栏目是低对比度的次级卡片，这一栏要承担引流，所以做成整张
    浮起的面板：金色描边 + 暖金柔光 + 每个仓库一行小卡。深底在两套
    主题里是同一套海军蓝，这里只按主题微调叠加亮度，不另起配色。 */
 .footer-oss { min-width: 0; }
@@ -2132,6 +2240,8 @@ body.is-locked { overflow: hidden; }
   .block-head { padding: .55rem .8rem; font-size: 1rem; }
   .block-head::after { display: none; }
   .block-n { margin-right: 0; }
+  .block-intro { gap: .3rem .65rem; margin-bottom: .85rem; }
+  .block-more { margin-left: 0; }
   .chapter-head-page { padding: .95rem .95rem .95rem 1.05rem; }
   .chapter-head-page::after { width: 72px; opacity: .4; }
   .chapter-title { font-size: 1.08rem; }
@@ -2139,6 +2249,7 @@ body.is-locked { overflow: hidden; }
   .footer-main { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 2.4rem .9rem 2rem; }
   .footer-bottom-inner { padding: 1rem .9rem 1.4rem; }
   .oss-card { padding: .85rem .8rem .9rem; }
+  .foot-card { padding: .8rem .8rem .85rem; }
   .oss-badge { margin-left: 0; }
 }
 
@@ -2425,6 +2536,10 @@ textarea.form-input { resize: vertical; min-height: 84px; }
   .topic-item:hover { transform: none; }
   .oss-item { transition: none; }
   .oss-item:hover { transform: none; }
+  .foot-link, .foot-link svg { transition: none; }
+  .foot-link:hover svg, .foot-link:hover .foot-ext { transform: none; }
+  .block-more, .block-more span { transition: none; }
+  .block-more:hover span { transform: none; }
   .btn { transition: none; }
   .btn svg { transition: none; }
   .brand-mark { transition: none; }

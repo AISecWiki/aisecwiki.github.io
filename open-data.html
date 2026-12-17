@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://aisecwiki.github.io/open-data.html">
-<link rel="stylesheet" href="assets/style.css?v=20261217k">
+<link rel="stylesheet" href="assets/style.css?v=20261217l">
 <!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 assets/page.js。 -->
 <script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
 <script type="application/ld+json">
@@ -260,11 +260,18 @@
       </a>
       <p class="footer-tagline" data-zh="行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。" data-en="Industry standards and specifications, LLM evaluation datasets, scholars, journals, conferences and AI security tools.">行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。</p>
     </div>
-    <nav class="footer-col" aria-label="浏览 / Browse">
-      <span class="footer-col-title" data-zh="浏览" data-en="Browse">浏览</span>
-      <a href="./#topics"><span data-zh="目录" data-en="Directory">目录</span></a>
-      <a href="open-data.html"><span data-zh="开放数据" data-en="Open data">开放数据</span></a>
-      <a href="submit.html"><span data-zh="提交收录" data-en="Submit an entry">提交收录</span></a>
+    <nav class="footer-col footer-mod" aria-label="站点地图 / Sitemap">
+      <div class="foot-card">
+        <div class="foot-head">
+          <span class="foot-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.8v3.4M3 6.2h10M3 6.2v2.4M8 5.2v3.4M13 6.2v2.4M1.5 9.2h3v3.6h-3zM6.5 9.2h3v3.6h-3zM11.5 9.2h3v3.6h-3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          <span class="foot-title" data-zh="站点地图" data-en="Sitemap">站点地图</span>
+        </div>
+        <div class="foot-links">
+          <a class="foot-link" href="./#topics"><span data-zh="目录" data-en="Directory">目录</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="open-data.html"><span data-zh="开放数据" data-en="Open data">开放数据</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="submit.html"><span data-zh="提交收录" data-en="Submit an entry">提交收录</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
     </nav>
     <div class="footer-col footer-oss">
       <div class="oss-card">
@@ -293,9 +300,16 @@
         <p class="oss-foot"><span data-zh="数据与页面全部公开，欢迎提 Issue 与 PR。" data-en="Data and pages are public — issues and pull requests welcome.">数据与页面全部公开，欢迎提 Issue 与 PR。</span> <a href="open-data.html"><span data-zh="查看开放数据 →" data-en="Open data →">查看开放数据 →</span></a></p>
       </div>
     </div>
-    <div class="footer-col">
-      <span class="footer-col-title" data-zh="友情链接" data-en="Friends">友情链接</span>
-      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester's blog</a>
+    <div class="footer-col footer-mod">
+      <div class="foot-card">
+        <div class="foot-head">
+          <span class="foot-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.1-2.1a2.6 2.6 0 1 0-3.7-3.7l-1 1M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.6 8.7a2.6 2.6 0 1 0 3.7 3.7l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="foot-title" data-zh="友情链接" data-en="Friends">友情链接</span>
+        </div>
+        <div class="foot-links">
+          <a class="foot-link" href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer"><span>西风微雨 · Wester's blog</span><svg class="foot-arrow foot-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
     </div>
   </div>
   <div class="footer-bottom">
@@ -311,6 +325,6 @@
   </div>
 </footer>
 
-<script src="assets/page.js?v=20261217k"></script>
+<script src="assets/page.js?v=20261217l"></script>
 </body>
 </html>

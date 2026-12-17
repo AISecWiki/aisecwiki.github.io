@@ -81,6 +81,43 @@ function ossCardHtml(P) {
 
 const GH_ICON = '<svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>';
 
+const SITEMAP_ICON = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.8v3.4M3 6.2h10M3 6.2v2.4M8 5.2v3.4M13 6.2v2.4M1.5 9.2h3v3.6h-3zM6.5 9.2h3v3.6h-3zM11.5 9.2h3v3.6h-3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+const LINK_ICON = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.1-2.1a2.6 2.6 0 1 0-3.7-3.7l-1 1M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.6 8.7a2.6 2.6 0 1 0 3.7 3.7l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const FOOT_ARROW = '<svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+const FOOT_EXT = '<svg class="foot-arrow foot-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+
+/* 页脚次级栏目卡（站点地图 / 友情链接）：与「开源项目」卡同一套圆角与玻璃渐变，
+   但描边中性、只用弱金点缀，层级低于开源卡。生成页用 .i18n-zh/.i18n-en 切语言。 */
+function footerSitemapHtml(P) {
+  return '    <nav class="footer-col footer-mod" aria-label="Sitemap / 站点地图">\n' +
+    '      <div class="foot-card">\n' +
+    '        <div class="foot-head">\n' +
+    '          <span class="foot-mark" aria-hidden="true">' + SITEMAP_ICON + '</span>\n' +
+    '          <span class="foot-title"><span class="i18n-zh">站点地图</span><span class="i18n-en">Sitemap</span></span>\n' +
+    '        </div>\n' +
+    '        <div class="foot-links">\n' +
+    '          <a class="foot-link" href="' + P + '#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span>' + FOOT_ARROW + '</a>\n' +
+    '          <a class="foot-link" href="' + P + 'open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span>' + FOOT_ARROW + '</a>\n' +
+    '          <a class="foot-link" href="' + P + 'submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span>' + FOOT_ARROW + '</a>\n' +
+    '        </div>\n' +
+    '      </div>\n' +
+    '    </nav>\n';
+}
+
+function footerFriendsHtml() {
+  return '    <div class="footer-col footer-mod">\n' +
+    '      <div class="foot-card">\n' +
+    '        <div class="foot-head">\n' +
+    '          <span class="foot-mark" aria-hidden="true">' + LINK_ICON + '</span>\n' +
+    '          <span class="foot-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
+    '        </div>\n' +
+    '        <div class="foot-links">\n' +
+    '          <a class="foot-link" href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer"><span>西风微雨 · Wester\'s blog</span>' + FOOT_EXT + '</a>\n' +
+    '        </div>\n' +
+    '      </div>\n' +
+    '    </div>\n';
+}
+
 /* entries.js 是 <script> 而不是 JSON（为了让 file:// 双击也能跑，见该文件头注释），
    所以这里 shim 一个 window 再执行，而不是自己写一套 JS 字面量解析器。 */
 function loadData() {
@@ -480,9 +517,14 @@ function topicBand(info) {
     const cnt = T.chapters && T.chapters.length
       ? { zh: T.chapters.length + ' 章', en: T.chapters.length + (T.chapters.length === 1 ? ' chapter' : ' chapters') }
       : { zh: x.members.length + ' 条', en: String(x.members.length) };
-    /* 书本式主题的入口是 topics/<key>/ 目录页 */
-    const href = T.chapters && T.chapters.length ? 'topics/' + T.key + '/' : 'topics/' + T.key + '.html';
-    return '    <a class="topic-item" href="' + esc(href) + '">\n' +
+    /* 单一板块的主题在首页充当分区切换器：点一下切到对应板块，hash 可直达；
+       多板块/书本式主题仍跳到独立的主题页。 */
+    const sec = (!T.chapters || !T.chapters.length) &&
+      Array.isArray(T.sections) && T.sections.length === 1 ? T.sections[0] : '';
+    const href = sec ? '#' + sec
+      : (T.chapters && T.chapters.length ? 'topics/' + T.key + '/' : 'topics/' + T.key + '.html');
+    return '    <a class="topic-item" href="' + esc(href) + '"' +
+        (sec ? ' data-section="' + esc(sec) + '"' : '') + '>\n' +
       '      <span class="topic-item-top">' +
         '<span class="topic-item-num">' + num + '</span>' +
         '<span class="topic-item-name" data-zh="' + esc(T.zh) + '" data-en="' + esc(T.en || T.zh) + '">' + esc(T.zh) + '</span>' +
@@ -491,8 +533,10 @@ function topicBand(info) {
     '    </a>';
   }).join('\n');
 
+  const hintZh = shown.length + ' 个主题 · 点击切换';
+  const hintEn = shown.length + (shown.length === 1 ? ' topic' : ' topics') + ' · click to switch';
   return '  <div class="topics">\n' +
-    '    <p class="topics-hint" data-zh="' + shown.length + ' 个主题" data-en="' + shown.length + (shown.length === 1 ? ' topic' : ' topics') + '">' + shown.length + ' 个主题</p>\n' +
+    '    <p class="topics-hint" data-zh="' + esc(hintZh) + '" data-en="' + esc(hintEn) + '">' + esc(hintZh) + '</p>\n' +
     '    <div class="topics-grid">\n' +
     items + '\n' +
     '    </div>\n' +
@@ -830,7 +874,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217k">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217l">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -922,17 +966,9 @@ tocHtml + bookHtml +
 '      </a>\n' +
 '      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
 '    </div>\n' +
-'    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
-'      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
-'      <a href="../#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a>\n' +
-'      <a href="../open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span></a>\n' +
-'      <a href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
-'    </nav>\n' +
+    footerSitemapHtml('../') +
     ossCardHtml('../') +
-'    <div class="footer-col">\n' +
-'      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
-'      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester\'s blog</a>\n' +
-'    </div>\n' +
+    footerFriendsHtml() +
 '  </div>\n' +
 '  <div class="footer-bottom">\n' +
 '    <div class="footer-bottom-inner">\n' +
@@ -945,7 +981,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217k"></script>\n' +
+'<script src="../assets/page.js?v=20261217l"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -979,7 +1015,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217k">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217l">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1044,17 +1080,9 @@ function bookShell(o) {
 '      </a>\n' +
 '      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
 '    </div>\n' +
-'    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
-'      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
-'      <a href="' + P + '#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a>\n' +
-'      <a href="' + P + 'open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span></a>\n' +
-'      <a href="' + P + 'submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
-'    </nav>\n' +
+    footerSitemapHtml(P) +
     ossCardHtml(P) +
-'    <div class="footer-col">\n' +
-'      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
-'      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester\'s blog</a>\n' +
-'    </div>\n' +
+    footerFriendsHtml() +
 '  </div>\n' +
 '  <div class="footer-bottom">\n' +
 '    <div class="footer-bottom-inner">\n' +
@@ -1066,7 +1094,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217k"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217l"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1625,6 +1653,15 @@ function main() {
     return { lang: 'en', q: '', sec: 'all', tag: '', sort: 'default' };
   });
 
+  const TJ = loadTopics();
+  const topicLinks = {};
+  TJ.topics.forEach(function (T) {
+    if (T.chapters && T.chapters.length) return;
+    if (Array.isArray(T.sections) && T.sections.length === 1) {
+      topicLinks[T.sections[0]] = 'topics/' + T.key + '.html';
+    }
+  });
+
   /* 首页窄幅赞助位：放在列表底部、末条内容之后，不再贴着 hero。
      静态 SVG 占位，970×90 / 728×90 两版由 <picture> 按视口选，不挂第三方脚本。 */
   const AD_STRIP =
@@ -1639,8 +1676,8 @@ function main() {
     '        </aside>\n' +
     '        ';
 
-  const out = R.blocksHtml(R.ALL, { noSectionId: true });
-  const outEn = RE.blocksHtml(RE.ALL, { noSectionId: true });
+  const out = R.blocksHtml(R.ALL, { noSectionId: true, topicLinks: topicLinks });
+  const outEn = RE.blocksHtml(RE.ALL, { noSectionId: true, topicLinks: topicLinks });
   if (!out.shown) throw new Error('渲染出 0 个条目，检查 data/entries.js');
 
   /* 「全部收录」目录头带着条目数、板块数和更新日期一起预渲染：没有 app.js 了，
@@ -1658,7 +1695,22 @@ function main() {
     '          <h2 class="directory-title"><span data-zh="全部收录" data-en="All entries">全部收录</span></h2>\n' +
     '        </div>\n' +
     '        <p class="directory-meta"><span data-zh="' + esc(countZh) + '" data-en="' + esc(countEn) + '">' + esc(countZh) + '</span></p>\n' +
-    '      </div>\n';
+    '      </div>\n' +
+    '      <!-- 首帧分区：在 #list 解析前按 hash 或侧栏首项给 <html> 设 data-home-sec，\n' +
+    '           配合 assets/style.css 的显式规则先隐藏其它板块，避免整页列表闪一下。 -->\n' +
+    '      <script>\n' +
+    '        (function () {\n' +
+    '          var tabs = document.querySelectorAll(\'#topics .topic-item[data-section]\');\n' +
+    '          var m = /^#(?:sec-)?([a-z0-9-]+)$/i.exec(location.hash || \'\');\n' +
+    '          var k = m ? m[1].toLowerCase() : \'\';\n' +
+    '          var ok = false;\n' +
+    '          for (var i = 0; i < tabs.length; i++) {\n' +
+    '            if (tabs[i].getAttribute(\'data-section\') === k) { ok = true; break; }\n' +
+    '          }\n' +
+    '          if (!ok) k = tabs.length ? (tabs[0].getAttribute(\'data-section\') || \'\') : \'\';\n' +
+    '          if (k) document.documentElement.setAttribute(\'data-home-sec\', k);\n' +
+    '        })();\n' +
+    '      </script>\n';
 
   let html = fs.readFileSync(INDEX, 'utf8');
   html = inject(html, 'LIST', dirHead +
@@ -1673,7 +1725,6 @@ function main() {
     '\n</script>');
 
   /* ── 目录与主题页 ── */
-  const TJ = loadTopics();
   let info = [];
   if (TJ.topics.length) {
     const v = validateTopics(TJ.topics, R.ALL);
