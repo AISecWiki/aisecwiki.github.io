@@ -9,7 +9,7 @@
  *   2. 条目级 JSON-LD —— ItemList + 每条实体，tags 声明成 knowsAbout、
  *      post 声明成 subjectOf、github 声明成 sameAs / codeRepository。
  *      爬虫不执行 JS，静态 <head> 里必须有结构化数据。
- *   3. 首页的「知识地图」—— data/topics.json 里的问题域索引（PRERENDER:TOPICS），
+ *   3. 首页的「目录」—— data/topics.json 里的问题域索引（PRERENDER:TOPICS），
  *      排在 hero 与收录目录之间。
  *   4. topics/<key>.html 主题页 —— 独立的静态文档，不放任何 SPA 代码：
  *      zh/en 两版卡片都在 DOM 里（CSS 按 data-lang 二选一），自带 assets/page.js
@@ -53,7 +53,7 @@ function loadData() {
   return win.AISECPEDIA;
 }
 
-/* 站点侧补充目录：标准/框架与 AI 红队产品。与 AISecDB 快照分开维护，
+/* 站点侧补充目录：标准/框架与 AI 安全工具。与 AISecDB 快照分开维护，
    每次构建时合并，pull-data.js 覆盖 entries.js 不会冲掉这里的内容。 */
 function loadCatalog() {
   if (!fs.existsSync(CATALOG_SRC)) return { updated: '', sections: [], entries: [] };
@@ -170,7 +170,7 @@ function buildLd(ALL) {
     '@graph': [{
       '@type': 'ItemList',
       name: 'AI 安全百科',
-      description: '收录的 AI 安全行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品。',
+      description: '收录的 AI 安全标准与治理、评测数据集（评测基准、评测数据、攻击实现）、学者、期刊、会议与 AI 安全工具。',
       url: SITE,
       numberOfItems: items.length,
       itemListElement: items
@@ -207,13 +207,13 @@ function openDataOverview(D) {
       '<span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span></div>';
   };
   const secs = s.sections.map(function (x) {
-    const zh = x.key === 'resources' ? '行业标准与评测数据集' : x.zh;
-    const en = x.key === 'resources' ? 'Industry Standards & Evaluation Datasets' : x.en;
+    const zh = x.key === 'resources' ? '标准与评测数据集' : x.zh;
+    const en = x.key === 'resources' ? 'Standards & Evaluation Datasets' : x.en;
     return '    <div class="open-sec"><span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span>' +
       '<span class="open-sec-n">' + x.count + '</span></div>';
   }).join('\n');
-  const introZh = 'AISecDB 完整数据的板块与条目数；本站首页展示其中的行业标准、评测数据集、学者、期刊与会议，并补充红队产品等策展条目。';
-  const introEn = 'Sections and entry counts in the full AISecDB dataset. The homepage showcases its industry standards, evaluation datasets, scholars, journals and conferences, plus curated additions such as red-team products.';
+  const introZh = 'AISecDB 完整数据的板块与条目数；本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。';
+  const introEn = 'Sections and entry counts in the full AISecDB dataset. The homepage showcases its standards and governance, evaluation datasets, scholars, journals and conferences, plus curated additions such as AI security tools.';
   return [
     '  <section class="open-section" aria-label="数据集概览 / Dataset overview">',
     '    <div class="open-stats">',
@@ -231,7 +231,7 @@ function openDataOverview(D) {
   ].join('\n');
 }
 
-/* ── 知识地图（data/topics.json） ───────────────────────────── */
+/* ── 目录（data/topics.json） ───────────────────────────── */
 
 function loadTopics() {
   if (!fs.existsSync(TOPICS_SRC)) return { updated: '', topics: [], redirects: [] };
@@ -412,7 +412,7 @@ function modalHtml() {
 '</div>';
 }
 
-/* 首页左侧的知识地图：每个问题域一条索引，放进 aside；
+/* 首页左侧的目录：每个问题域一条索引，放进 aside；
    窄屏时同一块内容变成抽屉，不另生成一份 DOM。
    topics.json 里标了 nav 的主题改挂在顶栏，这里只列剩下的。 */
 function topicBand(info) {
@@ -760,7 +760,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'AI 安全百科', item: SITE },
-        { '@type': 'ListItem', position: 2, name: '知识地图', item: SITE + '#topics' },
+        { '@type': 'ListItem', position: 2, name: '目录', item: SITE + '#topics' },
         { '@type': 'ListItem', position: 3, name: T.zh, item: url }
       ]
     }
@@ -808,7 +808,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217e">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217f">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -856,7 +856,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '</header>\n\n' +
 '<main class="page">\n\n' +
 '  <nav class="topic-crumb" aria-label="Breadcrumb">\n' +
-'    <a href="../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></b>\n' +
+'    <a href="../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></b>\n' +
 '  </nav>\n\n' +
 '  <header class="topic-hero" style="--topic-accent:' + (TOPIC_ACCENTS[T.key] || '#1c4e8a') + '">\n' +
 '    <div class="topic-hero-copy">\n' +
@@ -899,11 +899,11 @@ tocHtml + bookHtml +
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">行业标准、评测数据集、学者、期刊、会议与红队产品。</span><span class="i18n-en">Industry standards, evaluation datasets, scholars, journals, conferences and red-team products.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">标准与治理、评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Standards and governance, evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
 '    </div>\n' +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
-'      <a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>\n' +
+'      <a href="../#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a>\n' +
 '      <a href="../open-data.html"><span class="i18n-zh">开放数据集</span><span class="i18n-en">Open dataset</span></a>\n' +
 '      <a href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
 '    </nav>\n' +
@@ -911,6 +911,7 @@ tocHtml + bookHtml +
 '      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>\n' +
 '      <a class="footer-gh" href="https://github.com/' + GH_REPOS.site + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.site + '" hidden></span></a>\n' +
 '      <a class="footer-gh" href="https://github.com/' + GH_REPOS.data + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>AISecDB</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.data + '" hidden></span></a>\n' +
+'      <a class="footer-gh" href="https://github.com/We5ter/Scanners-Box" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>Scanners-Box</span><span class="gh-stars" data-gh-stars="We5ter/Scanners-Box" hidden></span></a>\n' +
 '    </div>\n' +
 '    <div class="footer-col">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
@@ -928,7 +929,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217e"></script>\n' +
+'<script src="../assets/page.js?v=20261217f"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -962,7 +963,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217e">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217f">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1025,11 +1026,11 @@ function bookShell(o) {
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">行业标准、评测数据集、学者、期刊、会议与红队产品。</span><span class="i18n-en">Industry standards, evaluation datasets, scholars, journals, conferences and red-team products.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">标准与治理、评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Standards and governance, evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
 '    </div>\n' +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
-'      <a href="' + P + '#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>\n' +
+'      <a href="' + P + '#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a>\n' +
 '      <a href="' + P + 'open-data.html"><span class="i18n-zh">开放数据集</span><span class="i18n-en">Open dataset</span></a>\n' +
 '      <a href="' + P + 'submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
 '    </nav>\n' +
@@ -1037,6 +1038,7 @@ function bookShell(o) {
 '      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>\n' +
 '      <a class="footer-gh" href="https://github.com/' + GH_REPOS.site + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.site + '" hidden></span></a>\n' +
 '      <a class="footer-gh" href="https://github.com/' + GH_REPOS.data + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>AISecDB</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.data + '" hidden></span></a>\n' +
+'      <a class="footer-gh" href="https://github.com/We5ter/Scanners-Box" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>Scanners-Box</span><span class="gh-stars" data-gh-stars="We5ter/Scanners-Box" hidden></span></a>\n' +
 '    </div>\n' +
 '    <div class="footer-col">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
@@ -1053,7 +1055,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217e"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217f"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1062,7 +1064,7 @@ function bookCrumb(T, ch) {
   const label = '<span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span>';
   const head = '  <nav class="topic-crumb" aria-label="Breadcrumb">\n' +
     '    <a href="../../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span>' +
-    '<a href="../../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span>';
+    '<a href="../../#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a><span class="crumb-sep" aria-hidden="true">/</span>';
   if (!ch) return head + '<b>' + label + '</b>\n  </nav>';
   return head + '<a href="./">' + label + '</a><span class="crumb-sep" aria-hidden="true">/</span>' +
     '<b><span class="i18n-zh">' + esc(ch.title_zh) + '</span><span class="i18n-en">' + esc(ch.title_en || ch.title_zh) + '</span></b>\n  </nav>';
@@ -1436,7 +1438,7 @@ function buildBookPages(D, TJ, info, idx, RZ, RE) {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'AI 安全百科', item: SITE },
-              { '@type': 'ListItem', position: 2, name: '知识地图', item: SITE + '#topics' },
+              { '@type': 'ListItem', position: 2, name: '目录', item: SITE + '#topics' },
               { '@type': 'ListItem', position: 3, name: T.zh, item: coverUrl }
             ]
           },
@@ -1518,7 +1520,7 @@ function buildBookPages(D, TJ, info, idx, RZ, RE) {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'AI 安全百科', item: SITE },
-                { '@type': 'ListItem', position: 2, name: '知识地图', item: SITE + '#topics' },
+                { '@type': 'ListItem', position: 2, name: '目录', item: SITE + '#topics' },
                 { '@type': 'ListItem', position: 3, name: T.zh, item: coverUrl },
                 { '@type': 'ListItem', position: 4, name: ch.title_zh, item: url }
               ]
@@ -1599,7 +1601,7 @@ function pruneTopicPages(keep) {
 }
 
 function main() {
-  /* AISecDB 快照 + 站点补充目录（标准/框架、AI 红队产品），合并后再预渲染。
+  /* AISecDB 快照 + 站点补充目录（标准/框架、AI 安全工具），合并后再预渲染。
      补充目录独立于 entries.js，pull-data.js 更新快照不会丢站点侧条目。 */
   const D = splitResources(mergeCatalog(loadData(), loadCatalog()));
   const render = require(path.join(ROOT, 'assets', 'render.js'));
@@ -1660,7 +1662,7 @@ function main() {
     JSON.stringify(buildLd(R.ALL), null, 2) +
     '\n</script>');
 
-  /* ── 知识地图与主题页 ── */
+  /* ── 目录与主题页 ── */
   const TJ = loadTopics();
   let info = [];
   if (TJ.topics.length) {
@@ -1708,12 +1710,12 @@ function main() {
     };
     const heroStats = [
       heroStat(out.shown, '收录条目', 'entries', true),
-      heroStat(heroStandards, '行业标准', 'industry standards'),
+      heroStat(heroStandards, '标准与治理', 'standards & governance'),
       heroStat(heroDatasets, '评测数据集', 'evaluation datasets'),
       heroStat(heroScholars, '学者', 'scholars'),
       heroStat(heroJournals, '期刊', 'journals'),
       heroStat(heroConferences, '会议', 'conferences'),
-      heroStat(heroProducts, '红队产品', 'products')
+      heroStat(heroProducts, 'AI 安全工具', 'AI security tools')
     ].join('\n');
     html = inject(html, 'HEROSTATS', heroStats, '          ');
     html = inject(html, 'HEROFOOT',

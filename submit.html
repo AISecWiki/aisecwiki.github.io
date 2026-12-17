@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>提交收录｜AI 安全百科</title>
-<meta name="description" content="推荐 AI 安全领域的行业标准、评测数据集、学者、期刊、会议、红队产品或其它条目。表单内容会预填进 GitHub issue，人工核对后收录。">
+<meta name="description" content="推荐 AI 安全领域的标准与治理、评测数据集、学者、期刊、会议、AI 安全工具或其它条目。表单内容会预填进 GitHub issue，人工核对后收录。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aisecwiki.github.io/submit.html">
 <meta property="og:site_name" content="AI 安全百科">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=20261217e">
+<link rel="stylesheet" href="assets/style.css?v=20261217f">
 <!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 assets/page.js。 -->
 <script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
 </head>
@@ -60,7 +60,7 @@
     <div class="submit-hero-copy">
       <p class="hero-kicker">SUBMIT</p>
       <h1 class="submit-title" data-zh="提交收录" data-en="Submit an entry">提交收录</h1>
-      <p class="submit-lede" data-zh="推荐 AI 安全领域的行业标准、评测数据集、学者、期刊、会议、红队产品或其它条目。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。" data-en="Recommend an industry standard, evaluation dataset, scholar, journal, conference, red-team product or other entry in AI security. Submitting takes you to a pre-filled GitHub issue — sign in and press Submit. Entries are reviewed before they go in.">推荐 AI 安全领域的行业标准、评测数据集、学者、期刊、会议、红队产品或其它条目。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。</p>
+      <p class="submit-lede" data-zh="推荐 AI 安全领域的标准与治理、评测数据集、学者、期刊、会议、AI 安全工具或其它条目。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。" data-en="Recommend a standard or governance framework, evaluation dataset, scholar, journal, conference, AI security tool or other entry in AI security. Submitting takes you to a pre-filled GitHub issue — sign in and press Submit. Entries are reviewed before they go in.">推荐 AI 安全领域的标准与治理、评测数据集、学者、期刊、会议、AI 安全工具或其它条目。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。</p>
     </div>
     <div class="topic-hero-art" aria-hidden="true">
       <svg viewBox="0 0 280 200" fill="none">
@@ -94,12 +94,12 @@
     <div class="form-row">
       <label class="form-label" for="f-kind" data-zh="类型" data-en="Kind">类型</label>
       <select class="form-input" id="f-kind" name="kind">
-        <option value="行业标准" data-zh="行业标准" data-en="Industry Standards">行业标准</option>
+        <option value="标准与治理" data-zh="标准与治理" data-en="Standards & Governance">标准与治理</option>
         <option value="评测数据集" data-zh="评测数据集" data-en="Evaluation Datasets">评测数据集</option>
         <option value="学者" data-zh="学者" data-en="Scholar">学者</option>
         <option value="期刊" data-zh="期刊" data-en="Journal">期刊</option>
         <option value="会议" data-zh="会议" data-en="Conference">会议</option>
-        <option value="红队产品" data-zh="红队产品" data-en="Red-team product">红队产品</option>
+        <option value="AI 安全工具" data-zh="AI 安全工具" data-en="AI security tool">AI 安全工具</option>
         <option value="其他" data-zh="其他" data-en="Other">其他</option>
       </select>
     </div>
@@ -145,7 +145,7 @@
   </div>
 </footer>
 
-<script src="assets/page.js?v=20261217e"></script>
+<script src="assets/page.js?v=20261217f"></script>
 <script>
 /* 表单不发送任何请求：把字段拼成预填好的 GitHub 新建 issue 链接。 */
 (function () {

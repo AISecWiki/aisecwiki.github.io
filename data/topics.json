@@ -46,12 +46,12 @@
     },
     {
       "key": "safety-datasets",
-      "zh": "安全数据集",
-      "en": "Safety datasets",
+      "zh": "评测数据集",
+      "en": "Evaluation datasets",
       "line_zh": "评测之前，先把数据看清楚",
       "line_en": "Before evals, know the data.",
-      "intro_zh": "训练对齐与评测之前，先把数据本身看清楚：行为分类、危害范围与出处。这一域收录安全数据集与配套的分类体系。",
-      "intro_en": "Before alignment training or evaluation, know the data itself — behaviour taxonomies, hazard scope and provenance. Safety datasets and the classification schemes that come with them.",
+      "intro_zh": "训练对齐与评测之前，先把数据本身看清楚：行为分类、危害范围与出处。这一域收录评测数据集、安全基准与配套的分类体系。",
+      "intro_en": "Before alignment training or evaluation, know the data itself — behaviour taxonomies, hazard scope and provenance. Evaluation datasets, safety benchmarks and the classification schemes that come with them.",
       "tags": [
         "数据集",
         "安全对齐",
@@ -122,14 +122,14 @@
     },
     {
       "key": "redteam-products",
-      "zh": "AI 红队产品",
-      "en": "AI red-team products",
-      "line_zh": "把红队做成持续运行的软件",
-      "line_en": "Red teaming as software that keeps running.",
-      "intro_zh": "AI 红队产品把攻击能力做成了可持续运行的软件：自主渗透、攻击模拟、评测与运行时防护各有侧重。这一域收录国内外厂商的官方产品页，卡片点开是产品定位与简介，外链直达官网。",
-      "intro_en": "AI red-team products turn offensive capability into software that runs continuously: autonomous pentesting, attack simulation, evaluation and runtime protection each have a different focus. This topic collects official product pages from vendors at home and abroad; open a card for its positioning and a short profile, with a link to the vendor site.",
+      "zh": "AI 安全工具",
+      "en": "AI security tools",
+      "line_zh": "把 AI 安全做成可持续运行的工具",
+      "line_en": "AI security, packaged as tools that keep running.",
+      "intro_zh": "AI 安全工具覆盖红队与评测、代码与漏洞发现、Agent 与 MCP 审计、运行时防护与供应链安全等方向：既有厂商的商用产品，也有可直接部署的开源项目。这一域按方向收录，卡片点开是工具定位与简介，外链直达官网或仓库。",
+      "intro_en": "AI security tools span red teaming and evaluation, code and vulnerability discovery, agent and MCP auditing, runtime protection and supply-chain security — both commercial products and open-source projects you can deploy directly. Entries are grouped by focus; open a card for its positioning and a short profile, with a link to the vendor site or repository.",
       "tags": [
-        "红队产品"
+        "AI 安全工具"
       ],
       "sections": [
         "redteam"

@@ -39,7 +39,7 @@
     '索引': 'Index', '漏洞': 'Vulnerabilities', '档案': 'Case files',
     '越狱': 'Jailbreak', '可信': 'Trustworthiness', 'CTF': 'CTF',
     '安全对齐': 'Safety alignment', '生物安全': 'Biosecurity',
-    '治理': 'Governance', '红队产品': 'Red-team product', 'AI 渗透': 'AI pentesting',
+    '治理': 'Governance', 'AI 安全工具': 'AI security tool', 'AI 渗透': 'AI pentesting',
     '自主渗透': 'Autonomous pentesting', '多智能体': 'Multi-agent',
     'AI 安全平台': 'AI security platform', '攻击模拟': 'Attack simulation',
     '运行时防护': 'Runtime protection', '模型评测': 'Model evaluation',
@@ -51,7 +51,11 @@
     '网络攻防': 'Cyber offense & defence', '后门': 'Backdoors',
     '系统安全': 'Systems security', 'AI 安全': 'AI security',
     '学者': 'Scholar', '期刊': 'Journal', '会议': 'Conference',
-    '顶会': 'Top conference', '学术': 'Academic', '工业': 'Industry', '研讨会': 'Workshop'
+    '顶会': 'Top conference', '学术': 'Academic', '工业': 'Industry', '研讨会': 'Workshop',
+    '代码安全': 'Code security', '供应链': 'Supply chain', '威胁情报': 'Threat intelligence',
+    '日志分析': 'Log analysis', '逆向工程': 'Reverse engineering', '沙箱': 'Sandbox',
+    '威胁分析': 'Threat analysis', '威胁建模': 'Threat modeling', '蜜罐': 'Honeypot',
+    '模糊测试': 'Fuzzing', '榜单': 'Leaderboard', '技术报告': 'Technical report'
   };
 
   function create(D, getState) {
@@ -173,7 +177,7 @@
           name: nm,
           sub: vend(e),
           url: e.url,
-          kicker: t('AI 红队产品', 'AI red-team product'),
+          kicker: t('AI 安全工具', 'AI security tool'),
           tags: (e.tags || []).map(tagLabel),
           intro: isEn() ? (e.intro_en || e.intro || desc(e)) : (e.intro || e.intro_en || desc(e)),
           linkLabel: t('访问官方网站', 'Visit official site')
@@ -289,7 +293,7 @@
           ? '<h2 class="block-head"><span>' + esc(isEn() ? s.en : s.zh) + '</span>' +
             '<span class="block-n">' + list.length + '</span></h2>'
           : '';
-        /* 板块内再分组（如红队产品的商用 / 开源）：每组一个小标题，
+        /* 板块内再分组（如 AI 安全工具的商用 / 开源）：每组一个小标题，
            卡片与排序逻辑不变，产品卡的弹窗入口也保持原样。 */
         var body = '<div class="grid">' + list.map(function (e) { return card(e, opts); }).join('') + '</div>';
         if (s.groups && s.groups.length) {

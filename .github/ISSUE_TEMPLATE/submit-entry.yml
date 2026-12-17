@@ -1,5 +1,5 @@
 name: 提交收录
-description: 推荐一个 AI 安全领域的行业标准、评测数据集、学者、期刊、会议、红队产品或其它条目
+description: 推荐一个 AI 安全领域的标准与治理、评测数据集、学者、期刊、会议、AI 安全工具或其它条目
 title: "[收录] "
 body:
   - type: markdown
@@ -27,12 +27,12 @@ body:
     attributes:
       label: 类型
       options:
-        - 行业标准
+        - 标准与治理
         - 评测数据集
         - 学者
         - 期刊
         - 会议
-        - 红队产品
+        - AI 安全工具
         - 其他
     validations:
       required: true

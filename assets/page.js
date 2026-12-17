@@ -26,7 +26,7 @@
 
   var TITLE_ZH = document.title;
   var TITLE_EN = (document.body && document.body.getAttribute('data-title-en')) ||
-    'AI Security Wiki｜Industry Standards, Evaluation Datasets, Scholars, Journals, Conferences & Red-team Products';
+    'AI Security Wiki｜Standards & Governance, Evaluation Datasets, Scholars, Journals, Conferences & AI Security Tools';
 
   /* img 由这里逐个候选往下试。不用内联 onerror，是为了不往 HTML 里塞 JS。 */
   function mountLogos() {
@@ -169,7 +169,7 @@
   }
 
   /* ── 窄屏导航菜单 ─────────────────────────────────────────
-     980px 以下顶栏只留图标，文字链接（知识地图 / 开放数据集 /
+     980px 以下顶栏只留图标，文字链接（目录 / 开放数据集 /
      主题入口）收进这张面板；点击外部、Esc 或选中链接后关闭。 */
   var navMenu = document.getElementById('nav-menu');
   var navMore = document.getElementById('nav-more');
@@ -256,7 +256,7 @@
     });
   }
 
-  /* ── 知识地图抽屉（窄屏） ──────────────────────────────────
+  /* ── 目录抽屉（窄屏） ──────────────────────────────────
      同一份 aside 在桌面端是 sticky 侧栏，<768px 时变成 off-canvas 抽屉：
      开合按钮、遮罩、ESC、焦点回落、滚动锁定都在这里；不复制 DOM。 */
   var wikiSide = document.getElementById('topics');
@@ -325,7 +325,7 @@
   if (wikiClose) wikiClose.addEventListener('click', function () { setDrawer(false); });
   if (wikiBackdrop) wikiBackdrop.addEventListener('click', function () { setDrawer(false); });
 
-  /* 顶栏 / 页脚的「知识地图」在窄屏不再跳到被藏起来的 aside，而是直接开抽屉 */
+  /* 顶栏 / 页脚的「目录」在窄屏不再跳到被藏起来的 aside，而是直接开抽屉 */
   document.querySelectorAll('a[href="#topics"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (!isDrawerMode()) return;

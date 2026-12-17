@@ -1,5 +1,5 @@
 # AI 安全百科
 
-行业标准、评测数据集、学者、期刊、会议与红队产品
+标准与治理、评测数据集、学者、期刊、会议与 AI 安全工具
 
-Industry Standards, Evaluation Datasets, Scholars, Journals, Conferences & Red-team Products
+Standards & Governance, Evaluation Datasets, Scholars, Journals, Conferences & AI Security Tools

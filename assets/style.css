@@ -279,7 +279,7 @@ button, select, input { font: inherit; color: inherit; }
 }
 .nav-link svg { opacity: .8; }
 .nav-link:hover { color: var(--mast-hover-ink); background: var(--mast-hover-bg); text-decoration: none; }
-/* 顶栏里的主题入口：用一枚小圆点与「知识地图 / 开放数据集」区分 */
+/* 顶栏里的主题入口：用一枚小圆点与「目录 / 开放数据集」区分 */
 .nav-link-topic::before {
   content: '';
   width: 4px;
@@ -962,7 +962,7 @@ button, select, input { font: inherit; color: inherit; }
 
 .content { margin-top: 2.6rem; scroll-margin-top: calc(var(--mast-h) + 16px); }
 
-/* ── 首页两栏：左侧知识地图 + 右侧收录目录 ─────────────────
+/* ── 首页两栏：左侧目录 + 右侧收录目录 ─────────────────
    桌面端侧栏 sticky，随页面滚动保持在视口内；<768px 时同一块
    aside 变成 off-canvas 抽屉，DOM 不复制。 */
 .wiki-layout {
@@ -1299,7 +1299,7 @@ body.is-locked { overflow: hidden; }
   font-size: .8125rem;
 }
 
-/* 板块内分组（如红队产品的商用 / 开源）：比板块标题轻一级，仍带板块色 */
+/* 板块内分组（如AI 安全工具的商用 / 开源）：比板块标题轻一级，仍带板块色 */
 .group + .group { margin-top: 1.4rem; }
 .group-head {
   display: flex;
@@ -1577,7 +1577,7 @@ body.is-locked { overflow: hidden; }
 }
 .footer .to-top:hover { border-color: var(--footer-accent); color: var(--footer-accent); text-decoration: none; }
 
-/* ── 知识地图（首页的问题域索引） ──────────────────────────
+/* ── 目录（首页的问题域索引） ──────────────────────────
    每个问题域一张发丝线卡片，视觉层级低于下方收录卡片 ——
    它是目录的目录，不能抢。 */
 .topics { margin: 2.6rem 0 .4rem; scroll-margin-top: calc(var(--mast-h) + 16px); }
