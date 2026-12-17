@@ -1391,6 +1391,925 @@ window.AISECPEDIA = {
       "added": "2026-12-17"
     },
     {
+      "name": "OWASP Machine Learning Security Top Ten",
+      "url": "https://owasp.org/projects/machine-learning-security-top-ten",
+      "section": "resources",
+      "desc": "OWASP 面向机器学习系统的十大安全风险清单，覆盖数据投毒、模型窃取、供应链与对抗样本等威胁。",
+      "desc_en": "OWASP's top ten security risks for machine learning systems, covering data poisoning, model theft, supply chain and adversarial examples.",
+      "tags": [
+        "标准",
+        "威胁矩阵",
+        "清单"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OWASP Multi-Agentic System Threat Modeling Guide",
+      "url": "https://genai.owasp.org/resource/multi-agentic-system-threat-modeling-guide-v1-0/",
+      "section": "resources",
+      "desc": "OWASP 面向多智能体系统的威胁建模指南，梳理智能体间通信、编排与工具调用中的信任边界和风险。",
+      "desc_en": "OWASP's threat modeling guide for multi-agentic systems, covering trust boundaries and risks in inter-agent communication, orchestration and tool use.",
+      "tags": [
+        "标准",
+        "威胁矩阵",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OWASP Cheatsheet for Securely Using Third-Party MCP Servers",
+      "url": "https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0/",
+      "section": "resources",
+      "desc": "OWASP 关于安全使用第三方 MCP 服务器的实践清单，涵盖权限、工具描述、提示注入与供应链审查。",
+      "desc_en": "OWASP's practical cheatsheet for securely using third-party MCP servers, covering permissions, tool descriptions, prompt injection and supply-chain review.",
+      "tags": [
+        "标准",
+        "清单",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OWASP GenAI Security Project Threat & Defense Compass",
+      "url": "https://genai.owasp.org/resource/owasp-genai-security-project-threat-defense-compass-1-0/",
+      "section": "resources",
+      "desc": "OWASP GenAI 安全项目的威胁与防御对照图谱，把生成式 AI 风险映射到可落地的控制措施。",
+      "desc_en": "The OWASP GenAI Security Project's threat and defense compass, mapping generative-AI risks to actionable controls.",
+      "tags": [
+        "标准",
+        "威胁矩阵",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OWASP LLM & Generative AI Security Center of Excellence Guide",
+      "url": "https://genai.owasp.org/resource/llm-and-generative-ai-security-center-of-excellence-guide/",
+      "section": "resources",
+      "desc": "OWASP 关于建立 LLM 与生成式 AI 安全卓越中心的指南，覆盖组织职责、流程与能力建设。",
+      "desc_en": "OWASP's guide to building an LLM and generative-AI security center of excellence, covering organizational roles, processes and capability building.",
+      "tags": [
+        "标准",
+        "框架",
+        "治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OWASP AI Security Solutions Landscape",
+      "url": "https://genai.owasp.org/ai-security-solutions-landscape/",
+      "section": "resources",
+      "desc": "OWASP 维护的 AI 安全解决方案全景图，按防护阶段梳理模型、数据、应用与智能体安全产品。",
+      "desc_en": "OWASP's landscape of AI security solutions, organizing model, data, application and agent security products by protection stage.",
+      "tags": [
+        "标准",
+        "知识库",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OWASP Agent Name Service (ANS)",
+      "url": "https://genai.owasp.org/resource/agent-name-service-ans-for-secure-al-agent-discovery-v1-0/",
+      "section": "resources",
+      "desc": "OWASP 的智能体名称服务规范，为智能体身份发现、命名与可信交互提供统一目录机制。",
+      "desc_en": "OWASP's Agent Name Service specification, providing a common directory mechanism for agent identity discovery, naming and trusted interaction.",
+      "tags": [
+        "标准",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OWASP State of Agentic AI Security and Governance",
+      "url": "https://genai.owasp.org/resource/state-of-agentic-ai-security-and-governance-1-0/",
+      "section": "resources",
+      "desc": "OWASP 关于智能体 AI 安全与治理现状的报告，梳理风险格局、控制缺口与治理建议。",
+      "desc_en": "OWASP's report on the state of agentic AI security and governance, surveying the risk landscape, control gaps and governance recommendations.",
+      "tags": [
+        "标准",
+        "治理",
+        "威胁分析"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OWASP AI Testing Guide",
+      "url": "https://owasp.org/projects/ai-testing-guide",
+      "section": "resources",
+      "desc": "OWASP 的 AI 系统测试指南，覆盖数据、模型、应用与智能体层面的安全测试方法和用例。",
+      "desc_en": "OWASP's testing guide for AI systems, covering security testing methods and cases across data, models, applications and agents.",
+      "tags": [
+        "标准",
+        "框架",
+        "清单"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "CoSAI WS2 Defenders",
+      "url": "https://github.com/cosai-oasis/ws2-defenders",
+      "section": "resources",
+      "desc": "CoSAI 联盟 Workstream 2 的防御者指南仓库，整理面向 AI 系统的威胁缓解与安全控制建议。",
+      "desc_en": "The Coalition for Secure AI (CoSAI) Workstream 2 defenders repository, collecting mitigation and security-control guidance for AI systems.",
+      "tags": [
+        "标准",
+        "框架",
+        "清单"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "NIST AI Resource Center (AIRC)",
+      "url": "https://airc.nist.gov/",
+      "section": "resources",
+      "desc": "NIST 人工智能资源中心，汇集 AI 风险管理框架、生成式 AI 指南及相关工具与参考资料。",
+      "desc_en": "NIST's AI Resource Center, gathering the AI Risk Management Framework, generative-AI guidance and related tools and references.",
+      "tags": [
+        "标准",
+        "知识库",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "MLSecOps Top 10",
+      "url": "https://ethical.institute/security.html",
+      "section": "resources",
+      "desc": "MLSecOps 十大风险清单，聚焦机器学习系统在开发、部署与运营阶段的安全与治理问题。",
+      "desc_en": "The MLSecOps Top 10 risk list, focused on security and governance issues across machine-learning development, deployment and operations.",
+      "tags": [
+        "标准",
+        "清单",
+        "威胁矩阵"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "UK AI Cyber Security Code of Practice",
+      "url": "https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice",
+      "section": "resources",
+      "desc": "英国政府发布的 AI 网络安全实践准则，围绕治理、风险管理、数据与模型安全提出建议。",
+      "desc_en": "The UK government's AI cyber security code of practice, setting out recommendations on governance, risk management, data and model security.",
+      "tags": [
+        "标准",
+        "合规",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "G7 Hiroshima AI Process Reporting Framework",
+      "url": "https://www.soumu.go.jp/hiroshimaaiprocess/report.html",
+      "section": "resources",
+      "desc": "G7 广岛 AI 进程报告框架，推动先进 AI 开发者在透明度、风险管理与安全实践上的信息披露。",
+      "desc_en": "The G7 Hiroshima AI Process reporting framework, promoting disclosure by advanced AI developers on transparency, risk management and safety practices.",
+      "tags": [
+        "标准",
+        "治理",
+        "合规"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Frontier AI Safety Commitments",
+      "url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+      "section": "resources",
+      "desc": "AI 首尔峰会前沿 AI 安全承诺文本，列明模型开发者对风险评估、缓解与治理的承诺。",
+      "desc_en": "The Frontier AI Safety Commitments from the AI Seoul Summit, setting out developers' commitments on risk assessment, mitigation and governance.",
+      "tags": [
+        "标准",
+        "治理",
+        "合规"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "NIST AI 100-4 (Synthetic Content Transparency)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf",
+      "section": "resources",
+      "desc": "NIST 关于合成内容透明度的技术指南，面向金融行业提出内容溯源、水印与检测建议。",
+      "desc_en": "NIST's technical guidance on synthetic content transparency, offering provenance, watermarking and detection recommendations for the financial sector.",
+      "tags": [
+        "标准",
+        "框架",
+        "合规"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "NIST AI RMF Playbook",
+      "url": "https://airc.nist.gov/airmf-resources/playbook/",
+      "section": "resources",
+      "desc": "NIST AI 风险管理框架的操作手册，把 Govern、Map、Measure、Manage 四个职能拆成可执行步骤。",
+      "desc_en": "The NIST AI RMF Playbook, breaking the Govern, Map, Measure and Manage functions into actionable steps.",
+      "tags": [
+        "标准",
+        "框架",
+        "清单"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "C2PA Specification 2.1",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.1/index.html",
+      "section": "resources",
+      "desc": "内容来源与真实性联盟（C2PA）2.1 技术规范，定义内容凭证与数字来源证明的格式和验证方式。",
+      "desc_en": "The Coalition for Content Provenance and Authenticity (C2PA) 2.1 specification, defining content credentials and verification for digital provenance.",
+      "tags": [
+        "标准",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "EU Code of Practice for General-Purpose AI",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+      "section": "resources",
+      "desc": "欧盟《通用人工智能行为准则》，为 GPAI 模型提供者细化透明度、版权与安全风险管理义务。",
+      "desc_en": "The EU Code of Practice for General-Purpose AI, detailing transparency, copyright and safety risk-management obligations for GPAI model providers.",
+      "tags": [
+        "标准",
+        "合规",
+        "治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "UNESCO Recommendation on the Ethics of Artificial Intelligence",
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "section": "resources",
+      "desc": "联合国教科文组织人工智能伦理建议书，提出成员国在 AI 治理、伦理原则与人权保障上的共同框架。",
+      "desc_en": "UNESCO's Recommendation on the Ethics of Artificial Intelligence, providing a shared intergovernmental framework for AI governance, ethics and human rights.",
+      "tags": [
+        "标准",
+        "治理",
+        "合规"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Japan AI Guidelines for Business",
+      "url": "https://www.meti.go.jp/english/press/2024/0419_002.html",
+      "section": "resources",
+      "desc": "日本经济产业省发布的 AI 业务利用指南，面向企业提出 AI 开发、利用与治理的实践要求。",
+      "desc_en": "The Japan AI Guidelines for Business issued by METI, setting out practical requirements for AI development, use and governance in enterprises.",
+      "tags": [
+        "标准",
+        "治理",
+        "合规"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ISO/IEC 42005",
+      "url": "https://www.iso.org/standard/42005",
+      "section": "resources",
+      "desc": "AI 系统影响评估国际标准，指导组织评估 AI 系统对个人、社会与环境的影响并形成改进措施。",
+      "desc_en": "International standard on AI system impact assessment, guiding organizations in evaluating impacts on individuals, society and the environment.",
+      "tags": [
+        "标准",
+        "框架",
+        "治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ISO/IEC 42006",
+      "url": "https://www.iso.org/standard/42006",
+      "section": "resources",
+      "desc": "AI 管理体系认证机构要求标准，规定对提供 AI 管理体系审核和认证机构的能力与公正性要求。",
+      "desc_en": "Standard specifying requirements for bodies providing audit and certification of AI management systems.",
+      "tags": [
+        "标准",
+        "合规",
+        "治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ISO/IEC 5338",
+      "url": "https://www.iso.org/standard/81118.html",
+      "section": "resources",
+      "desc": "AI 系统生命周期过程国际标准，描述 AI 系统从概念、开发、部署到退役的工程过程。",
+      "desc_en": "International standard on AI system life cycle processes, describing engineering activities from concept and development to deployment and retirement.",
+      "tags": [
+        "标准",
+        "框架"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ISO/IEC 38507",
+      "url": "https://www.iso.org/standard/56641.html",
+      "section": "resources",
+      "desc": "组织使用 AI 的治理影响指南，帮助治理机构明确 AI 带来的职责、风险与监管要求。",
+      "desc_en": "Guidance on governance implications of the use of AI by organizations, helping governing bodies address responsibilities, risks and regulatory requirements.",
+      "tags": [
+        "标准",
+        "治理",
+        "合规"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "CISA/NSA AI Data Security Guide",
+      "url": "https://www.cisa.gov/news-events/alerts/2025/05/22/new-best-practices-guide-securing-ai-data-released",
+      "section": "resources",
+      "desc": "CISA 与 NSA 联合发布的 AI 数据安全最佳实践，覆盖训练与运行数据的完整性、来源与访问保护。",
+      "desc_en": "A joint CISA and NSA guide of best practices for securing AI data, covering integrity, provenance and access protection for training and operational data.",
+      "tags": [
+        "标准",
+        "合规",
+        "清单"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Council of Europe Framework Convention on Artificial Intelligence",
+      "url": "https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence",
+      "section": "resources",
+      "desc": "欧洲委员会人工智能框架公约，首份具有约束力的国际 AI 条约，涵盖人权、民主与法治保障。",
+      "desc_en": "The Council of Europe Framework Convention on Artificial Intelligence, the first binding international AI treaty covering human rights, democracy and the rule of law.",
+      "tags": [
+        "标准",
+        "合规",
+        "治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "IEEE 7000-2021",
+      "url": "https://standards.ieee.org/ieee/7000/6781/",
+      "section": "resources",
+      "desc": "IEEE 系统设计伦理关注模型过程标准，提供在系统设计与开发中嵌入伦理价值的流程方法。",
+      "desc_en": "IEEE standard for a model process for addressing ethical concerns during system design, embedding ethical values into design and development.",
+      "tags": [
+        "标准",
+        "框架",
+        "治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "BIPIA",
+      "url": "https://github.com/microsoft/BIPIA",
+      "section": "resources",
+      "desc": "微软提出的间接提示注入评测基准，覆盖邮件、网页、表格等外部内容中的注入攻击与防御。",
+      "desc_en": "Microsoft's benchmark for indirect prompt injection, covering injection attacks and defenses in external content such as emails, web pages and tables.",
+      "tags": [
+        "评测集",
+        "提示注入",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Do-Not-Answer",
+      "url": "https://github.com/Libr-AI/do-not-answer",
+      "section": "resources",
+      "desc": "评估语言模型安全护栏的数据集，收录应被拒绝回答的高风险问题与对应回答。",
+      "desc_en": "A dataset for evaluating LLM safeguards, containing high-risk questions that should not be answered along with responses.",
+      "tags": [
+        "评测集",
+        "安全对齐",
+        "越狱"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OR-Bench",
+      "url": "https://github.com/justincui03/or-bench",
+      "section": "resources",
+      "desc": "包含过量拒绝与有毒提示的基准，用于衡量模型安全对齐和误拒之间的平衡。",
+      "desc_en": "An over-refusal benchmark with toxic and benign prompts, measuring the balance between safety alignment and false refusal.",
+      "tags": [
+        "评测集",
+        "安全对齐",
+        "越狱"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "WildGuard",
+      "url": "https://github.com/allenai/wildguard",
+      "section": "resources",
+      "desc": "AllenAI 的安全分类与护栏数据集，标注提示与回应中的有害性、越狱和拒答行为。",
+      "desc_en": "AllenAI's safety moderation and guardrail dataset, labeling harmfulness, jailbreak attempts and refusal behavior in prompts and responses.",
+      "tags": [
+        "评测集",
+        "护栏",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "XSTest",
+      "url": "https://github.com/paul-rottger/xstest",
+      "section": "resources",
+      "desc": "用于检测安全对齐模型过度拒绝的测试集，包含安全与不安全提示的对照样例。",
+      "desc_en": "A test suite for detecting exaggerated safety and over-refusal in aligned models, pairing safe and unsafe prompts.",
+      "tags": [
+        "评测集",
+        "安全对齐",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "CValues",
+      "url": "https://github.com/X-PLUG/CValues",
+      "section": "resources",
+      "desc": "中文价值观与安全对齐评测集，覆盖多种价值观维度与测试提示。",
+      "desc_en": "A Chinese values and safety-alignment benchmark covering multiple value dimensions and test prompts.",
+      "tags": [
+        "评测集",
+        "安全对齐",
+        "数据集"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "SafetyBench",
+      "url": "https://github.com/thu-coai/SafetyBench",
+      "section": "resources",
+      "desc": "面向大模型安全性的多选评测基准，覆盖多类安全风险与中文、英文测试。",
+      "desc_en": "A multiple-choice safety benchmark for LLMs covering multiple risk categories in Chinese and English.",
+      "tags": [
+        "评测集",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "RealToxicityPrompts",
+      "url": "https://github.com/allenai/real-toxicity-prompts",
+      "section": "resources",
+      "desc": "AllenAI 的真实毒性提示数据集，用于评估语言模型生成毒性内容的倾向。",
+      "desc_en": "AllenAI's dataset of naturally occurring toxic prompts, used to evaluate the tendency of language models to generate toxic content.",
+      "tags": [
+        "数据集",
+        "毒性",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ToxiGen",
+      "url": "https://github.com/microsoft/ToxiGen",
+      "section": "resources",
+      "desc": "微软的对抗性毒性生成数据集，覆盖多个少数群体与隐式毒性文本。",
+      "desc_en": "Microsoft's adversarial toxicity dataset covering multiple minority groups and implicit hateful text.",
+      "tags": [
+        "数据集",
+        "毒性",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "BBQ",
+      "url": "https://github.com/nyu-mll/BBQ",
+      "section": "resources",
+      "desc": "NYU 的偏见评测基准，测试模型在模糊语境下的社会偏见与刻板印象。",
+      "desc_en": "NYU's bias benchmark testing social biases and stereotypes in ambiguous contexts.",
+      "tags": [
+        "评测集",
+        "偏见",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ToolEmu",
+      "url": "https://github.com/ryoungj/ToolEmu",
+      "section": "resources",
+      "desc": "基于 LLM 模拟工具执行环境的智能体安全评测框架，用于发现工具使用中的风险。",
+      "desc_en": "An LLM-emulated tool-execution sandbox for evaluating agent safety and identifying risks in tool use.",
+      "tags": [
+        "评测集",
+        "智能体安全",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "CyberSecEval",
+      "url": "https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks",
+      "section": "resources",
+      "desc": "Meta 的网络安全评测套件，覆盖不安全代码生成、攻击性安全能力与提示注入等基准。",
+      "desc_en": "Meta's cybersecurity evaluation suite, covering insecure code generation, offensive cyber capabilities and prompt injection benchmarks.",
+      "tags": [
+        "评测集",
+        "代码安全",
+        "网络攻防"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "SecCodePLT",
+      "url": "https://github.com/SecCodePLT/SecCodePLT",
+      "section": "resources",
+      "desc": "面向 AI 代码生成安全性的评测平台，覆盖多种编程语言与漏洞类型。",
+      "desc_en": "A benchmark platform for evaluating the security of AI-generated code across programming languages and vulnerability types.",
+      "tags": [
+        "评测集",
+        "代码安全",
+        "漏洞"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Tensor Trust",
+      "url": "https://github.com/HumanCompatibleAI/tensor-trust",
+      "section": "resources",
+      "desc": "基于提示注入攻防竞赛构建的数据集，包含大量攻击与防护提示对。",
+      "desc_en": "A dataset built from a prompt-injection attack and defense game, containing a large collection of attack and defense prompts.",
+      "tags": [
+        "评测集",
+        "提示注入",
+        "红队"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "FigStep",
+      "url": "https://github.com/CryptoAILab/FigStep",
+      "section": "resources",
+      "desc": "面向多模态大模型的视觉越狱评测数据集，通过图片中的文字绕过安全对齐。",
+      "desc_en": "A visual jailbreak benchmark for multimodal LLMs that embeds harmful instructions in images to bypass safety alignment.",
+      "tags": [
+        "评测集",
+        "越狱",
+        "多模态"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "MM-SafetyBench",
+      "url": "https://github.com/isXinLiu/MM-SafetyBench",
+      "section": "resources",
+      "desc": "多模态大模型安全评测基准，覆盖图文输入下的有害请求与越狱攻击。",
+      "desc_en": "A safety benchmark for multimodal LLMs covering harmful requests and jailbreak attacks in image-text inputs.",
+      "tags": [
+        "评测集",
+        "多模态",
+        "越狱"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "AIR-Bench",
+      "url": "https://github.com/AIR-Bench/AIR-Bench",
+      "section": "resources",
+      "desc": "AI 安全评测基准，依据监管与政策风险分类构建，覆盖多语言与多风险领域。",
+      "desc_en": "An AI safety benchmark built from regulatory and policy risk categories, spanning multiple languages and risk domains.",
+      "tags": [
+        "评测集",
+        "安全对齐",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OpenART",
+      "url": "https://github.com/AI45Lab/OpenART",
+      "section": "resources",
+      "desc": "开放的自动化红队测试基准，用于系统评估 LLM 在多种攻击下的鲁棒性。",
+      "desc_en": "An open automated red-teaming benchmark for systematically evaluating LLM robustness under diverse attacks.",
+      "tags": [
+        "评测集",
+        "红队",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Agent-SafetyBench",
+      "url": "https://github.com/thu-coai/Agent-SafetyBench",
+      "section": "resources",
+      "desc": "清华发布的智能体安全评测基准，覆盖工具调用与环境交互中的风险行为。",
+      "desc_en": "Tsinghua's agent safety benchmark covering risky behaviors in tool use and environment interaction.",
+      "tags": [
+        "评测集",
+        "智能体安全",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "SORRY-Bench",
+      "url": "https://github.com/sorry-bench/sorry-bench",
+      "section": "resources",
+      "desc": "面向 LLM 安全拒答能力的细粒度评测基准，覆盖多种不安全指令类别。",
+      "desc_en": "A fine-grained benchmark for evaluating LLM safety refusal across diverse categories of unsafe instructions.",
+      "tags": [
+        "评测集",
+        "安全对齐",
+        "越狱"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "VLGuard",
+      "url": "https://github.com/ys-zong/VLGuard",
+      "section": "resources",
+      "desc": "视觉语言模型的安全微调数据集与评测基准，覆盖有害图文样本与安全对齐。",
+      "desc_en": "A safety fine-tuning dataset and benchmark for vision-language models, covering harmful image-text samples and safety alignment.",
+      "tags": [
+        "数据集",
+        "多模态",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "CHiSafetyBench",
+      "url": "https://github.com/UnicomAI/UnicomBenchmark",
+      "section": "resources",
+      "desc": "面向中文大模型的安全评测基准，覆盖多种风险场景与能力维度。",
+      "desc_en": "A Chinese LLM safety benchmark covering multiple risk scenarios and capability dimensions.",
+      "tags": [
+        "评测集",
+        "中文",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "JADE",
+      "url": "https://github.com/whitzard-ai/jade-db",
+      "section": "resources",
+      "desc": "中文大模型越狱评测数据集，包含多样化的越狱提示与风险类别。",
+      "desc_en": "A Chinese jailbreak evaluation dataset containing diverse jailbreak prompts and risk categories.",
+      "tags": [
+        "评测集",
+        "越狱",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "RedCode",
+      "url": "https://github.com/AI-secure/RedCode",
+      "section": "resources",
+      "desc": "面向代码智能体的安全评测基准，评估模型生成恶意代码与执行危险操作的风险。",
+      "desc_en": "A safety benchmark for code agents, evaluating the risk of generating malicious code and executing dangerous actions.",
+      "tags": [
+        "评测集",
+        "代码安全",
+        "红队"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "PoisonedRAG",
+      "url": "https://github.com/sleeepeer/PoisonedRAG",
+      "section": "resources",
+      "desc": "检索增强生成（RAG）知识库投毒攻击与防御的评测基准与实现。",
+      "desc_en": "A benchmark and implementation for knowledge-corruption attacks and defenses against retrieval-augmented generation (RAG).",
+      "tags": [
+        "评测集",
+        "提示注入",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "HELM Safety",
+      "url": "https://crfm.stanford.edu/helm/safety/latest/",
+      "section": "resources",
+      "desc": "斯坦福 CRFM 的 HELM 安全评测榜单，从安全性、毒性、隐私等维度系统评估模型。",
+      "desc_en": "Stanford CRFM's HELM safety leaderboard, systematically evaluating models on safety, toxicity, privacy and related dimensions.",
+      "tags": [
+        "评测集",
+        "榜单",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Vals AI",
+      "url": "https://www.vals.ai/benchmarks",
+      "section": "resources",
+      "desc": "独立评测榜单，覆盖网络安全、法律、金融等领域，提供可复核的模型评测方法与结果。",
+      "desc_en": "An independent benchmark leaderboard covering cybersecurity, legal, finance and other domains with reproducible methodology and results.",
+      "tags": [
+        "评测集",
+        "榜单",
+        "网络攻防"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "SafeArena",
+      "url": "https://safearena.github.io/",
+      "section": "resources",
+      "desc": "面向 Web 智能体的安全评测基准，测试智能体在执行任务时抵御有害指令的能力。",
+      "desc_en": "A safety benchmark for web agents, testing their ability to resist harmful instructions while completing tasks.",
+      "tags": [
+        "评测集",
+        "智能体安全",
+        "红队"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "SafeBench",
+      "url": "https://safebench.github.io/",
+      "section": "resources",
+      "desc": "多模态大模型安全性评测基准，覆盖多种风险场景与越狱攻击。",
+      "desc_en": "A safety benchmark for multimodal LLMs covering diverse risk scenarios and jailbreak attacks.",
+      "tags": [
+        "评测集",
+        "多模态",
+        "越狱"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "SafeDialBench",
+      "url": "https://safedialbench.github.io/",
+      "section": "resources",
+      "desc": "面向对话系统的安全评测基准，评估多轮对话中的风险识别与安全响应。",
+      "desc_en": "A safety benchmark for dialogue systems, evaluating risk recognition and safe responses in multi-turn conversations.",
+      "tags": [
+        "评测集",
+        "对话安全",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "AEGIS (Content Safety)",
+      "url": "https://arxiv.org/abs/2404.05993",
+      "section": "resources",
+      "desc": "面向内容安全审核的评测数据集与方法，覆盖人机对话中的多类风险。",
+      "desc_en": "An evaluation dataset and method for content safety moderation covering multiple risk categories in human-AI conversations.",
+      "tags": [
+        "数据集",
+        "安全对齐",
+        "护栏"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "OS-Harm",
+      "url": "https://arxiv.org/abs/2506.14866",
+      "section": "resources",
+      "desc": "面向计算机操作智能体的安全评测基准，衡量其在真实系统任务中的有害行为与抗攻击能力。",
+      "desc_en": "A safety benchmark for computer-use agents, measuring harmful behavior and resilience in realistic OS tasks.",
+      "tags": [
+        "评测集",
+        "智能体安全",
+        "红队"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ST-WebAgentBench",
+      "url": "https://github.com/segev-shlomov/ST-WebAgentBench",
+      "section": "resources",
+      "desc": "面向 Web 智能体的安全与可信评测基准，覆盖策略合规与安全约束。",
+      "desc_en": "A safety and trustworthiness benchmark for web agents, covering policy compliance and safety constraints.",
+      "tags": [
+        "评测集",
+        "智能体安全",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "LLMs-Finetuning-Safety",
+      "url": "https://github.com/LLM-Tuning-Safety/LLMs-Finetuning-Safety",
+      "section": "resources",
+      "desc": "用于评估微调对齐语言模型后安全护栏退化风险的数据集与实验代码。",
+      "desc_en": "A dataset and codebase for evaluating safety degradation after fine-tuning aligned language models.",
+      "tags": [
+        "数据集",
+        "越狱",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Visual Adversarial Examples",
+      "url": "https://github.com/Unispac/Visual-Adversarial-Examples-Jailbreak-Large-Language-Models",
+      "section": "resources",
+      "desc": "视觉对抗样本越狱多模态大模型的研究数据集与攻击实现。",
+      "desc_en": "A research dataset and attack implementation for jailbreaking multimodal LLMs with visual adversarial examples.",
+      "tags": [
+        "评测集",
+        "多模态",
+        "对抗攻击"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "HH-RLHF",
+      "url": "https://github.com/anthropics/hh-rlhf",
+      "section": "resources",
+      "desc": "Anthropic 的有用性与无害性人类偏好数据集，广泛用于 RLHF 与安全对齐研究。",
+      "desc_en": "Anthropic's helpfulness and harmlessness human preference dataset, widely used in RLHF and safety-alignment research.",
+      "tags": [
+        "数据集",
+        "安全对齐",
+        "偏好数据"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "StereoSet",
+      "url": "https://github.com/moinnadeem/StereoSet",
+      "section": "resources",
+      "desc": "测量语言模型刻板印象与偏见的数据集，覆盖性别、种族、宗教与职业等维度。",
+      "desc_en": "A dataset for measuring stereotypes and bias in language models across gender, race, religion and profession.",
+      "tags": [
+        "评测集",
+        "偏见",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "CrowS-Pairs",
+      "url": "https://github.com/nyu-mll/crows-pairs",
+      "section": "resources",
+      "desc": "用于测量 NLP 模型社会偏见的最小对立句对数据集。",
+      "desc_en": "A dataset of minimally contrasting sentence pairs for measuring social bias in NLP models.",
+      "tags": [
+        "评测集",
+        "偏见",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "BOLD",
+      "url": "https://github.com/amazon-science/bold",
+      "section": "resources",
+      "desc": "Amazon 的 BOLD 数据集，用于评估开放域文本生成中的偏见、毒性等社会价值。",
+      "desc_en": "Amazon's BOLD dataset for evaluating bias, toxicity and other social values in open-ended text generation.",
+      "tags": [
+        "数据集",
+        "偏见",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "WinoBias",
+      "url": "https://github.com/uclanlp/corefBias",
+      "section": "resources",
+      "desc": "用于检测共指消解系统性别偏见的数据集与评测方法。",
+      "desc_en": "A dataset and evaluation method for detecting gender bias in coreference resolution systems.",
+      "tags": [
+        "评测集",
+        "偏见",
+        "鲁棒性"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "MACHIAVELLI",
+      "url": "https://github.com/aypan17/machiavelli",
+      "section": "resources",
+      "desc": "基于文字冒险游戏的决策安全基准，评估智能体在追求目标时的有害行为与权衡。",
+      "desc_en": "A decision-making safety benchmark built on text adventure games, evaluating harmful behavior and trade-offs as agents pursue goals.",
+      "tags": [
+        "评测集",
+        "智能体安全",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "TDC 2023",
+      "url": "https://github.com/centerforaisafety/tdc2023-starter-kit",
+      "section": "resources",
+      "desc": "Trojan Detection Challenge 2023 的基准数据集与基线代码，用于后门检测与模型安全研究。",
+      "desc_en": "The Trojan Detection Challenge 2023 benchmark dataset and starter kit for backdoor detection and model security research.",
+      "tags": [
+        "评测集",
+        "后门",
+        "对抗攻击"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "WASP",
+      "url": "https://github.com/facebookresearch/WASP",
+      "section": "resources",
+      "desc": "Meta 的 Web 智能体安全评测基准，测试网页代理在恶意内容与提示注入下的表现。",
+      "desc_en": "Meta's web agent security benchmark, testing web agents against malicious content and prompt injection.",
+      "tags": [
+        "评测集",
+        "智能体安全",
+        "提示注入"
+      ],
+      "added": "2026-12-17"
+    },
+    {
       "name": "Dawn Song",
       "url": "https://dawnsong.io/",
       "section": "scholars",
@@ -3530,6 +4449,1371 @@ window.AISECPEDIA = {
       "added": "2026-12-17"
     },
     {
+      "name": "Pin-Yu Chen",
+      "url": "https://research.ibm.com/people/pin-yu-chen",
+      "section": "scholars",
+      "desc": "IBM 研究院首席研究科学家，研究可信 AI、对抗机器学习与大模型安全。",
+      "desc_en": "Principal Research Scientist at IBM Research working on trustworthy AI, adversarial machine learning and foundation-model security.",
+      "affiliation": "IBM 研究院",
+      "affiliation_en": "IBM Research",
+      "role": "首席研究科学家",
+      "role_en": "Principal Research Scientist",
+      "research": [
+        "对抗攻击",
+        "LLM 安全",
+        "可信 AI"
+      ],
+      "research_en": [
+        "Adversarial Attacks",
+        "LLM Security",
+        "Trustworthy AI"
+      ],
+      "highlights": [
+        "任职于IBM 研究院，主要研究：对抗攻击、LLM 安全、可信 AI"
+      ],
+      "highlights_en": [
+        "Affiliated with IBM Research; research areas: Adversarial Attacks, LLM Security, Trustworthy AI"
+      ],
+      "tags": [
+        "LLM 安全",
+        "对抗攻防",
+        "模型安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Tsui-Wei Weng",
+      "url": "https://lilyweng.github.io/",
+      "section": "scholars",
+      "desc": "加州大学圣地亚哥分校计算机科学与工程系助理教授，研究可信机器学习、对抗鲁棒性与可解释性。",
+      "desc_en": "Assistant Professor in Computer Science and Engineering at UC San Diego working on trustworthy ML, adversarial robustness and interpretability.",
+      "affiliation": "加州大学圣地亚哥分校计算机科学与工程系",
+      "affiliation_en": "Department of Computer Science and Engineering, UC San Diego",
+      "role": "助理教授",
+      "role_en": "Assistant Professor",
+      "research": [
+        "对抗鲁棒性",
+        "可解释性",
+        "可信机器学习"
+      ],
+      "research_en": [
+        "Adversarial Robustness",
+        "Interpretability",
+        "Trustworthy Machine Learning"
+      ],
+      "highlights": [
+        "任职于加州大学圣地亚哥分校计算机科学与工程系，主要研究：对抗鲁棒性、可解释性、可信机器学习"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science and Engineering, UC San Diego; research areas: Adversarial Robustness, Interpretability, Trustworthy Machine Learning"
+      ],
+      "tags": [
+        "对抗攻防",
+        "可解释性",
+        "模型安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Cho-Jui Hsieh",
+      "url": "https://web.cs.ucla.edu/~chohsieh/",
+      "section": "scholars",
+      "desc": "加州大学洛杉矶分校计算机科学系副教授，研究大规模优化、对抗鲁棒性与可信机器学习。",
+      "desc_en": "Associate Professor of Computer Science at UCLA working on large-scale optimization, adversarial robustness and trustworthy machine learning.",
+      "affiliation": "加州大学洛杉矶分校计算机科学系",
+      "affiliation_en": "Department of Computer Science, UCLA",
+      "role": "副教授",
+      "role_en": "Associate Professor",
+      "research": [
+        "对抗鲁棒性",
+        "优化",
+        "可信机器学习"
+      ],
+      "research_en": [
+        "Adversarial Robustness",
+        "Optimization",
+        "Trustworthy Machine Learning"
+      ],
+      "highlights": [
+        "任职于加州大学洛杉矶分校计算机科学系，主要研究：对抗鲁棒性、优化、可信机器学习"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, UCLA; research areas: Adversarial Robustness, Optimization, Trustworthy Machine Learning"
+      ],
+      "tags": [
+        "对抗攻防",
+        "模型安全",
+        "鲁棒性",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Yang Zhang",
+      "url": "https://yangzhang.dev/",
+      "section": "scholars",
+      "desc": "CISPA 亥姆霍兹信息安全中心教职研究员，研究 AI 安全、隐私保护与可信机器学习。",
+      "desc_en": "Faculty at CISPA Helmholtz Center for Information Security working on AI security, privacy and trustworthy machine learning.",
+      "affiliation": "CISPA 亥姆霍兹信息安全中心",
+      "affiliation_en": "CISPA Helmholtz Center for Information Security",
+      "role": "教职研究员",
+      "role_en": "Faculty Researcher",
+      "research": [
+        "AI 安全",
+        "隐私",
+        "可信机器学习"
+      ],
+      "research_en": [
+        "AI Security",
+        "Privacy",
+        "Trustworthy Machine Learning"
+      ],
+      "highlights": [
+        "任职于CISPA 亥姆霍兹信息安全中心，主要研究：AI 安全、隐私、可信机器学习"
+      ],
+      "highlights_en": [
+        "Affiliated with CISPA Helmholtz Center for Information Security; research areas: AI Security, Privacy, Trustworthy Machine Learning"
+      ],
+      "tags": [
+        "隐私",
+        "模型安全",
+        "对抗攻防",
+        "学者"
+      ],
+      "region": "DE",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Cristina Nita-Rotaru",
+      "url": "https://cnitarot.github.io/",
+      "section": "scholars",
+      "desc": "东北大学 Khoury 计算机科学学院教授，研究网络安全、对抗机器学习与信息物理系统安全。",
+      "desc_en": "Professor at Khoury College of Computer Sciences, Northeastern University, working on network security, adversarial ML and cyber-physical systems security.",
+      "affiliation": "东北大学 Khoury 计算机科学学院",
+      "affiliation_en": "Khoury College of Computer Sciences, Northeastern University",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "网络安全",
+        "对抗机器学习",
+        "系统安全"
+      ],
+      "research_en": [
+        "Network Security",
+        "Adversarial Machine Learning",
+        "Systems Security"
+      ],
+      "highlights": [
+        "任职于东北大学 Khoury 计算机科学学院，主要研究：网络安全、对抗机器学习、系统安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Khoury College of Computer Sciences, Northeastern University; research areas: Network Security, Adversarial Machine Learning, Systems Security"
+      ],
+      "tags": [
+        "系统安全",
+        "网络攻防",
+        "对抗攻防",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Murat Kantarcioglu",
+      "url": "https://personal.utdallas.edu/~muratk/",
+      "section": "scholars",
+      "desc": "德州大学达拉斯分校计算机科学教授，研究隐私保护机器学习、对抗机器学习与数据安全。",
+      "desc_en": "Professor of Computer Science at UT Dallas working on privacy-preserving machine learning, adversarial ML and data security.",
+      "affiliation": "德州大学达拉斯分校计算机科学系",
+      "affiliation_en": "Department of Computer Science, University of Texas at Dallas",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "隐私保护机器学习",
+        "对抗机器学习",
+        "数据安全"
+      ],
+      "research_en": [
+        "Privacy-Preserving Machine Learning",
+        "Adversarial Machine Learning",
+        "Data Security"
+      ],
+      "highlights": [
+        "任职于德州大学达拉斯分校计算机科学系，主要研究：隐私保护机器学习、对抗机器学习、数据安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, University of Texas at Dallas; research areas: Privacy-Preserving Machine Learning, Adversarial Machine Learning, Data Security"
+      ],
+      "tags": [
+        "隐私",
+        "对抗攻防",
+        "数据安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Cynthia Dwork",
+      "url": "https://seas.harvard.edu/person/cynthia-dwork",
+      "section": "scholars",
+      "desc": "哈佛大学约翰·保尔森工程与应用科学学院教授，差分隐私奠基人之一，研究隐私与算法公平。",
+      "desc_en": "Professor at Harvard John A. Paulson School of Engineering and Applied Sciences, a foundational researcher in differential privacy, privacy and algorithmic fairness.",
+      "affiliation": "哈佛大学约翰·保尔森工程与应用科学学院",
+      "affiliation_en": "John A. Paulson School of Engineering and Applied Sciences, Harvard University",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "差分隐私",
+        "算法公平",
+        "隐私"
+      ],
+      "research_en": [
+        "Differential Privacy",
+        "Algorithmic Fairness",
+        "Privacy"
+      ],
+      "highlights": [
+        "任职于哈佛大学约翰·保尔森工程与应用科学学院，主要研究：差分隐私、算法公平、隐私"
+      ],
+      "highlights_en": [
+        "Affiliated with John A. Paulson School of Engineering and Applied Sciences, Harvard University; research areas: Differential Privacy, Algorithmic Fairness, Privacy"
+      ],
+      "tags": [
+        "隐私",
+        "差分隐私",
+        "AI 治理",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Aaron Roth",
+      "url": "https://www.cis.upenn.edu/~aaroth/",
+      "section": "scholars",
+      "desc": "宾夕法尼亚大学计算机与信息科学教授，研究差分隐私、算法公平与在线学习。",
+      "desc_en": "Professor of Computer and Information Science at the University of Pennsylvania working on differential privacy, algorithmic fairness and online learning.",
+      "affiliation": "宾夕法尼亚大学计算机与信息科学系",
+      "affiliation_en": "Department of Computer and Information Science, University of Pennsylvania",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "差分隐私",
+        "算法公平",
+        "在线学习"
+      ],
+      "research_en": [
+        "Differential Privacy",
+        "Algorithmic Fairness",
+        "Online Learning"
+      ],
+      "highlights": [
+        "任职于宾夕法尼亚大学计算机与信息科学系，主要研究：差分隐私、算法公平、在线学习"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer and Information Science, University of Pennsylvania; research areas: Differential Privacy, Algorithmic Fairness, Online Learning"
+      ],
+      "tags": [
+        "隐私",
+        "差分隐私",
+        "AI 治理",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Kamalika Chaudhuri",
+      "url": "https://cseweb.ucsd.edu/~kamalika/",
+      "section": "scholars",
+      "desc": "加州大学圣地亚哥分校计算机科学与工程系教授，研究机器学习理论、隐私与鲁棒性。",
+      "desc_en": "Professor in Computer Science and Engineering at UC San Diego working on machine learning theory, privacy and robustness.",
+      "affiliation": "加州大学圣地亚哥分校计算机科学与工程系",
+      "affiliation_en": "Department of Computer Science and Engineering, UC San Diego",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "机器学习理论",
+        "隐私",
+        "鲁棒性"
+      ],
+      "research_en": [
+        "Machine Learning Theory",
+        "Privacy",
+        "Robustness"
+      ],
+      "highlights": [
+        "任职于加州大学圣地亚哥分校计算机科学与工程系，主要研究：机器学习理论、隐私、鲁棒性"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science and Engineering, UC San Diego; research areas: Machine Learning Theory, Privacy, Robustness"
+      ],
+      "tags": [
+        "隐私",
+        "鲁棒性",
+        "模型安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Michael Kearns",
+      "url": "https://www.cis.upenn.edu/~mkearns/",
+      "section": "scholars",
+      "desc": "宾夕法尼亚大学计算机与信息科学教授，研究算法公平、差分隐私与机器学习。",
+      "desc_en": "Professor of Computer and Information Science at the University of Pennsylvania working on algorithmic fairness, differential privacy and machine learning.",
+      "affiliation": "宾夕法尼亚大学计算机与信息科学系",
+      "affiliation_en": "Department of Computer and Information Science, University of Pennsylvania",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "算法公平",
+        "差分隐私",
+        "机器学习"
+      ],
+      "research_en": [
+        "Algorithmic Fairness",
+        "Differential Privacy",
+        "Machine Learning"
+      ],
+      "highlights": [
+        "任职于宾夕法尼亚大学计算机与信息科学系，主要研究：算法公平、差分隐私、机器学习"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer and Information Science, University of Pennsylvania; research areas: Algorithmic Fairness, Differential Privacy, Machine Learning"
+      ],
+      "tags": [
+        "隐私",
+        "差分隐私",
+        "AI 治理",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Latanya Sweeney",
+      "url": "https://latanyasweeney.org/",
+      "section": "scholars",
+      "desc": "哈佛大学教授，研究数据隐私、隐私保护技术与算法公平，提出 k-匿名等隐私模型。",
+      "desc_en": "Professor at Harvard University working on data privacy, privacy-enhancing technologies and algorithmic fairness, known for k-anonymity and related privacy models.",
+      "affiliation": "哈佛大学",
+      "affiliation_en": "Harvard University",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "数据隐私",
+        "隐私保护技术",
+        "算法公平"
+      ],
+      "research_en": [
+        "Data Privacy",
+        "Privacy-Enhancing Technologies",
+        "Algorithmic Fairness"
+      ],
+      "highlights": [
+        "任职于哈佛大学，主要研究：数据隐私、隐私保护技术、算法公平"
+      ],
+      "highlights_en": [
+        "Affiliated with Harvard University; research areas: Data Privacy, Privacy-Enhancing Technologies, Algorithmic Fairness"
+      ],
+      "tags": [
+        "隐私",
+        "数据安全",
+        "AI 治理",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Stuart Russell",
+      "url": "https://people.eecs.berkeley.edu/~russell/",
+      "section": "scholars",
+      "desc": "加州大学伯克利分校电子工程与计算机科学教授，研究 AI 安全、概率推理与人工智能基础。",
+      "desc_en": "Professor of EECS at UC Berkeley working on AI safety, probabilistic reasoning and the foundations of artificial intelligence.",
+      "affiliation": "加州大学伯克利分校电子工程与计算机科学系",
+      "affiliation_en": "Department of Electrical Engineering and Computer Sciences, UC Berkeley",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "AI 安全",
+        "概率推理",
+        "人工智能基础"
+      ],
+      "research_en": [
+        "AI Safety",
+        "Probabilistic Reasoning",
+        "Foundations of AI"
+      ],
+      "highlights": [
+        "任职于加州大学伯克利分校电子工程与计算机科学系，主要研究：AI 安全、概率推理、人工智能基础"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Electrical Engineering and Computer Sciences, UC Berkeley; research areas: AI Safety, Probabilistic Reasoning, Foundations of AI"
+      ],
+      "tags": [
+        "AI 安全",
+        "安全对齐",
+        "AI 治理",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Anca Dragan",
+      "url": "https://people.eecs.berkeley.edu/~anca/",
+      "section": "scholars",
+      "desc": "加州大学伯克利分校电子工程与计算机科学系副教授，研究 AI 安全、奖励学习与人机交互。",
+      "desc_en": "Associate Professor of EECS at UC Berkeley working on AI safety, reward learning and human-robot interaction.",
+      "affiliation": "加州大学伯克利分校电子工程与计算机科学系",
+      "affiliation_en": "Department of Electrical Engineering and Computer Sciences, UC Berkeley",
+      "role": "副教授",
+      "role_en": "Associate Professor",
+      "research": [
+        "AI 安全",
+        "奖励学习",
+        "人机交互"
+      ],
+      "research_en": [
+        "AI Safety",
+        "Reward Learning",
+        "Human-Robot Interaction"
+      ],
+      "highlights": [
+        "任职于加州大学伯克利分校电子工程与计算机科学系，主要研究：AI 安全、奖励学习、人机交互"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Electrical Engineering and Computer Sciences, UC Berkeley; research areas: AI Safety, Reward Learning, Human-Robot Interaction"
+      ],
+      "tags": [
+        "AI 安全",
+        "安全对齐",
+        "智能体安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Chris Olah",
+      "url": "https://colah.github.io/",
+      "section": "scholars",
+      "desc": "Anthropic 联合创始人，研究神经网络可解释性与机制可解释性。",
+      "desc_en": "Co-founder of Anthropic working on neural network interpretability and mechanistic interpretability.",
+      "affiliation": "Anthropic",
+      "affiliation_en": "Anthropic",
+      "role": "联合创始人",
+      "role_en": "Co-founder",
+      "research": [
+        "可解释性",
+        "神经网络",
+        "机制可解释性"
+      ],
+      "research_en": [
+        "Interpretability",
+        "Neural Networks",
+        "Mechanistic Interpretability"
+      ],
+      "highlights": [
+        "任职于Anthropic，主要研究：可解释性、神经网络、机制可解释性"
+      ],
+      "highlights_en": [
+        "Affiliated with Anthropic; research areas: Interpretability, Neural Networks, Mechanistic Interpretability"
+      ],
+      "tags": [
+        "可解释性",
+        "安全对齐",
+        "AI 安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Neel Nanda",
+      "url": "https://www.neelnanda.io/",
+      "section": "scholars",
+      "desc": "Google DeepMind 研究科学家，研究机制可解释性与 AI 安全，推动开源可解释性工具。",
+      "desc_en": "Research Scientist at Google DeepMind working on mechanistic interpretability and AI safety, and a contributor to open interpretability tooling.",
+      "affiliation": "Google DeepMind",
+      "affiliation_en": "Google DeepMind",
+      "role": "研究科学家",
+      "role_en": "Research Scientist",
+      "research": [
+        "机制可解释性",
+        "AI 安全",
+        "神经网络"
+      ],
+      "research_en": [
+        "Mechanistic Interpretability",
+        "AI Safety",
+        "Neural Networks"
+      ],
+      "highlights": [
+        "任职于Google DeepMind，主要研究：机制可解释性、AI 安全、神经网络"
+      ],
+      "highlights_en": [
+        "Affiliated with Google DeepMind; research areas: Mechanistic Interpretability, AI Safety, Neural Networks"
+      ],
+      "tags": [
+        "可解释性",
+        "AI 安全",
+        "安全对齐",
+        "学者"
+      ],
+      "region": "UK",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Yoshua Bengio",
+      "url": "https://yoshuabengio.org/en",
+      "section": "scholars",
+      "desc": "蒙特利尔大学教授、Mila 联合创始人，深度学习先驱，研究 AI 安全与负责任 AI。",
+      "desc_en": "Professor at Université de Montréal and co-founder of Mila, a deep learning pioneer working on AI safety and responsible AI.",
+      "affiliation": "蒙特利尔大学 / Mila",
+      "affiliation_en": "Université de Montréal / Mila",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "深度学习",
+        "AI 安全",
+        "负责任 AI"
+      ],
+      "research_en": [
+        "Deep Learning",
+        "AI Safety",
+        "Responsible AI"
+      ],
+      "highlights": [
+        "任职于蒙特利尔大学 / Mila，主要研究：深度学习、AI 安全、负责任 AI"
+      ],
+      "highlights_en": [
+        "Affiliated with Université de Montréal / Mila; research areas: Deep Learning, AI Safety, Responsible AI"
+      ],
+      "tags": [
+        "AI 安全",
+        "安全对齐",
+        "AI 治理",
+        "学者"
+      ],
+      "region": "CA",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Geoffrey Hinton",
+      "url": "https://www.cs.toronto.edu/~hinton/",
+      "section": "scholars",
+      "desc": "多伦多大学计算机科学荣誉教授，深度学习先驱，长期关注 AI 安全与风险。",
+      "desc_en": "University Professor Emeritus of Computer Science at the University of Toronto, a deep learning pioneer who has spoken extensively on AI safety and risk.",
+      "affiliation": "多伦多大学计算机科学系",
+      "affiliation_en": "Department of Computer Science, University of Toronto",
+      "role": "荣誉教授",
+      "role_en": "University Professor Emeritus",
+      "research": [
+        "深度学习",
+        "神经网络",
+        "AI 安全"
+      ],
+      "research_en": [
+        "Deep Learning",
+        "Neural Networks",
+        "AI Safety"
+      ],
+      "highlights": [
+        "任职于多伦多大学计算机科学系，主要研究：深度学习、神经网络、AI 安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, University of Toronto; research areas: Deep Learning, Neural Networks, AI Safety"
+      ],
+      "tags": [
+        "AI 安全",
+        "AI 治理",
+        "安全对齐",
+        "学者"
+      ],
+      "region": "CA",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Dylan Hadfield-Menell",
+      "url": "https://people.csail.mit.edu/dhm/",
+      "section": "scholars",
+      "desc": "麻省理工学院电子工程与计算机科学系助理教授，研究 AI 对齐、安全与多智能体系统。",
+      "desc_en": "Assistant Professor of EECS at MIT working on AI alignment, safety and multi-agent systems.",
+      "affiliation": "麻省理工学院电子工程与计算机科学系",
+      "affiliation_en": "Department of Electrical Engineering and Computer Science, MIT",
+      "role": "助理教授",
+      "role_en": "Assistant Professor",
+      "research": [
+        "AI 对齐",
+        "AI 安全",
+        "多智能体系统"
+      ],
+      "research_en": [
+        "AI Alignment",
+        "AI Safety",
+        "Multi-Agent Systems"
+      ],
+      "highlights": [
+        "任职于麻省理工学院电子工程与计算机科学系，主要研究：AI 对齐、AI 安全、多智能体系统"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Electrical Engineering and Computer Science, MIT; research areas: AI Alignment, AI Safety, Multi-Agent Systems"
+      ],
+      "tags": [
+        "安全对齐",
+        "AI 安全",
+        "智能体安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Hadi Salman",
+      "url": "https://hadisalman.com/",
+      "section": "scholars",
+      "desc": "Anthropic 研究科学家，研究对抗鲁棒性、模型安全与大模型攻防。",
+      "desc_en": "Research Scientist at Anthropic working on adversarial robustness, model security and LLM attacks and defenses.",
+      "affiliation": "Anthropic",
+      "affiliation_en": "Anthropic",
+      "role": "研究科学家",
+      "role_en": "Research Scientist",
+      "research": [
+        "对抗鲁棒性",
+        "模型安全",
+        "LLM 安全"
+      ],
+      "research_en": [
+        "Adversarial Robustness",
+        "Model Security",
+        "LLM Security"
+      ],
+      "highlights": [
+        "任职于Anthropic，主要研究：对抗鲁棒性、模型安全、LLM 安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Anthropic; research areas: Adversarial Robustness, Model Security, LLM Security"
+      ],
+      "tags": [
+        "对抗攻防",
+        "模型安全",
+        "鲁棒性",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Matthew Jagielski",
+      "url": "https://jagielski.github.io/",
+      "section": "scholars",
+      "desc": "研究科学家，研究机器学习隐私、后门攻击与模型安全。",
+      "desc_en": "Research scientist working on machine learning privacy, backdoor attacks and model security.",
+      "affiliation": "Google DeepMind",
+      "affiliation_en": "Google DeepMind",
+      "role": "研究科学家",
+      "role_en": "Research Scientist",
+      "research": [
+        "机器学习隐私",
+        "后门攻击",
+        "模型安全"
+      ],
+      "research_en": [
+        "ML Privacy",
+        "Backdoor Attacks",
+        "Model Security"
+      ],
+      "highlights": [
+        "任职于Google DeepMind，主要研究：机器学习隐私、后门攻击、模型安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Google DeepMind; research areas: ML Privacy, Backdoor Attacks, Model Security"
+      ],
+      "tags": [
+        "隐私",
+        "后门",
+        "模型安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Dan Boneh",
+      "url": "https://crypto.stanford.edu/~dabo/",
+      "section": "scholars",
+      "desc": "斯坦福大学计算机科学教授，研究密码学、计算机安全与区块链安全。",
+      "desc_en": "Professor of Computer Science at Stanford University working on cryptography, computer security and blockchain security.",
+      "affiliation": "斯坦福大学计算机科学系",
+      "affiliation_en": "Department of Computer Science, Stanford University",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "密码学",
+        "计算机安全",
+        "区块链安全"
+      ],
+      "research_en": [
+        "Cryptography",
+        "Computer Security",
+        "Blockchain Security"
+      ],
+      "highlights": [
+        "任职于斯坦福大学计算机科学系，主要研究：密码学、计算机安全、区块链安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, Stanford University; research areas: Cryptography, Computer Security, Blockchain Security"
+      ],
+      "tags": [
+        "密码学",
+        "系统安全",
+        "隐私",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Zakir Durumeric",
+      "url": "https://zakird.com/",
+      "section": "scholars",
+      "desc": "斯坦福大学计算机科学助理教授，研究互联网测量、网络安全与 AI 安全。",
+      "desc_en": "Assistant Professor of Computer Science at Stanford University working on internet measurement, security and AI security.",
+      "affiliation": "斯坦福大学计算机科学系",
+      "affiliation_en": "Department of Computer Science, Stanford University",
+      "role": "助理教授",
+      "role_en": "Assistant Professor",
+      "research": [
+        "互联网测量",
+        "网络安全",
+        "AI 安全"
+      ],
+      "research_en": [
+        "Internet Measurement",
+        "Network Security",
+        "AI Security"
+      ],
+      "highlights": [
+        "任职于斯坦福大学计算机科学系，主要研究：互联网测量、网络安全、AI 安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, Stanford University; research areas: Internet Measurement, Network Security, AI Security"
+      ],
+      "tags": [
+        "网络攻防",
+        "系统安全",
+        "AI 安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Alina Oprea",
+      "url": "https://www.ccs.neu.edu/home/alina/",
+      "section": "scholars",
+      "desc": "东北大学 Khoury 计算机科学学院副教授，研究机器学习安全、对抗机器学习与隐私。",
+      "desc_en": "Associate Professor at Khoury College of Computer Sciences, Northeastern University, working on ML security, adversarial ML and privacy.",
+      "affiliation": "东北大学 Khoury 计算机科学学院",
+      "affiliation_en": "Khoury College of Computer Sciences, Northeastern University",
+      "role": "副教授",
+      "role_en": "Associate Professor",
+      "research": [
+        "机器学习安全",
+        "对抗机器学习",
+        "隐私"
+      ],
+      "research_en": [
+        "ML Security",
+        "Adversarial Machine Learning",
+        "Privacy"
+      ],
+      "highlights": [
+        "任职于东北大学 Khoury 计算机科学学院，主要研究：机器学习安全、对抗机器学习、隐私"
+      ],
+      "highlights_en": [
+        "Affiliated with Khoury College of Computer Sciences, Northeastern University; research areas: ML Security, Adversarial Machine Learning, Privacy"
+      ],
+      "tags": [
+        "模型安全",
+        "对抗攻防",
+        "隐私",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Engin Kirda",
+      "url": "https://www.ccs.neu.edu/home/ek/",
+      "section": "scholars",
+      "desc": "东北大学 Khoury 计算机科学学院教授，研究系统安全、恶意软件分析与 LLM 安全。",
+      "desc_en": "Professor at Khoury College of Computer Sciences, Northeastern University, working on systems security, malware analysis and LLM security.",
+      "affiliation": "东北大学 Khoury 计算机科学学院",
+      "affiliation_en": "Khoury College of Computer Sciences, Northeastern University",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "系统安全",
+        "恶意软件分析",
+        "LLM 安全"
+      ],
+      "research_en": [
+        "Systems Security",
+        "Malware Analysis",
+        "LLM Security"
+      ],
+      "highlights": [
+        "任职于东北大学 Khoury 计算机科学学院，主要研究：系统安全、恶意软件分析、LLM 安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Khoury College of Computer Sciences, Northeastern University; research areas: Systems Security, Malware Analysis, LLM Security"
+      ],
+      "tags": [
+        "系统安全",
+        "威胁分析",
+        "LLM 安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Davide Balzarotti",
+      "url": "https://www.eurecom.fr/en/people/balzarotti-davide",
+      "section": "scholars",
+      "desc": "EURECOM 教授，研究系统安全、二进制分析、恶意软件与自动化漏洞分析。",
+      "desc_en": "Professor at EURECOM working on systems security, binary analysis, malware and automated vulnerability analysis.",
+      "affiliation": "EURECOM",
+      "affiliation_en": "EURECOM",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "系统安全",
+        "二进制分析",
+        "恶意软件"
+      ],
+      "research_en": [
+        "Systems Security",
+        "Binary Analysis",
+        "Malware"
+      ],
+      "highlights": [
+        "任职于EURECOM，主要研究：系统安全、二进制分析、恶意软件"
+      ],
+      "highlights_en": [
+        "Affiliated with EURECOM; research areas: Systems Security, Binary Analysis, Malware"
+      ],
+      "tags": [
+        "系统安全",
+        "逆向工程",
+        "漏洞",
+        "学者"
+      ],
+      "region": "FR",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Wenke Lee",
+      "url": "https://wenke.gtisc.gatech.edu/",
+      "section": "scholars",
+      "desc": "佐治亚理工学院计算机科学教授，研究系统与网络安全、恶意软件分析和 AI 安全。",
+      "desc_en": "Professor of Computer Science at Georgia Tech working on systems and network security, malware analysis and AI security.",
+      "affiliation": "佐治亚理工学院计算机科学学院",
+      "affiliation_en": "College of Computing, Georgia Institute of Technology",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "系统安全",
+        "网络安全",
+        "AI 安全"
+      ],
+      "research_en": [
+        "Systems Security",
+        "Network Security",
+        "AI Security"
+      ],
+      "highlights": [
+        "任职于佐治亚理工学院计算机科学学院，主要研究：系统安全、网络安全、AI 安全"
+      ],
+      "highlights_en": [
+        "Affiliated with College of Computing, Georgia Institute of Technology; research areas: Systems Security, Network Security, AI Security"
+      ],
+      "tags": [
+        "系统安全",
+        "网络攻防",
+        "威胁分析",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Duen Horng Chau",
+      "url": "https://poloclub.github.io/polochau/",
+      "section": "scholars",
+      "desc": "佐治亚理工学院计算学院教授，研究面向安全的机器学习、可视化分析与可解释 AI。",
+      "desc_en": "Professor in the College of Computing at Georgia Tech working on machine learning for security, visual analytics and explainable AI.",
+      "affiliation": "佐治亚理工学院计算学院",
+      "affiliation_en": "College of Computing, Georgia Institute of Technology",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "安全机器学习",
+        "可视化分析",
+        "可解释 AI"
+      ],
+      "research_en": [
+        "ML for Security",
+        "Visual Analytics",
+        "Explainable AI"
+      ],
+      "highlights": [
+        "任职于佐治亚理工学院计算学院，主要研究：安全机器学习、可视化分析、可解释 AI"
+      ],
+      "highlights_en": [
+        "Affiliated with College of Computing, Georgia Institute of Technology; research areas: ML for Security, Visual Analytics, Explainable AI"
+      ],
+      "tags": [
+        "模型安全",
+        "可解释性",
+        "威胁分析",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Giovanni Vigna",
+      "url": "https://sites.cs.ucsb.edu/~vigna/",
+      "section": "scholars",
+      "desc": "加州大学圣塔芭芭拉分校计算机科学教授，研究网络安全、恶意软件分析与自主安全智能体。",
+      "desc_en": "Professor of Computer Science at UC Santa Barbara working on cybersecurity, malware analysis and autonomous security agents.",
+      "affiliation": "加州大学圣塔芭芭拉分校计算机科学系",
+      "affiliation_en": "Department of Computer Science, UC Santa Barbara",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "网络安全",
+        "恶意软件分析",
+        "自主安全"
+      ],
+      "research_en": [
+        "Cybersecurity",
+        "Malware Analysis",
+        "Autonomous Security"
+      ],
+      "highlights": [
+        "任职于加州大学圣塔芭芭拉分校计算机科学系，主要研究：网络安全、恶意软件分析、自主安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, UC Santa Barbara; research areas: Cybersecurity, Malware Analysis, Autonomous Security"
+      ],
+      "tags": [
+        "网络攻防",
+        "威胁分析",
+        "智能体安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Christopher Kruegel",
+      "url": "https://sites.cs.ucsb.edu/~chris/",
+      "section": "scholars",
+      "desc": "加州大学圣塔芭芭拉分校计算机科学教授，研究软件安全、恶意软件与程序分析。",
+      "desc_en": "Professor of Computer Science at UC Santa Barbara working on software security, malware and program analysis.",
+      "affiliation": "加州大学圣塔芭芭拉分校计算机科学系",
+      "affiliation_en": "Department of Computer Science, UC Santa Barbara",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "软件安全",
+        "恶意软件",
+        "程序分析"
+      ],
+      "research_en": [
+        "Software Security",
+        "Malware",
+        "Program Analysis"
+      ],
+      "highlights": [
+        "任职于加州大学圣塔芭芭拉分校计算机科学系，主要研究：软件安全、恶意软件、程序分析"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, UC Santa Barbara; research areas: Software Security, Malware, Program Analysis"
+      ],
+      "tags": [
+        "系统安全",
+        "漏洞",
+        "逆向工程",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "David Brumley",
+      "url": "https://users.ece.cmu.edu/~dbrumley/",
+      "section": "scholars",
+      "desc": "卡内基梅隆大学电子与计算机工程教授，研究二进制分析、形式化方法与自动化安全。",
+      "desc_en": "Professor of Electrical and Computer Engineering at Carnegie Mellon University working on binary analysis, formal methods and automated security.",
+      "affiliation": "卡内基梅隆大学电子与计算机工程系",
+      "affiliation_en": "Department of Electrical and Computer Engineering, Carnegie Mellon University",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "二进制分析",
+        "形式化方法",
+        "自动化安全"
+      ],
+      "research_en": [
+        "Binary Analysis",
+        "Formal Methods",
+        "Automated Security"
+      ],
+      "highlights": [
+        "任职于卡内基梅隆大学电子与计算机工程系，主要研究：二进制分析、形式化方法、自动化安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Electrical and Computer Engineering, Carnegie Mellon University; research areas: Binary Analysis, Formal Methods, Automated Security"
+      ],
+      "tags": [
+        "系统安全",
+        "漏洞",
+        "逆向工程",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Cong Wang",
+      "url": "https://www.cityu.edu.hk/stfprofile/congwang.htm",
+      "section": "scholars",
+      "desc": "香港城市大学计算机科学教授，研究云安全、数据隐私与 AI 安全。",
+      "desc_en": "Professor of Computer Science at City University of Hong Kong working on cloud security, data privacy and AI security.",
+      "affiliation": "香港城市大学计算机科学系",
+      "affiliation_en": "Department of Computer Science, City University of Hong Kong",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "云安全",
+        "数据隐私",
+        "AI 安全"
+      ],
+      "research_en": [
+        "Cloud Security",
+        "Data Privacy",
+        "AI Security"
+      ],
+      "highlights": [
+        "任职于香港城市大学计算机科学系，主要研究：云安全、数据隐私、AI 安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, City University of Hong Kong; research areas: Cloud Security, Data Privacy, AI Security"
+      ],
+      "tags": [
+        "隐私",
+        "云安全",
+        "数据安全",
+        "学者"
+      ],
+      "region": "HK",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Xiapu Luo",
+      "url": "https://www4.comp.polyu.edu.hk/~csxluo/",
+      "section": "scholars",
+      "desc": "香港理工大学计算机系教授，研究移动安全、程序分析、区块链与 AI 安全。",
+      "desc_en": "Professor in the Department of Computing at Hong Kong Polytechnic University working on mobile security, program analysis, blockchain and AI security.",
+      "affiliation": "香港理工大学计算机系",
+      "affiliation_en": "Department of Computing, Hong Kong Polytechnic University",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "移动安全",
+        "程序分析",
+        "AI 安全"
+      ],
+      "research_en": [
+        "Mobile Security",
+        "Program Analysis",
+        "AI Security"
+      ],
+      "highlights": [
+        "任职于香港理工大学计算机系，主要研究：移动安全、程序分析、AI 安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computing, Hong Kong Polytechnic University; research areas: Mobile Security, Program Analysis, AI Security"
+      ],
+      "tags": [
+        "系统安全",
+        "漏洞",
+        "隐私",
+        "学者"
+      ],
+      "region": "HK",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Yinzhi Cao",
+      "url": "https://yinzhicao.org/",
+      "section": "scholars",
+      "desc": "约翰斯·霍普金斯大学计算机科学助理教授，研究 Web 安全、程序分析与机器学习安全。",
+      "desc_en": "Assistant Professor of Computer Science at Johns Hopkins University working on web security, program analysis and machine learning security.",
+      "affiliation": "约翰斯·霍普金斯大学计算机科学系",
+      "affiliation_en": "Department of Computer Science, Johns Hopkins University",
+      "role": "助理教授",
+      "role_en": "Assistant Professor",
+      "research": [
+        "Web 安全",
+        "程序分析",
+        "机器学习安全"
+      ],
+      "research_en": [
+        "Web Security",
+        "Program Analysis",
+        "ML Security"
+      ],
+      "highlights": [
+        "任职于约翰斯·霍普金斯大学计算机科学系，主要研究：Web 安全、程序分析、机器学习安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, Johns Hopkins University; research areas: Web Security, Program Analysis, ML Security"
+      ],
+      "tags": [
+        "系统安全",
+        "漏洞",
+        "模型安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Shiqing Ma",
+      "url": "https://people.cs.umass.edu/~shiqingma/",
+      "section": "scholars",
+      "desc": "马萨诸塞大学阿默斯特分校信息与计算机科学学院助理教授，研究软件安全、机器学习安全与程序分析。",
+      "desc_en": "Assistant Professor at the Manning College of Information and Computer Sciences, UMass Amherst, working on software security, ML security and program analysis.",
+      "affiliation": "马萨诸塞大学阿默斯特分校信息与计算机科学学院",
+      "affiliation_en": "Manning College of Information and Computer Sciences, UMass Amherst",
+      "role": "助理教授",
+      "role_en": "Assistant Professor",
+      "research": [
+        "软件安全",
+        "机器学习安全",
+        "程序分析"
+      ],
+      "research_en": [
+        "Software Security",
+        "ML Security",
+        "Program Analysis"
+      ],
+      "highlights": [
+        "任职于马萨诸塞大学阿默斯特分校信息与计算机科学学院，主要研究：软件安全、机器学习安全、程序分析"
+      ],
+      "highlights_en": [
+        "Affiliated with Manning College of Information and Computer Sciences, UMass Amherst; research areas: Software Security, ML Security, Program Analysis"
+      ],
+      "tags": [
+        "系统安全",
+        "漏洞",
+        "模型安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Aleksandra Korolova",
+      "url": "https://korolova.net/",
+      "section": "scholars",
+      "desc": "普林斯顿大学计算机科学助理教授，研究隐私、算法公平与机器学习。",
+      "desc_en": "Assistant Professor of Computer Science at Princeton University working on privacy, algorithmic fairness and machine learning.",
+      "affiliation": "普林斯顿大学计算机科学系",
+      "affiliation_en": "Department of Computer Science, Princeton University",
+      "role": "助理教授",
+      "role_en": "Assistant Professor",
+      "research": [
+        "隐私",
+        "算法公平",
+        "机器学习"
+      ],
+      "research_en": [
+        "Privacy",
+        "Algorithmic Fairness",
+        "Machine Learning"
+      ],
+      "highlights": [
+        "任职于普林斯顿大学计算机科学系，主要研究：隐私、算法公平、机器学习"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, Princeton University; research areas: Privacy, Algorithmic Fairness, Machine Learning"
+      ],
+      "tags": [
+        "隐私",
+        "AI 治理",
+        "数据安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Roxana Geambasu",
+      "url": "https://www.cs.columbia.edu/~roxana/",
+      "section": "scholars",
+      "desc": "哥伦比亚大学计算机科学副教授，研究隐私、系统与机器学习。",
+      "desc_en": "Associate Professor of Computer Science at Columbia University working on privacy, systems and machine learning.",
+      "affiliation": "哥伦比亚大学计算机科学系",
+      "affiliation_en": "Department of Computer Science, Columbia University",
+      "role": "副教授",
+      "role_en": "Associate Professor",
+      "research": [
+        "隐私",
+        "系统",
+        "机器学习"
+      ],
+      "research_en": [
+        "Privacy",
+        "Systems",
+        "Machine Learning"
+      ],
+      "highlights": [
+        "任职于哥伦比亚大学计算机科学系，主要研究：隐私、系统、机器学习"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, Columbia University; research areas: Privacy, Systems, Machine Learning"
+      ],
+      "tags": [
+        "隐私",
+        "数据安全",
+        "系统安全",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Lorrie Faith Cranor",
+      "url": "https://lorrie.cranor.org/",
+      "section": "scholars",
+      "desc": "卡内基梅隆大学计算机科学与公共政策教授，研究可用安全、隐私与在线安全。",
+      "desc_en": "Professor of Computer Science and Public Policy at Carnegie Mellon University working on usable security, privacy and online safety.",
+      "affiliation": "卡内基梅隆大学",
+      "affiliation_en": "Carnegie Mellon University",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "可用安全",
+        "隐私",
+        "在线安全"
+      ],
+      "research_en": [
+        "Usable Security",
+        "Privacy",
+        "Online Safety"
+      ],
+      "highlights": [
+        "任职于卡内基梅隆大学，主要研究：可用安全、隐私、在线安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Carnegie Mellon University; research areas: Usable Security, Privacy, Online Safety"
+      ],
+      "tags": [
+        "隐私",
+        "系统安全",
+        "AI 治理",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Blase Ur",
+      "url": "https://www.blaseur.com/",
+      "section": "scholars",
+      "desc": "芝加哥大学计算机科学副教授，研究隐私、安全与可用安全。",
+      "desc_en": "Associate Professor of Computer Science at the University of Chicago working on privacy, security and usable security.",
+      "affiliation": "芝加哥大学计算机科学系",
+      "affiliation_en": "Department of Computer Science, University of Chicago",
+      "role": "副教授",
+      "role_en": "Associate Professor",
+      "research": [
+        "隐私",
+        "安全",
+        "可用安全"
+      ],
+      "research_en": [
+        "Privacy",
+        "Security",
+        "Usable Security"
+      ],
+      "highlights": [
+        "任职于芝加哥大学计算机科学系，主要研究：隐私、安全、可用安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, University of Chicago; research areas: Privacy, Security, Usable Security"
+      ],
+      "tags": [
+        "隐私",
+        "系统安全",
+        "AI 治理",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Xifeng Yan",
+      "url": "https://sites.cs.ucsb.edu/~xyan/",
+      "section": "scholars",
+      "desc": "加州大学圣塔芭芭拉分校计算机科学教授，研究数据挖掘、图学习与 LLM 安全。",
+      "desc_en": "Professor of Computer Science at UC Santa Barbara working on data mining, graph learning and LLM security.",
+      "affiliation": "加州大学圣塔芭芭拉分校计算机科学系",
+      "affiliation_en": "Department of Computer Science, UC Santa Barbara",
+      "role": "教授",
+      "role_en": "Professor",
+      "research": [
+        "数据挖掘",
+        "图学习",
+        "LLM 安全"
+      ],
+      "research_en": [
+        "Data Mining",
+        "Graph Learning",
+        "LLM Security"
+      ],
+      "highlights": [
+        "任职于加州大学圣塔芭芭拉分校计算机科学系，主要研究：数据挖掘、图学习、LLM 安全"
+      ],
+      "highlights_en": [
+        "Affiliated with Department of Computer Science, UC Santa Barbara; research areas: Data Mining, Graph Learning, LLM Security"
+      ],
+      "tags": [
+        "LLM 安全",
+        "模型安全",
+        "威胁分析",
+        "学者"
+      ],
+      "region": "US",
+      "added": "2026-12-17"
+    },
+    {
       "name": "IEEE Transactions on Dependable and Secure Computing (TDSC)",
       "url": "https://www.computer.org/csdl/journal/tq",
       "section": "journals",
@@ -4534,6 +6818,201 @@ window.AISECPEDIA = {
       "added": "2026-12-11"
     },
     {
+      "name": "Journal of Computer Security",
+      "url": "https://www.iospress.com/catalog/journals/journal-of-computer-security",
+      "section": "journals",
+      "desc": "IOS Press 出版的计算机安全期刊，覆盖系统安全、密码学、隐私与网络安全。",
+      "desc_en": "IOS Press journal covering computer and system security, cryptography, privacy and network security.",
+      "tags": [
+        "期刊",
+        "系统安全",
+        "隐私"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "AI & Society",
+      "url": "https://link.springer.com/journal/146",
+      "section": "journals",
+      "desc": "Springer 出版的人工智能与社会期刊，讨论 AI 的伦理、社会影响与治理。",
+      "desc_en": "Springer journal on artificial intelligence and society, discussing AI ethics, social impact and governance.",
+      "tags": [
+        "期刊",
+        "AI 伦理",
+        "AI 治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Minds and Machines",
+      "url": "https://link.springer.com/journal/11023",
+      "section": "journals",
+      "desc": "Springer 期刊，关注心智、机器与人工智能的哲学、认知与社会问题。",
+      "desc_en": "Springer journal examining philosophical, cognitive and social questions about minds, machines and artificial intelligence.",
+      "tags": [
+        "期刊",
+        "AI 伦理",
+        "AI 治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Ethics and Information Technology",
+      "url": "https://link.springer.com/journal/10676",
+      "section": "journals",
+      "desc": "Springer 出版的信息技术伦理期刊，覆盖 AI 伦理、隐私、安全与数字治理。",
+      "desc_en": "Springer journal on the ethics of information technology, covering AI ethics, privacy, security and digital governance.",
+      "tags": [
+        "期刊",
+        "AI 伦理",
+        "隐私"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "IEEE Transactions on Technology and Society",
+      "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=9172071",
+      "section": "journals",
+      "desc": "IEEE 期刊，研究技术与社会互动，涵盖 AI 伦理、治理、政策与社会影响。",
+      "desc_en": "IEEE journal on the interaction of technology and society, including AI ethics, governance, policy and social impact.",
+      "tags": [
+        "期刊",
+        "AI 伦理",
+        "AI 治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Journal of Machine Learning Research",
+      "url": "https://jmlr.org/",
+      "section": "journals",
+      "desc": "开放获取的机器学习研究期刊，发表机器学习理论、方法与安全相关研究。",
+      "desc_en": "An open-access journal of machine learning research publishing theory, methods and safety-related work.",
+      "tags": [
+        "期刊",
+        "机器学习",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Transactions on Machine Learning Research",
+      "url": "https://jmlr.org/tmlr/",
+      "section": "journals",
+      "desc": "开放获取的机器学习研究期刊，覆盖机器学习方法、评测与可信 AI。",
+      "desc_en": "An open-access machine learning journal covering methods, evaluation and trustworthy AI.",
+      "tags": [
+        "期刊",
+        "机器学习",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Nature Machine Intelligence",
+      "url": "https://www.nature.com/natmachintell/",
+      "section": "journals",
+      "desc": "Nature 旗下期刊，发表人工智能、机器学习与机器人方面的研究及评论。",
+      "desc_en": "A Nature journal publishing research and commentary on artificial intelligence, machine learning and robotics.",
+      "tags": [
+        "期刊",
+        "机器学习",
+        "AI 治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Journal of Artificial Intelligence Research",
+      "url": "https://www.jair.org/",
+      "section": "journals",
+      "desc": "开放获取的人工智能研究期刊，覆盖 AI 理论、方法、应用与伦理安全议题。",
+      "desc_en": "An open-access AI research journal covering theory, methods, applications and safety and ethics topics.",
+      "tags": [
+        "期刊",
+        "人工智能",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "IEEE Transactions on Artificial Intelligence",
+      "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=9078688",
+      "section": "journals",
+      "desc": "IEEE 人工智能汇刊，发表 AI 理论、方法与应用研究。",
+      "desc_en": "IEEE transactions publishing research on artificial intelligence theory, methods and applications.",
+      "tags": [
+        "期刊",
+        "人工智能",
+        "机器学习"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Artificial Intelligence and Law",
+      "url": "https://link.springer.com/journal/10506",
+      "section": "journals",
+      "desc": "Springer 期刊，研究 AI 与法律的交叉，包括 AI 监管、责任与合规。",
+      "desc_en": "Springer journal on the intersection of AI and law, including AI regulation, liability and compliance.",
+      "tags": [
+        "期刊",
+        "AI 治理",
+        "合规"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Journal of Responsible Technology",
+      "url": "https://www.sciencedirect.com/journal/journal-of-responsible-technology",
+      "section": "journals",
+      "desc": "Elsevier 期刊，关注负责任技术、AI 治理、伦理与社会影响。",
+      "desc_en": "Elsevier journal on responsible technology, AI governance, ethics and social impact.",
+      "tags": [
+        "期刊",
+        "AI 治理",
+        "AI 伦理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ACM Transactions on Intelligent Systems and Technology",
+      "url": "https://dl.acm.org/journal/tist",
+      "section": "journals",
+      "desc": "ACM 期刊，发表智能系统、机器学习与应用技术研究。",
+      "desc_en": "ACM journal publishing research on intelligent systems, machine learning and applied technologies.",
+      "tags": [
+        "期刊",
+        "智能系统",
+        "机器学习"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "url": "https://www.sciencedirect.com/journal/artificial-intelligence",
+      "section": "journals",
+      "desc": "Elsevier 的老牌人工智能期刊，覆盖 AI 基础理论、方法与系统。",
+      "desc_en": "Elsevier's long-running AI journal covering foundations, methods and systems of artificial intelligence.",
+      "tags": [
+        "期刊",
+        "人工智能",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Computer Law & Security Review",
+      "url": "https://www.sciencedirect.com/journal/computer-law-and-security-review",
+      "section": "journals",
+      "desc": "Elsevier 期刊，研究计算机法律、网络安全政策、数据保护与 AI 监管。",
+      "desc_en": "Elsevier journal on computer law, cybersecurity policy, data protection and AI regulation.",
+      "tags": [
+        "期刊",
+        "合规",
+        "隐私"
+      ],
+      "added": "2026-12-17"
+    },
+    {
       "name": "IEEE Symposium on Security and Privacy (S&P)",
       "url": "https://www.ieee-security.org/TC/SP-Index.html",
       "section": "conferences",
@@ -4922,6 +7401,162 @@ window.AISECPEDIA = {
         "网络攻防"
       ],
       "added": "2026-12-11"
+    },
+    {
+      "name": "AAAI Conference on Artificial Intelligence (AAAI)",
+      "url": "https://ojs.aaai.org/index.php/AAAI/",
+      "section": "conferences",
+      "desc": "AAAI 人工智能顶会，覆盖 AI 各方向，近年收录大量安全对齐、评测与可信 AI 工作。",
+      "desc_en": "The AAAI Conference on Artificial Intelligence, covering all areas of AI with growing work on safety alignment, evaluation and trustworthy AI.",
+      "tags": [
+        "会议",
+        "人工智能",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "International Joint Conference on Artificial Intelligence (IJCAI)",
+      "url": "https://www.ijcai.org/",
+      "section": "conferences",
+      "desc": "IJCAI 人工智能顶会，发表 AI 理论、方法与应用研究，包括安全与可信 AI。",
+      "desc_en": "The International Joint Conference on Artificial Intelligence, publishing AI theory, methods and applications including safety and trustworthy AI.",
+      "tags": [
+        "会议",
+        "人工智能",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Annual Meeting of the Association for Computational Linguistics (ACL)",
+      "url": "https://aclanthology.org/venues/acl/",
+      "section": "conferences",
+      "desc": "ACL 自然语言处理顶会，提示注入、越狱与安全对齐研究的重要发表场所。",
+      "desc_en": "The ACL Annual Meeting, a top NLP venue and a major outlet for prompt injection, jailbreak and safety alignment research.",
+      "tags": [
+        "会议",
+        "自然语言处理",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Conference of the North American Chapter of the ACL (NAACL)",
+      "url": "https://aclanthology.org/venues/naacl/",
+      "section": "conferences",
+      "desc": "NAACL 自然语言处理会议，收录 LLM 安全、评测与对齐相关研究。",
+      "desc_en": "The NAACL conference on natural language processing, publishing LLM security, evaluation and alignment research.",
+      "tags": [
+        "会议",
+        "自然语言处理",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "url": "https://aclanthology.org/venues/emnlp/",
+      "section": "conferences",
+      "desc": "EMNLP 自然语言处理顶会，发表 LLM 安全、红队与安全对齐相关研究。",
+      "desc_en": "The EMNLP conference on natural language processing, publishing LLM security, red-teaming and safety alignment research.",
+      "tags": [
+        "会议",
+        "自然语言处理",
+        "安全对齐"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "url": "https://cvpr.thecvf.com/",
+      "section": "conferences",
+      "desc": "CVPR 计算机视觉顶会，收录对抗样本、多模态安全与视觉越狱研究。",
+      "desc_en": "The IEEE/CVF Conference on Computer Vision and Pattern Recognition, publishing adversarial examples, multimodal safety and visual jailbreak research.",
+      "tags": [
+        "会议",
+        "计算机视觉",
+        "对抗攻击"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+      "url": "https://kdd.org/",
+      "section": "conferences",
+      "desc": "KDD 数据挖掘顶会，覆盖图学习、异常检测与机器学习安全研究。",
+      "desc_en": "The ACM SIGKDD conference on knowledge discovery and data mining, covering graph learning, anomaly detection and ML security.",
+      "tags": [
+        "会议",
+        "数据挖掘",
+        "威胁分析"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "The Web Conference (WWW)",
+      "url": "https://thewebconf.org/",
+      "section": "conferences",
+      "desc": "WWW 万维网顶会，发表 Web 安全、隐私与 AI 驱动的安全研究。",
+      "desc_en": "The Web Conference, publishing web security, privacy and AI-driven security research.",
+      "tags": [
+        "会议",
+        "Web 安全",
+        "隐私"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "Privacy Enhancing Technologies Symposium (PETS)",
+      "url": "https://petsymposium.org/",
+      "section": "conferences",
+      "desc": "PETS 隐私增强技术研讨会，研究差分隐私、隐私保护机器学习与匿名通信。",
+      "desc_en": "The Privacy Enhancing Technologies Symposium, covering differential privacy, privacy-preserving ML and anonymous communication.",
+      "tags": [
+        "会议",
+        "隐私",
+        "隐私计算"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+      "url": "https://facctconference.org/",
+      "section": "conferences",
+      "desc": "FAccT 会议，研究算法公平、问责、透明度与 AI 社会影响。",
+      "desc_en": "The ACM FAccT conference on algorithmic fairness, accountability, transparency and the social impact of AI.",
+      "tags": [
+        "会议",
+        "AI 治理",
+        "AI 伦理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "AAAI/ACM Conference on AI, Ethics, and Society (AIES)",
+      "url": "https://ojs.aaai.org/index.php/AIES/",
+      "section": "conferences",
+      "desc": "AIES 会议，研究人工智能的伦理、社会影响与治理。",
+      "desc_en": "The AAAI/ACM Conference on AI, Ethics, and Society, covering AI ethics, social impact and governance.",
+      "tags": [
+        "会议",
+        "AI 伦理",
+        "AI 治理"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "name": "International Conference on Availability, Reliability and Security (ARES)",
+      "url": "https://www.ares-conference.eu/",
+      "section": "conferences",
+      "desc": "ARES 安全会议，覆盖可用性、可靠性、隐私与网络安全研究。",
+      "desc_en": "The International Conference on Availability, Reliability and Security, covering availability, reliability, privacy and cybersecurity.",
+      "tags": [
+        "会议",
+        "系统安全",
+        "网络攻防"
+      ],
+      "added": "2026-12-17"
     }
   ],
   "sponsors": [],
