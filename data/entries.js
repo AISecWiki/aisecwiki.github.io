@@ -14,7 +14,7 @@ window.AISECPEDIA = {
       "key": "resources",
       "zh": "标准与数据集",
       "en": "Standards & Datasets",
-      "color": "#FB5607",
+      "color": "#8c6520",
       "desc": "框架、威胁矩阵、评测集 —— 写方案和做检测时绕不开的那几份。",
       "desc_en": "Frameworks, threat matrices and eval sets — the handful you cannot avoid when writing a plan or building detections."
     },
@@ -22,7 +22,7 @@ window.AISECPEDIA = {
       "key": "scholars",
       "zh": "AI 安全学者",
       "en": "Scholars",
-      "color": "#3A86FF",
+      "color": "#5154a0",
       "desc": "把研究方向和代表工作对上号的人。按方向索引，顺着论文和项目找到源头。",
       "desc_en": "The people behind the work, indexed by research direction, so a paper or project leads back to its source."
     },
@@ -30,7 +30,7 @@ window.AISECPEDIA = {
       "key": "journals",
       "zh": "期刊",
       "en": "Journals",
-      "color": "#FFBE0B",
+      "color": "#1f6b7d",
       "desc": "发 AI 安全论文的期刊。投稿、审稿和追进展之前，先认准这几本。",
       "desc_en": "Journals that publish AI security work — know the venues before you submit, review or follow the field."
     },
@@ -38,7 +38,7 @@ window.AISECPEDIA = {
       "key": "conferences",
       "zh": "会议",
       "en": "Conferences",
-      "color": "#2A9D8F",
+      "color": "#8a3f70",
       "desc": "论文首发和同行见面的地方：顶会、专业会议与研讨会。",
       "desc_en": "Where papers debut and the community meets: top conferences, specialized venues and workshops."
     }
@@ -4138,7 +4138,7 @@ window.AISECPEDIA = {
   ],
   "source": {
     "updated": "2026-12-17",
-    "entries": 224,
+    "entries": 244,
     "sections": [
       {
         "key": "companies",
@@ -4150,7 +4150,7 @@ window.AISECPEDIA = {
         "key": "opensource",
         "zh": "开源项目",
         "en": "Open Source",
-        "count": 44
+        "count": 64
       },
       {
         "key": "articles",

@@ -133,28 +133,6 @@
       ],
       "sections": [
         "redteam"
-      ],
-      "path": [
-        {
-          "name": "RedAgents",
-          "note_zh": "多智能体并发的自主渗透",
-          "note_en": "Concurrent autonomous agents for pentesting"
-        },
-        {
-          "name": "XBOW",
-          "note_zh": "大规模自主测试与可复现利用链",
-          "note_en": "Autonomous testing at scale with reproducible exploits"
-        },
-        {
-          "name": "HiddenLayer",
-          "note_zh": "从资产发现到运行时防护的平台",
-          "note_en": "A platform from discovery to runtime protection"
-        },
-        {
-          "name": "Promptfoo",
-          "note_zh": "开源的 LLM 红队与评测入口",
-          "note_en": "An open-source entry point for LLM red teaming"
-        }
       ]
     },
     {

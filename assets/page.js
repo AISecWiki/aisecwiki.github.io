@@ -87,7 +87,7 @@
   function applyTheme() {
     root.setAttribute('data-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a1220' : '#f3f6fb');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a121f' : '#f3f5f9');
     var b = document.getElementById('theme-toggle');
     if (!b) return;
     b.innerHTML = theme === 'dark'

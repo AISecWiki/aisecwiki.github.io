@@ -495,14 +495,14 @@ function topicPathHtml(T, byName) {
 
 /* 主题页 hero 的强调色与自绘线稿插画：全部内联 SVG（currentColor），不加载外链图片 */
 const TOPIC_ACCENTS = {
-  'eval-redteam': '#2563eb',
-  'safety-datasets': '#0d9488',
-  'standards': '#b7791f',
-  'redteam-products': '#d1492e',
-  'scholars': '#4f46e5',
-  'journals': '#0e7490',
-  'conferences': '#b83280',
-  'security-for-ai': '#1e40af'
+  'eval-redteam': '#2c5f8a',
+  'safety-datasets': '#1e6f68',
+  'standards': '#8c6520',
+  'redteam-products': '#a8443a',
+  'scholars': '#5154a0',
+  'journals': '#1f6b7d',
+  'conferences': '#8a3f70',
+  'security-for-ai': '#1c4e8a'
 };
 
 const TOPIC_ART = {
@@ -804,11 +804,11 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<meta property="og:url" content="' + url + '">\n' +
 '<meta property="og:site_name" content="AI 安全百科">\n' +
 '<meta property="og:locale" content="zh_CN">\n' +
-'<meta name="theme-color" content="#f3f6fb">\n' +
+'<meta name="theme-color" content="#f3f5f9">\n' +
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217d">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217e">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -858,7 +858,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '  <nav class="topic-crumb" aria-label="Breadcrumb">\n' +
 '    <a href="../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></b>\n' +
 '  </nav>\n\n' +
-'  <header class="topic-hero" style="--topic-accent:' + (TOPIC_ACCENTS[T.key] || '#1a56c4') + '">\n' +
+'  <header class="topic-hero" style="--topic-accent:' + (TOPIC_ACCENTS[T.key] || '#1c4e8a') + '">\n' +
 '    <div class="topic-hero-copy">\n' +
 '      <p class="topic-kicker"><span class="topic-num">' + num + '</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>\n' +
 '      <h1 class="topic-title"><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></h1>\n' +
@@ -928,7 +928,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217d"></script>\n' +
+'<script src="../assets/page.js?v=20261217e"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -958,11 +958,11 @@ function bookShell(o) {
 '<meta property="og:url" content="' + esc(o.url) + '">\n' +
 '<meta property="og:site_name" content="AI 安全百科">\n' +
 '<meta property="og:locale" content="zh_CN">\n' +
-'<meta name="theme-color" content="#f3f6fb">\n' +
+'<meta name="theme-color" content="#f3f5f9">\n' +
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217d">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217e">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1053,7 +1053,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217d"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217e"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1390,7 +1390,7 @@ function buildBookPages(D, TJ, info, idx, RZ, RE) {
     '  <div class="book-layout">\n' +
     bookSide(T, chapters, -1, updated) + '\n' +
     '    <div class="book-main">\n' +
-    '      <header class="topic-hero" style="--topic-accent:' + (TOPIC_ACCENTS[T.key] || '#1a56c4') + '">\n' +
+    '      <header class="topic-hero" style="--topic-accent:' + (TOPIC_ACCENTS[T.key] || '#1c4e8a') + '">\n' +
     '        <div class="topic-hero-copy">\n' +
     '        <p class="topic-kicker"><span class="topic-num">' + num + '</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>\n' +
     '        <h1 class="topic-title"><span class="i18n-zh">' + esc(T.zh) + '</span><span class="i18n-en">' + esc(T.en || T.zh) + '</span></h1>\n' +
