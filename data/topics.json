@@ -3,12 +3,12 @@
   "topics": [
     {
       "key": "eval-redteam",
-      "zh": "红队与安全评测",
-      "en": "Red-teaming & security evaluation",
-      "line_zh": "「防住了没有」要有可复现的答案",
-      "line_en": "\"Did it hold?\" — reproducible scores, not vibes.",
-      "intro_zh": "红队与安全评测关注「怎么攻、怎么测、怎么复现」：这一域收录评测框架、鲁棒性与越狱评测基准、提示注入与对抗攻击实现、CTF 环境与榜单。红队报告里的每个结论，都应能追回到具体的攻击实现与基准上。",
-      "intro_en": "Red-teaming and security evaluation ask how attacks are built, measured and reproduced. This topic collects evaluation frameworks, robustness and jailbreak benchmarks, prompt-injection and adversarial-attack implementations, CTF environments and leaderboards — every red-team claim should trace back to a concrete attack implementation and baseline.",
+      "zh": "LLM评测数据集",
+      "en": "LLM evaluation datasets",
+      "line_zh": "从越狱攻击到安全对齐，评测要有可复现的输入",
+      "line_en": "From jailbreaks to alignment — reproducible inputs for evaluation.",
+      "intro_zh": "LLM评测数据集关注「怎么攻、怎么测、怎么复现」，也关注「模型该拒绝什么、风险长什么样」：这一域收录评测框架、鲁棒性与越狱评测基准、提示注入与对抗攻击实现、CTF 环境与榜单，以及安全对齐数据集、危害分类语料和 AI 事件数据库。每一条评测结论，都应能追回到具体的数据与基准上。",
+      "intro_en": "LLM evaluation datasets cover how attacks are built and measured as well as what a model should refuse and what real-world risk looks like. This topic collects evaluation frameworks, robustness and jailbreak benchmarks, prompt-injection and adversarial-attack implementations, CTF environments and leaderboards, alongside safety-alignment datasets, harm taxonomies and the AI Incident Database — every evaluation claim should trace back to concrete data and baselines.",
       "tags": [
         "评测集",
         "红队",
@@ -18,24 +18,7 @@
         "越狱",
         "提示注入",
         "榜单",
-        "供应链"
-      ],
-      "exclude_tags": [
-        "安全对齐"
-      ],
-      "sections": [
-        "datasets"
-      ]
-    },
-    {
-      "key": "safety-datasets",
-      "zh": "安全对齐与风险数据",
-      "en": "Safety alignment & risk data",
-      "line_zh": "评测之前，先把数据和风险看清楚",
-      "line_en": "Before evaluation, know the data and the risks.",
-      "intro_zh": "安全对齐与风险数据关注「模型该拒绝什么、掌握到什么程度，以及真实风险长什么样」：这一域收录安全对齐数据集、可信与鲁棒性评测数据、危害分类语料和 AI 事件数据库，是训练、对齐与上线前评估的底层输入。",
-      "intro_en": "Safety alignment and risk data ask what a model should refuse, how far its hazardous knowledge goes and what real-world risk looks like. This topic collects safety-alignment datasets, trustworthiness and robustness evaluation data, harm taxonomies and the AI Incident Database — the underlying inputs for training, alignment and pre-launch evaluation.",
-      "tags": [
+        "供应链",
         "安全对齐",
         "知识库"
       ],
@@ -45,12 +28,12 @@
     },
     {
       "key": "standards",
-      "zh": "标准与治理",
-      "en": "Standards & governance",
+      "zh": "行业标准与规范",
+      "en": "Industry standards & specifications",
       "line_zh": "能引用的条款，能对照的框架",
       "line_en": "Citable clauses, comparable frameworks.",
-      "intro_zh": "标准与治理把「怎么做才算安全」写成可引用的条款：威胁清单、风险管理框架、管理体系与法规。这一域收录官方发布的框架、标准与合规文本，写方案、做评审和准备认证时可以逐条对照。",
-      "intro_en": "Standards and governance turn 'what good looks like' into citable clauses: threat lists, risk-management frameworks, management systems and regulation. This topic collects official frameworks, standards and compliance texts to check against when writing proposals, running reviews or preparing certification.",
+      "intro_zh": "行业标准与规范把「怎么做才算安全」写成可引用的条款：威胁清单、风险管理框架、管理体系与法规。这一域收录官方发布的框架、标准与合规文本，写方案、做评审和准备认证时可以逐条对照。",
+      "intro_en": "Industry standards and specifications turn 'what good looks like' into citable clauses: threat lists, risk-management frameworks, management systems and regulation. This topic collects official frameworks, standards and compliance texts to check against when writing proposals, running reviews or preparing certification.",
       "tags": [
         "标准",
         "框架",
@@ -428,6 +411,12 @@
       "to": "security-for-ai/#jailbreak-injection",
       "zh": "越狱与提示注入",
       "en": "Jailbreaks & prompt injection"
+    },
+    {
+      "from": "safety-datasets",
+      "to": "eval-redteam.html",
+      "zh": "安全对齐与风险数据",
+      "en": "Safety alignment & risk data"
     }
   ]
 }

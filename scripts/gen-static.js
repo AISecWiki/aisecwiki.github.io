@@ -170,7 +170,7 @@ function buildLd(ALL) {
     '@graph': [{
       '@type': 'ItemList',
       name: 'AI 安全百科',
-      description: '收录的 AI 安全标准与治理、评测数据集（评测基准、评测数据、攻击实现）、学者、期刊、会议与 AI 安全工具。',
+      description: '收录的 AI 安全行业标准与规范、LLM评测数据集（评测基准、评测数据、攻击实现）、学者、期刊、会议与 AI 安全工具。',
       url: SITE,
       numberOfItems: items.length,
       itemListElement: items
@@ -207,13 +207,13 @@ function openDataOverview(D) {
       '<span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span></div>';
   };
   const secs = s.sections.map(function (x) {
-    const zh = x.key === 'resources' ? '标准与评测数据集' : x.zh;
-    const en = x.key === 'resources' ? 'Standards & Evaluation Datasets' : x.en;
+    const zh = x.key === 'resources' ? '行业标准与规范、LLM评测数据集' : x.zh;
+    const en = x.key === 'resources' ? 'Industry standards & specifications, LLM evaluation datasets' : x.en;
     return '    <div class="open-sec"><span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span>' +
       '<span class="open-sec-n">' + x.count + '</span></div>';
   }).join('\n');
-  const introZh = 'AISecDB 完整数据的板块与条目数：' + s.sections.length + ' 个板块、' + s.entries + ' 条可核验记录，全部以 MIT 许可开放。本站首页展示其中的标准与治理、评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。';
-  const introEn = 'Sections and entry counts in the full AISecDB dataset: ' + s.sections.length + ' sections, ' + s.entries + ' verifiable records, all open under the MIT license. The homepage showcases its standards and governance, evaluation datasets, scholars, journals and conferences, plus curated additions such as AI security tools.';
+  const introZh = 'AISecDB 完整数据的板块与条目数：' + s.sections.length + ' 个板块、' + s.entries + ' 条可核验记录，全部以 MIT 许可开放。本站首页展示其中的行业标准与规范、LLM评测数据集、学者、期刊与会议，并补充 AI 安全工具等策展条目。';
+  const introEn = 'Sections and entry counts in the full AISecDB dataset: ' + s.sections.length + ' sections, ' + s.entries + ' verifiable records, all open under the MIT license. The homepage showcases its industry standards and specifications, LLM evaluation datasets, scholars, journals and conferences, plus curated additions such as AI security tools.';
   return [
     '  <section class="open-section" aria-label="开放数据概览 / Open data overview">',
     '    <div class="open-stats">',
@@ -381,7 +381,7 @@ function validateRedirects(redirects, topics) {
       errs.push(at + ' to 必须是站内相对路径: ' + r.to);
       return;
     }
-    const targetKey = r.to.split('#')[0].replace(/\/$/, '').split('/')[0];
+    const targetKey = r.to.split('#')[0].replace(/\/$/, '').split('/')[0].replace(/\.html$/, '');
     if (!keys.has(targetKey)) errs.push(at + ' to 指向的主题不存在: ' + r.to);
   });
   return { errs: errs, warns: [] };
@@ -502,7 +502,6 @@ function relatedOf(info, i, n) {
 /* 主题页 hero 的强调色与自绘线稿插画：全部内联 SVG（currentColor），不加载外链图片 */
 const TOPIC_ACCENTS = {
   'eval-redteam': '#2c5f8a',
-  'safety-datasets': '#1e6f68',
   'standards': '#8c6520',
   'redteam-products': '#a8443a',
   'scholars': '#5154a0',
@@ -533,24 +532,6 @@ const TOPIC_ART = {
             <circle cx="56" cy="44" r="3"/>
             <circle cx="236" cy="48" r="3"/>
             <circle cx="52" cy="154" r="2.5"/>
-          </g>
-        </svg>`,
-  'safety-datasets': `
-        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
-          <g stroke="currentColor" stroke-width="2">
-            <ellipse cx="108" cy="46" rx="52" ry="18" opacity=".55"/>
-            <path d="M56 46v34c0 10 23.3 18 52 18s52-8 52-18V46" opacity=".45"/>
-            <path d="M56 80v34c0 10 23.3 18 52 18s52-8 52-18V80" opacity=".32"/>
-            <path d="M56 114v34c0 10 23.3 18 52 18s52-8 52-18v-34" opacity=".22"/>
-            <path d="M196 56l34-14 34 14v34c0 24-15 41-34 52-19-11-34-28-34-52V56z" opacity=".75"/>
-            <path d="M212 88l12 12 24-26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <g fill="currentColor">
-            <circle cx="84" cy="47" r="3" opacity=".7"/>
-            <circle cx="108" cy="60" r="2.5" opacity=".5"/>
-            <circle cx="132" cy="47" r="2.5" opacity=".5"/>
-            <circle cx="36" cy="148" r="3" opacity=".4"/>
-            <circle cx="240" cy="170" r="3" opacity=".4"/>
           </g>
         </svg>`,
   'standards': `
@@ -813,7 +794,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217g">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217h">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -903,7 +884,7 @@ tocHtml + bookHtml +
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">标准与治理、评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Standards and governance, evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
 '    </div>\n' +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
@@ -933,7 +914,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217g"></script>\n' +
+'<script src="../assets/page.js?v=20261217h"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -967,7 +948,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217g">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217h">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1030,7 +1011,7 @@ function bookShell(o) {
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">标准与治理、评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Standards and governance, evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
 '    </div>\n' +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
@@ -1059,7 +1040,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217g"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217h"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1545,7 +1526,7 @@ function buildBookPages(D, TJ, info, idx, RZ, RE) {
 }
 
 function buildRedirectPage(r, topics) {
-  const targetKey = r.to.split('#')[0].replace(/\/$/, '').split('/')[0];
+  const targetKey = r.to.split('#')[0].replace(/\/$/, '').split('/')[0].replace(/\.html$/, '');
   const target = topics.find(function (T) { return T.key === targetKey; });
   const zh = r.zh || r.from;
   const en = r.en || zh;
@@ -1713,8 +1694,8 @@ function main() {
     };
     const heroStats = [
       heroStat(out.shown, '收录条目', 'entries', true),
-      heroStat(heroStandards, '标准与治理', 'standards & governance'),
-      heroStat(heroDatasets, '评测数据集', 'evaluation datasets'),
+      heroStat(heroStandards, '行业标准与规范', 'industry standards & specifications'),
+      heroStat(heroDatasets, 'LLM评测数据集', 'LLM evaluation datasets'),
       heroStat(heroScholars, '学者', 'scholars'),
       heroStat(heroJournals, '期刊', 'journals'),
       heroStat(heroConferences, '会议', 'conferences'),

@@ -26,7 +26,7 @@
 
   var TITLE_ZH = document.title;
   var TITLE_EN = (document.body && document.body.getAttribute('data-title-en')) ||
-    'AI Security Wiki｜Standards & Governance, Evaluation Datasets, Scholars, Journals, Conferences & AI Security Tools';
+    'AI Security Wiki｜Industry Standards & Specifications, LLM Evaluation Datasets, Scholars, Journals, Conferences & AI Security Tools';
 
   /* img 由这里逐个候选往下试。不用内联 onerror，是为了不往 HTML 里塞 JS。 */
   function mountLogos() {

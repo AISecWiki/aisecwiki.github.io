@@ -1029,7 +1029,7 @@ button, select, input { font: inherit; color: inherit; }
   box-shadow: none;
 }
 .wiki-side .topic-item-top { gap: .35rem; }
-.wiki-side .topic-item-name { font-size: .84rem; }
+.wiki-side .topic-item-name { font-size: .84rem; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
 .wiki-side .topic-item-cnt { font-size: .64rem; }
 .wiki-main { min-width: 0; }
 .wiki-layout .content { margin-top: 0; }

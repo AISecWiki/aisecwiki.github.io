@@ -16,19 +16,19 @@ window.AISECWIKI_CATALOG = {
   "sections": [
     {
       "key": "standards",
-      "zh": "标准与治理",
-      "en": "Standards & governance",
+      "zh": "行业标准与规范",
+      "en": "Industry standards & specifications",
       "color": "#8c6520",
       "desc": "官方标准、治理框架与合规文本 —— 写方案、做评审时逐条对照。",
       "desc_en": "Official standards, governance frameworks and compliance texts — clause-by-clause references for proposals and reviews."
     },
     {
       "key": "datasets",
-      "zh": "评测数据集",
-      "en": "Evaluation Datasets",
+      "zh": "LLM评测数据集",
+      "en": "LLM Evaluation Datasets",
       "color": "#1e6f68",
-      "desc": "评测基准、评测数据集与攻击实现 —— 红队与对齐评测的可复现输入。",
-      "desc_en": "Benchmarks, evaluation datasets and attack implementations — reproducible inputs for red-team and alignment evaluation."
+      "desc": "评测基准、对齐与风险数据、攻击实现 —— 红队与对齐评测的可复现输入。",
+      "desc_en": "Benchmarks, alignment and risk data, and attack implementations — reproducible inputs for red-team and alignment evaluation."
     },
     {
       "key": "redteam",
