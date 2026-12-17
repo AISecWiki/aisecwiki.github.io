@@ -41,6 +41,8 @@ const SITE = 'https://aisecwiki.github.io/';
 /* GitHub 仓库入口：org 已从 AISecpedia 改名为 AISecWiki（旧链接会被 301 到新址）。
    star 数由 page.js 从 api.github.com 拉取并本地缓存，构建期不写死。 */
 const GH_REPOS = { site: 'AISecWiki/aisecwiki.github.io', data: 'AISecWiki/AISecDB' };
+/* 首页每个分类固定展示的卡片数；完整列表进入对应主题页，顶栏搜索仍覆盖全部条目。 */
+const HOME_SECTION_LIMIT = 12;
 const OSS_EXT = '<svg class="oss-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
 /* 页脚「开源项目」强调卡：整块做成浮起的面板，比其余发丝线栏目明显一档。
@@ -521,20 +523,32 @@ function topicBand(info) {
        多板块/书本式主题仍跳到独立的主题页。 */
     const sec = (!T.chapters || !T.chapters.length) &&
       Array.isArray(T.sections) && T.sections.length === 1 ? T.sections[0] : '';
-    const href = sec ? '#' + sec
-      : (T.chapters && T.chapters.length ? 'topics/' + T.key + '/' : 'topics/' + T.key + '.html');
-    return '    <a class="topic-item" href="' + esc(href) + '"' +
-        (sec ? ' data-section="' + esc(sec) + '"' : '') + '>\n' +
-      '      <span class="topic-item-top">' +
-        '<span class="topic-item-num">' + num + '</span>' +
-        '<span class="topic-item-name" data-zh="' + esc(T.zh) + '" data-en="' + esc(T.en || T.zh) + '">' + esc(T.zh) + '</span>' +
-        '<span class="topic-item-cnt" data-zh="' + esc(cnt.zh) + '" data-en="' + esc(cnt.en) + '">' + esc(cnt.zh) + '</span>' +
-      '</span>\n' +
-    '    </a>';
+    const page = T.chapters && T.chapters.length ? 'topics/' + T.key + '/' : 'topics/' + T.key + '.html';
+    const href = sec ? '#' + sec : page;
+    const mainLink = function (pad) {
+      return pad + '<a class="topic-item" href="' + esc(href) + '"' +
+          (sec ? ' data-section="' + esc(sec) + '"' : '') + '>\n' +
+        pad + '  <span class="topic-item-top">' +
+          '<span class="topic-item-num">' + num + '</span>' +
+          '<span class="topic-item-name" data-zh="' + esc(T.zh) + '" data-en="' + esc(T.en || T.zh) + '">' + esc(T.zh) + '</span>' +
+          '<span class="topic-item-cnt" data-zh="' + esc(cnt.zh) + '" data-en="' + esc(cnt.en) + '">' + esc(cnt.zh) + '</span>' +
+        '</span>\n' +
+        pad + '</a>';
+    };
+    /* 单板块主题的主链接负责切换分区，下面另给一个直达独立主题页的入口 */
+    return sec
+      ? '    <div class="topic-row">\n' + mainLink('      ') + '\n' +
+        '      <a class="topic-page" href="' + esc(page) + '" aria-label="' +
+          esc('打开主题页：' + T.zh + ' / Open topic page: ' + (T.en || T.zh)) + '">\n' +
+        '        <span data-zh="主题页" data-en="Topic page">主题页</span>\n' +
+        '        <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
+        '      </a>\n' +
+        '    </div>'
+      : mainLink('    ');
   }).join('\n');
 
-  const hintZh = shown.length + ' 个主题 · 点击切换';
-  const hintEn = shown.length + (shown.length === 1 ? ' topic' : ' topics') + ' · click to switch';
+  const hintZh = shown.length + ' 个主题 · 点击切换分区';
+  const hintEn = shown.length + (shown.length === 1 ? ' topic' : ' topics') + ' · click to switch section';
   return '  <div class="topics">\n' +
     '    <p class="topics-hint" data-zh="' + esc(hintZh) + '" data-en="' + esc(hintEn) + '">' + esc(hintZh) + '</p>\n' +
     '    <div class="topics-grid">\n' +
@@ -874,7 +888,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217l">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217n">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -981,7 +995,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217l"></script>\n' +
+'<script src="../assets/page.js?v=20261217n"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1015,7 +1029,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217l">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217n">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1094,7 +1108,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217l"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217n"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1676,8 +1690,8 @@ function main() {
     '        </aside>\n' +
     '        ';
 
-  const out = R.blocksHtml(R.ALL, { noSectionId: true, topicLinks: topicLinks });
-  const outEn = RE.blocksHtml(RE.ALL, { noSectionId: true, topicLinks: topicLinks });
+  const out = R.blocksHtml(R.ALL, { noSectionId: true, topicLinks: topicLinks, limit: HOME_SECTION_LIMIT });
+  const outEn = RE.blocksHtml(RE.ALL, { noSectionId: true, topicLinks: topicLinks, limit: HOME_SECTION_LIMIT });
   if (!out.shown) throw new Error('渲染出 0 个条目，检查 data/entries.js');
 
   /* 「全部收录」目录头带着条目数、板块数和更新日期一起预渲染：没有 app.js 了，
@@ -1715,6 +1729,7 @@ function main() {
   let html = fs.readFileSync(INDEX, 'utf8');
   html = inject(html, 'LIST', dirHead +
     '      <div id="list">\n' +
+    '        <div class="search-results" id="search-results" hidden></div>\n' +
     '        <div data-lang-group="zh">' + readable(out.html) + AD_STRIP + '</div>\n' +
     '        <div data-lang-group="en">' + readable(outEn.html) + AD_STRIP + '</div>\n' +
     '        <p class="list-empty" id="list-empty" hidden data-zh="没有匹配的条目，换个关键词试试。" data-en="No matching entries — try another keyword.">没有匹配的条目，换个关键词试试。</p>\n' +

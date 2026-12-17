@@ -1,10 +1,10 @@
 /* 渲染层：数据 → HTML 字符串，全程不碰 DOM。
  *
- * 主站已经改成纯静态文档，卡片只在构建期由 scripts/gen-static.js 生成一次，
- * 浏览器里不再有运行时重绘 —— 这份代码只在 node 里跑。
+ * 首页与主题页的静态内容由 scripts/gen-static.js 在构建期生成；首页搜索时
+ * assets/page.js 也会在浏览器里合并完整数据，用这份渲染层输出命中结果。
  *
- * 状态通过 getState() 惰性读取，生成脚本传一个固定状态（中文 / 推荐排序）就行；
- * 主题页会再传一次 lang=en 的状态生成英文版卡片。
+ * 状态通过 getState() 惰性读取：生成脚本传固定状态（中文 / 推荐排序），
+ * 主题页再传一次 lang=en 的状态生成英文版卡片；首页搜索按中英文各建一个实例。
  *
  * 双环境导出保留：node 走 module.exports，浏览器挂 window.AISECPEDIARender。
  */
@@ -145,6 +145,19 @@
     }
 
     /* ── 渲染 ─────────────────────────────────────────────── */
+    /* data-search 与首页搜索共用：中英双语的检索文本，包含所有可搜字段。 */
+    function searchText(e) {
+      var extraHay = [e.bio || '', e.bio_en || '', e.affiliation || '', e.affiliation_en || '',
+        e.role || '', e.role_en || ''
+      ].concat(e.research || [], e.research_en || [], e.highlights || [], e.highlights_en || [])
+        .filter(function (x) { return typeof x === 'string' && x.trim(); });
+      return [e.name, e.name_en || '', e.publisher || '', e.publisher_en || '', e.vendor || '',
+        e.vendor_en || '', e.desc || '', e.desc_en || '', e.intro || '', e.intro_en || ''
+      ].concat((e.tags || []).map(function (g) {
+        return g + ' ' + (TAG_EN[g] || '');
+      })).concat(extraHay).join(' ');
+    }
+
     /* 全站是纯静态文档，标签只做展示，不做点击筛选。
        opts.noSectionId：主题页同一页里 zh/en 两版卡片都在 DOM 里（CSS 二选一显示），
        省略板块 id 避免重复。 */
@@ -156,18 +169,7 @@
       var tags = (e.tags || []).map(function (g) {
         return '<span class="tag">' + esc(tagLabel(g)) + '</span>';
       }).join('');
-
-      /* data-search：中英双语的检索文本，由 page.js 的顶栏搜索在浏览器里
-         过滤用。两种语言版本卡片带的是同一份文本，切换语言不影响命中。 */
-      var extraHay = [e.bio || '', e.bio_en || '', e.affiliation || '', e.affiliation_en || '',
-        e.role || '', e.role_en || ''
-      ].concat(e.research || [], e.research_en || [], e.highlights || [], e.highlights_en || [])
-        .filter(function (x) { return typeof x === 'string' && x.trim(); });
-      var hay = [e.name, e.name_en || '', e.publisher || '', e.publisher_en || '', e.vendor || '',
-        e.vendor_en || '', e.desc || '', e.desc_en || '', e.intro || '', e.intro_en || ''
-      ].concat((e.tags || []).map(function (g) {
-        return g + ' ' + (TAG_EN[g] || '');
-      })).concat(extraHay).join(' ');
+      var hay = searchText(e);
 
       /* 产品卡片：整卡是一个打开弹窗的按钮。官方链接放在弹窗里，
          卡片本身不再嵌套 <a>，避免点击区域与可访问名称打架。 */
@@ -276,23 +278,26 @@
 
     /* #list 的内容：按板块分组、组内排序。抽出来是为了让预渲染脚本能生成
        和浏览器逐字节一致的那一版（默认状态：中文 / 全部板块 / 推荐排序 / 无搜索词）。
-       返回 shown 是给 #empty 的显隐用的。 */
+       opts.limit 仅用于首页限条，不影响 shown 返回的总条数。 */
     function blocksHtml(hit, opts) {
       opts = opts || {};
       var html = '';
       var shown = 0;
+      var limit = opts.limit > 0 ? opts.limit : 0;
       var sec = st().sec || 'all';
       var topicLinks = opts.topicLinks || {};
       SECS.forEach(function (s) {
-        var list = sortList(hit.filter(function (e) { return e.section === s.key; }));
-        if (!list.length) return;
-        shown += list.length;
+        var full = sortList(hit.filter(function (e) { return e.section === s.key; }));
+        if (!full.length) return;
+        var total = full.length;
+        var list = limit ? full.slice(0, limit) : full;
+        shown += total;
         var blurb = isEn() ? (s.desc_en || s.desc) : (s.desc || s.desc_en);
         /* 单板块视图不重复渲染板块标题：侧栏和面包屑已经说过同一个词了；
            主题页也传 noSectionHead —— 页面 H1 就是主题名，板块标题反而是噪音 */
         var head = sec === 'all' && !opts.noSectionHead
           ? '<h2 class="block-head"><span>' + esc(isEn() ? s.en : s.zh) + '</span>' +
-            '<span class="block-n">' + list.length + '</span></h2>'
+            '<span class="block-n">' + total + '</span></h2>'
           : '';
         var more = topicLinks[s.key]
           ? '<a class="block-more" href="' + esc(topicLinks[s.key]) + '">' +
@@ -313,19 +318,28 @@
           body = s.groups.map(function (g) {
             var items = list.filter(function (e) { return (e.group || s.groups[0].key) === g.key; });
             if (!items.length) return '';
+            var groupTotal = full.filter(function (e) { return (e.group || s.groups[0].key) === g.key; }).length;
             return '<div class="group" data-group="' + esc(g.key) + '">' +
               '<' + gh + ' class="group-head"><span>' + esc(isEn() ? g.en : g.zh) + '</span>' +
-              '<span class="group-n">' + items.length + '</span></' + gh + '>' +
+              '<span class="group-n">' + groupTotal + '</span></' + gh + '>' +
               '<div class="grid">' + items.map(function (e) { return card(e, opts); }).join('') + '</div>' +
             '</div>';
           }).join('');
         }
+        var foot = limit && topicLinks[s.key]
+          ? '<div class="block-foot"><a class="block-all" href="' + esc(topicLinks[s.key]) + '">' +
+            '<span>' + esc(t('查看更多', 'View more')) + '</span>' +
+            '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">' +
+            '<path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>' +
+            '</svg></a></div>'
+          : '';
         html += '<section class="block" data-sec="' + esc(s.key) + '"' +
           (opts.noSectionId ? '' : ' id="sec-' + esc(s.key) + '"') +
           ' style="--cat:' + esc(s.color || '') + '">' +
           head +
           intro +
           body +
+          foot +
         '</section>';
       });
       return { html: html, shown: shown };
@@ -334,7 +348,7 @@
     return {
       SECS: SECS, byKey: byKey, ALL: ALL,
       esc: esc, t: t, desc: desc, fmtStar: fmtStar, tagLabel: tagLabel,
-      markHtml: markHtml, sortList: sortList,
+      searchText: searchText, markHtml: markHtml, sortList: sortList,
       card: card, blocksHtml: blocksHtml
     };
   }

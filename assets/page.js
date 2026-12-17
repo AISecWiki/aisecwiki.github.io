@@ -1,12 +1,12 @@
-/* 全站唯一的浏览器端脚本：首页和主题页共用。站点是纯静态文档，内容全部预渲染，
-   这里只做四件事：挂 logo、把 localStorage 里的主题/语言应用到 <html>、接上切换
-   按钮、把页脚日期填上。不渲染任何内容。
+/* 全站唯一的浏览器端脚本：首页和主题页共用。站点内容是预渲染的静态文档，
+   这里负责挂 logo、把 localStorage 里的主题/语言应用到 <html>、接上切换按钮、
+   把页脚日期填上，并在首页搜索时按需用 render.js 渲染全量命中结果。
  *
  * 两种双语文案的机制不一样：
  *   - 主题页：zh/en 两版文本都在 DOM 里，CSS 按 html[data-lang] 显隐（.i18n-*、
  *     [data-lang-group]），脚本不碰文本。
  *   - 首页：元素上带 data-zh / data-en 两个属性，由这里的 applyLang() 直接换
- *     textContent（整页静态生成，没有别的重绘途径）。 */
+ *     textContent；搜索结果是动态插入的 zh/en 两组，继续沿用 data-lang-group。 */
 (function () {
   'use strict';
 
@@ -112,16 +112,19 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  /* ── 顶栏搜索：只过滤已预渲染的卡片，不发请求、不渲染新内容 ──
-     命中文本是卡片上的 data-search（中英双语），所以搜中文或英文都能
-     命中同一条目，切换语言不改变结果。关闭时清空查询并回到当前分区；
-     支持 /#search 直接打开、?q= 预填查询。 */
+  /* ── 顶栏搜索：在浏览器里合并完整数据，覆盖全部条目渲染命中结果 ──
+     首页静态列表每个板块只展示前 N 张卡片，搜索不能只看 DOM；首次搜索时
+     用 data/entries.js + data/site-catalog.js 按构建期同样的规则合并出完整
+     AISecPedia 数据集，再用 assets/render.js 渲染命中的卡片。检索文本为
+     中英双语，所以搜中文或英文都能命中同一条目，切换语言不改变结果。
+     关闭时清空查询并回到当前分区；支持 /#search 直接打开、?q= 预填查询。 */
   var searchPanel = document.getElementById('search-panel');
   var searchToggle = document.getElementById('search-toggle');
   var searchInput = document.getElementById('search-input');
   var searchCount = document.getElementById('search-count');
   var searchClose = document.getElementById('search-close');
   var listEmpty = document.getElementById('list-empty');
+  var searchResults = document.getElementById('search-results');
 
   /* ── 首页分区切换：左侧目录一次只显示一个分区 ──────────────
      首页 #list 里每个 .block 都带 data-sec，左侧 .topic-item[data-section]
@@ -130,6 +133,12 @@
      板块里命中的条目，清空或关闭搜索后回到当前分区。无 JS 时 CSS 不隐藏，
      退化为原来的整页列表。 */
   var homeList = document.getElementById('list');
+  var homeGroups = [];
+  if (homeList) {
+    Array.prototype.forEach.call(homeList.children, function (el) {
+      if (el.hasAttribute('data-lang-group')) homeGroups.push(el);
+    });
+  }
   var homeTabs = homeList
     ? Array.prototype.slice.call(document.querySelectorAll('#topics .topic-item[data-section]'))
     : [];
@@ -140,6 +149,113 @@
   });
   var homeDefault = homeSecs[0] || '';
   var homeActive = homeDefault;
+  var searchTopicLinks = {};
+  if (homeList) {
+    document.querySelectorAll('#topics .topic-row').forEach(function (row) {
+      var item = row.querySelector('.topic-item[data-section]');
+      var page = row.querySelector('.topic-page[href]');
+      if (item && page) searchTopicLinks[item.getAttribute('data-section')] = page.getAttribute('href');
+    });
+  }
+
+  var searchEngine = null;
+  var searchEngineFailed = false;
+
+  function buildSearchEngine() {
+    if (searchEngine) return searchEngine;
+    if (searchEngineFailed || !homeList || !searchResults) return null;
+    var api = window.AISECPEDIARender;
+    var A = window.AISECPEDIA;
+    var C = window.AISECWIKI_CATALOG || { sections: [], entries: [] };
+    if (!api || typeof api.create !== 'function' || !A) {
+      searchEngineFailed = true;
+      return null;
+    }
+    var D = {
+      updated: A.updated || '',
+      sections: (A.sections || []).map(function (s) { return Object.assign({}, s); }),
+      entries: (A.entries || []).map(function (e) { return Object.assign({}, e); })
+    };
+    if (C.updated && (!D.updated || C.updated > D.updated)) D.updated = C.updated;
+    var byKey = {};
+    D.sections.forEach(function (s) { if (s && s.key) byKey[s.key] = s; });
+    (C.sections || []).forEach(function (s) {
+      if (!s || !s.key) return;
+      if (byKey[s.key]) Object.assign(byKey[s.key], s);
+      else {
+        var copy = Object.assign({}, s);
+        D.sections.push(copy);
+        byKey[s.key] = copy;
+      }
+    });
+    var names = {};
+    D.entries.forEach(function (e) { if (e && e.name) names[e.name] = 1; });
+    (C.entries || []).forEach(function (e) {
+      if (!e || !e.name || names[e.name]) return;
+      var copy = Object.assign({}, e);
+      D.entries.push(copy);
+      names[e.name] = 1;
+    });
+    var standards = null;
+    var datasets = null;
+    var resIdx = -1;
+    D.sections.forEach(function (s, i) {
+      if (s.key === 'standards') standards = s;
+      else if (s.key === 'datasets') datasets = s;
+      else if (s.key === 'resources') resIdx = i;
+    });
+    if (!standards || !datasets) {
+      searchEngineFailed = true;
+      return null;
+    }
+    D.entries.forEach(function (e) {
+      if (e.section !== 'resources') return;
+      e.section = (e.tags || []).indexOf('标准') >= 0 ? 'standards' : 'datasets';
+    });
+    var rest = D.sections.filter(function (s) {
+      return s.key !== 'resources' && s.key !== 'standards' && s.key !== 'datasets';
+    });
+    var at = resIdx < 0 ? 0 : resIdx;
+    D.sections = rest.slice(0, at).concat([standards, datasets], rest.slice(at));
+    var RZ = api.create(D, function () { return { lang: 'zh', sec: 'all', sort: 'default' }; });
+    var RE = api.create(D, function () { return { lang: 'en', sec: 'all', sort: 'default' }; });
+    searchEngine = {
+      RZ: RZ,
+      RE: RE,
+      items: RZ.ALL.map(function (e) {
+        return { e: e, hay: RZ.searchText(e).toLowerCase() };
+      })
+    };
+    return searchEngine;
+  }
+
+  function clearSearchResults() {
+    if (!searchResults) return;
+    searchResults.hidden = true;
+    searchResults.textContent = '';
+  }
+
+  function renderSearchResults(q) {
+    var engine = buildSearchEngine();
+    if (!engine) return 0;
+    var tokens = q.split(/\s+/);
+    var matches = [];
+    engine.items.forEach(function (it) {
+      var ok = tokens.every(function (tk) { return it.hay.indexOf(tk) >= 0; });
+      if (ok) matches.push(it.e);
+    });
+    if (!matches.length) {
+      clearSearchResults();
+      return 0;
+    }
+    var opts = { noSectionId: true, topicLinks: searchTopicLinks };
+    searchResults.innerHTML =
+      '<div data-lang-group="zh">' + engine.RZ.blocksHtml(matches, opts).html + '</div>' +
+      '<div data-lang-group="en">' + engine.RE.blocksHtml(matches, opts).html + '</div>';
+    searchResults.hidden = false;
+    mountLogos();
+    return matches.length;
+  }
 
   function sectionFromHash(h) {
     var m = /^#(?:sec-)?([a-z0-9-]+)$/i.exec(h || '');
@@ -166,25 +282,14 @@
   function applyHome(raw) {
     if (!homeList) return;
     var q = String(raw === undefined ? homeQuery() : raw).trim().toLowerCase();
-    var tokens = q ? q.split(/\s+/) : [];
+    var n = 0;
     if (q) {
-      homeList.querySelectorAll('.card').forEach(function (c) {
-        var hay = (c.getAttribute('data-search') || c.textContent || '').toLowerCase();
-        var ok = tokens.every(function (tk) { return hay.indexOf(tk) >= 0; });
-        c.hidden = !ok;
-      });
-      homeList.querySelectorAll('.block').forEach(function (b) {
-        var any = Array.prototype.some.call(b.querySelectorAll('.card'), function (c) { return !c.hidden; });
-        b.hidden = !any;
-      });
-      homeList.querySelectorAll('.group').forEach(function (g) {
-        var any = Array.prototype.some.call(g.querySelectorAll('.card'), function (c) { return !c.hidden; });
-        g.hidden = !any;
-      });
       root.setAttribute('data-home-sec', 'all');
+      homeGroups.forEach(function (g) { g.hidden = true; });
+      n = renderSearchResults(q);
     } else {
-      homeList.querySelectorAll('.card').forEach(function (c) { c.hidden = false; });
-      homeList.querySelectorAll('.group').forEach(function (g) { g.hidden = false; });
+      clearSearchResults();
+      homeGroups.forEach(function (g) { g.hidden = false; });
       homeList.querySelectorAll('.block').forEach(function (b) {
         b.hidden = b.getAttribute('data-sec') !== homeActive;
       });
@@ -194,8 +299,6 @@
       if (t.getAttribute('data-section') === homeActive) t.setAttribute('aria-current', 'true');
       else t.removeAttribute('aria-current');
     });
-    var group = homeList.querySelector('[data-lang-group="zh"]');
-    var n = group ? group.querySelectorAll('.card:not([hidden])').length : 0;
     if (listEmpty) listEmpty.hidden = !(q && !n);
     if (searchCount) {
       searchCount.textContent = q
@@ -531,10 +634,12 @@
     detailTrigger = null;
   }
 
-  document.querySelectorAll('.card-product, .card-scholar').forEach(function (card) {
-    var hit = card.querySelector('.card-hit');
+  document.addEventListener('click', function (e) {
+    var hit = e.target && e.target.closest ? e.target.closest('.card-hit') : null;
     if (!hit) return;
-    hit.addEventListener('click', function () { openDetailModal(card, hit); });
+    var card = hit.closest('.card-product, .card-scholar');
+    if (!card) return;
+    openDetailModal(card, hit);
   });
   if (detailModalClose) detailModalClose.addEventListener('click', closeDetailModal);
   if (detailModal) {
