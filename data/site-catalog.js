@@ -16,16 +16,16 @@ window.AISECWIKI_CATALOG = {
   "sections": [
     {
       "key": "standards",
-      "zh": "标准",
-      "en": "Standards",
+      "zh": "行业标准",
+      "en": "Industry Standards",
       "color": "#B8893F",
       "desc": "官方标准、治理框架与合规文本 —— 写方案、做评审时逐条对照。",
       "desc_en": "Official standards, governance frameworks and compliance texts — clause-by-clause references for proposals and reviews."
     },
     {
       "key": "datasets",
-      "zh": "数据集",
-      "en": "Datasets",
+      "zh": "评测数据集",
+      "en": "Evaluation Datasets",
       "color": "#FB5607",
       "desc": "评测基准、安全数据集与攻击实现 —— 红队与对齐评测的可复现输入。",
       "desc_en": "Benchmarks, safety datasets and attack implementations — reproducible inputs for red-team and alignment evaluation."

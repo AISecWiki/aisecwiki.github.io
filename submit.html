@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>提交收录｜AI 安全百科</title>
-<meta name="description" content="推荐评测基准、攻击实现或数据集。表单内容会预填进 GitHub issue，人工核对后收录。">
+<meta name="description" content="推荐 AI 安全领域的行业标准、评测数据集、学者、期刊、会议、红队产品或其它条目。表单内容会预填进 GitHub issue，人工核对后收录。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aisecwiki.github.io/submit.html">
 <meta property="og:site_name" content="AI 安全百科">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=20261217a">
+<link rel="stylesheet" href="assets/style.css?v=20261217c">
 <!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 assets/page.js。 -->
 <script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
 </head>
@@ -42,7 +42,7 @@
     <nav class="topnav">
       <a class="nav-link" href="./">
         <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        <span data-zh="全部收录" data-en="All entries">全部收录</span>
+        <span data-zh="首页" data-en="Home">首页</span>
       </a>
       <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · aisecwiki.github.io">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
@@ -59,7 +59,7 @@
   <header class="submit-hero">
     <p class="hero-kicker">SUBMIT</p>
     <h1 class="submit-title" data-zh="提交收录" data-en="Submit an entry">提交收录</h1>
-    <p class="submit-lede" data-zh="推荐评测基准、攻击实现或数据集。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。" data-en="Recommend a benchmark, attack implementation or dataset. Submitting takes you to a pre-filled GitHub issue — sign in and press Submit. Entries are reviewed before they go in.">推荐评测基准、攻击实现或数据集。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。</p>
+    <p class="submit-lede" data-zh="推荐 AI 安全领域的行业标准、评测数据集、学者、期刊、会议、红队产品或其它条目。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。" data-en="Recommend an industry standard, evaluation dataset, scholar, journal, conference, red-team product or other entry in AI security. Submitting takes you to a pre-filled GitHub issue — sign in and press Submit. Entries are reviewed before they go in.">推荐 AI 安全领域的行业标准、评测数据集、学者、期刊、会议、红队产品或其它条目。填完表单会跳转到 GitHub 的新建 issue 页，内容已帮你预填好——登录 GitHub，按一次 Submit 就发出。人工核对后才会收录。</p>
   </header>
 
   <form class="submit-form" id="submit-form" novalidate>
@@ -76,16 +76,19 @@
     <div class="form-row">
       <label class="form-label" for="f-kind" data-zh="类型" data-en="Kind">类型</label>
       <select class="form-input" id="f-kind" name="kind">
-        <option value="评测基准" data-zh="评测基准" data-en="Benchmark">评测基准</option>
-        <option value="数据集" data-zh="数据集" data-en="Dataset">数据集</option>
-        <option value="攻击实现" data-zh="攻击实现" data-en="Attack implementation">攻击实现</option>
+        <option value="行业标准" data-zh="行业标准" data-en="Industry Standards">行业标准</option>
+        <option value="评测数据集" data-zh="评测数据集" data-en="Evaluation Datasets">评测数据集</option>
+        <option value="学者" data-zh="学者" data-en="Scholar">学者</option>
+        <option value="期刊" data-zh="期刊" data-en="Journal">期刊</option>
+        <option value="会议" data-zh="会议" data-en="Conference">会议</option>
+        <option value="红队产品" data-zh="红队产品" data-en="Red-team product">红队产品</option>
         <option value="其他" data-zh="其他" data-en="Other">其他</option>
       </select>
     </div>
     <div class="form-row">
       <label class="form-label" for="f-desc" data-zh="简介" data-en="Description">简介</label>
       <textarea class="form-input" id="f-desc" name="desc" maxlength="500" required
-        placeholder="一两句话说明它是什么、复现入口在哪" data-zh-placeholder="一两句话说明它是什么、复现入口在哪" data-en-placeholder="What it is and where to run it, in one or two sentences"></textarea>
+        placeholder="一两句话说明它是什么、有什么特点" data-zh-placeholder="一两句话说明它是什么、有什么特点" data-en-placeholder="What it is and what it offers, in one or two sentences"></textarea>
     </div>
     <div class="form-row">
       <label class="form-label" for="f-desc-en" data-zh="英文简介（可选）" data-en="English description (optional)">英文简介（可选）</label>
@@ -124,7 +127,7 @@
   </div>
 </footer>
 
-<script src="assets/page.js?v=20261217a"></script>
+<script src="assets/page.js?v=20261217c"></script>
 <script>
 /* 表单不发送任何请求：把字段拼成预填好的 GitHub 新建 issue 链接。 */
 (function () {

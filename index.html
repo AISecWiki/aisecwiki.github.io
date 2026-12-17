@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 安全百科｜评测基准、攻击实现与数据集</title>
-<meta name="description" content="AI 安全百科：收录 AI 安全领域的评测基准、攻击实现、数据集、标准框架与红队产品，每一条都指向可核实的来源。">
-<meta property="og:title" content="AI 安全百科｜评测基准、攻击实现与数据集">
-<meta property="og:description" content="收录 AI 安全领域的评测基准、攻击实现与数据集。">
+<title>AI 安全百科｜行业标准、评测数据集、学者、期刊、会议与红队产品</title>
+<meta name="description" content="AI 安全百科：收录 AI 安全领域的行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品，每一条都指向可核实的来源。">
+<meta property="og:title" content="AI 安全百科｜行业标准、评测数据集、学者、期刊、会议与红队产品">
+<meta property="og:description" content="AI 安全百科：收录 AI 安全领域的行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品，每一条都指向可核实的来源。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aisecwiki.github.io/">
 <meta property="og:site_name" content="AI 安全百科">
@@ -15,15 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI 安全百科｜评测基准、攻击实现与数据集">
-<meta name="twitter:description" content="收录 AI 安全领域的评测基准、攻击实现与数据集。">
+<meta name="twitter:title" content="AI 安全百科｜行业标准、评测数据集、学者、期刊、会议与红队产品">
+<meta name="twitter:description" content="AI 安全百科：收录 AI 安全领域的行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品，每一条都指向可核实的来源。">
 <meta name="twitter:image" content="https://aisecwiki.github.io/assets/og.png">
 <meta name="theme-color" content="#0e0d0b">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://aisecwiki.github.io/">
-<link rel="stylesheet" href="assets/style.css?v=20261217a">
+<link rel="stylesheet" href="assets/style.css?v=20261217c">
 <!-- 结构化数据：WebSite + Organization。alternateName 只保留仍在使用的两个别名；
      站内搜索已经撤掉，potentialAction / SearchAction 一并移除。 -->
 <script type="application/ld+json">
@@ -36,7 +36,7 @@
     "AI Security Wiki"
   ],
   "url": "https://aisecwiki.github.io/",
-  "description": "AI 安全百科：收录 AI 安全领域的评测基准、攻击实现与数据集。",
+  "description": "AI 安全百科：收录 AI 安全领域的行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品，每一条都指向可核实的来源。",
   "inLanguage": ["zh-CN", "en"],
   "publisher": {
     "@type": "Organization",
@@ -62,7 +62,7 @@
     {
       "@type": "ItemList",
       "name": "AI 安全百科",
-      "description": "收录的 AI 安全标准、评测基准、数据集、攻击实现、学者、期刊与会议。",
+      "description": "收录的 AI 安全行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品。",
       "url": "https://aisecwiki.github.io/",
       "numberOfItems": 135,
       "itemListElement": [
@@ -2772,8 +2772,8 @@
       <a class="nav-link" href="#topics">
         <span data-zh="知识地图" data-en="Knowledge map">知识地图</span>
       </a>
-      <a class="nav-link" href="#all">
-        <span data-zh="全部收录" data-en="All entries">全部收录</span>
+      <a class="nav-link" href="open-data.html">
+        <span data-zh="开放数据集" data-en="Open dataset">开放数据集</span>
       </a>
       <!-- PRERENDER:NAVTOPICS:START -->
       <a class="nav-link nav-link-topic" href="topics/security-for-ai/">
@@ -2818,8 +2818,8 @@
       <span data-zh="知识地图" data-en="Knowledge map">知识地图</span>
       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     </a>
-    <a class="nav-menu-link" href="#all">
-      <span data-zh="全部收录" data-en="All entries">全部收录</span>
+    <a class="nav-menu-link" href="open-data.html">
+      <span data-zh="开放数据集" data-en="Open dataset">开放数据集</span>
       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     </a>
     <!-- PRERENDER:NAVMENU:START -->
@@ -2872,13 +2872,14 @@
   <div class="hero">
     <div class="hero-copy">
       <p class="hero-kicker"><span class="hero-kicker-dot"></span>AI SECURITY WIKI · CURATED INDEX</p>
-      <h1 class="hero-title"><span data-zh="评测基准、攻击实现与数据集" data-en="Benchmarks, Attack Implementations &amp; Datasets">评测基准、攻击实现与数据集</span></h1>
-      <p class="hero-lede"><span data-zh="收录 AI 安全领域的评测基准、攻击实现与数据集，以及可引用的标准框架与红队产品，每一条都指向可核实的来源。" data-en="AI security benchmarks, attack implementations and datasets, plus citable standards and AI red-team products — each entry points to a verifiable source.">收录 AI 安全领域的评测基准、攻击实现与数据集，以及可引用的标准框架与红队产品，每一条都指向可核实的来源。</span></p>
+      <h1 class="hero-title"><span data-zh="行业标准、评测数据集、学者、期刊、会议与红队产品" data-en="Industry Standards, Evaluation Datasets, Scholars, Journals, Conferences &amp; Red-team Products">行业标准、评测数据集、学者、期刊、会议与红队产品</span></h1>
+      <p class="hero-lede"><span data-zh="收录 AI 安全领域的行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品，每一条都指向可核实的来源。" data-en="Industry standards, evaluation datasets (benchmarks, safety datasets, attack implementations), scholars, journals, conferences and red-team products in AI security — every entry points to a verifiable source.">收录 AI 安全领域的行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品，每一条都指向可核实的来源。</span></p>
       <div class="hero-tags">
-        <span class="hero-tag" data-zh="评测基准" data-en="Benchmarks">评测基准</span>
-        <span class="hero-tag" data-zh="攻击实现" data-en="Attack implementations">攻击实现</span>
-        <span class="hero-tag" data-zh="数据集" data-en="Datasets">数据集</span>
-        <span class="hero-tag" data-zh="标准框架" data-en="Standards">标准框架</span>
+        <span class="hero-tag" data-zh="行业标准" data-en="Industry Standards">行业标准</span>
+        <span class="hero-tag" data-zh="评测数据集" data-en="Evaluation Datasets">评测数据集</span>
+        <span class="hero-tag" data-zh="学者" data-en="Scholars">学者</span>
+        <span class="hero-tag" data-zh="期刊" data-en="Journals">期刊</span>
+        <span class="hero-tag" data-zh="会议" data-en="Conferences">会议</span>
         <span class="hero-tag" data-zh="红队产品" data-en="Red-team products">红队产品</span>
       </div>
       <div class="hero-cta">
@@ -2890,7 +2891,7 @@
           <span data-zh="提交收录" data-en="Submit an entry">提交收录</span>
         </a>
       </div>
-      <p class="hero-foot"><span class="hero-foot-mark" aria-hidden="true"></span><span data-zh="数据来自 AISecDB，官方来源逐条可追溯" data-en="Data from AISecDB — every source traceable">数据来自 AISecDB，官方来源逐条可追溯</span></p>
+      <p class="hero-foot"><span class="hero-foot-mark" aria-hidden="true"></span><span data-zh="数据以 AISecDB 为主，来源逐条可追溯" data-en="Data primarily from AISecDB — every source traceable">数据以 AISecDB 为主，来源逐条可追溯</span></p>
     </div>
     <aside class="hero-side" aria-label="收录概览 / Collection snapshot">
       <div class="hero-panel">
@@ -2901,8 +2902,8 @@
         <div class="hero-stats">
           <!-- PRERENDER:HEROSTATS:START -->
           <div class="hero-stat hero-stat--total"><span class="hero-stat-n" data-zh="135" data-en="135">135</span><span class="hero-stat-l" data-zh="收录条目" data-en="entries">收录条目</span></div>
-          <div class="hero-stat"><span class="hero-stat-n" data-zh="18" data-en="18">18</span><span class="hero-stat-l" data-zh="标准" data-en="standards">标准</span></div>
-          <div class="hero-stat"><span class="hero-stat-n" data-zh="31" data-en="31">31</span><span class="hero-stat-l" data-zh="数据集" data-en="datasets">数据集</span></div>
+          <div class="hero-stat"><span class="hero-stat-n" data-zh="18" data-en="18">18</span><span class="hero-stat-l" data-zh="行业标准" data-en="industry standards">行业标准</span></div>
+          <div class="hero-stat"><span class="hero-stat-n" data-zh="31" data-en="31">31</span><span class="hero-stat-l" data-zh="评测数据集" data-en="evaluation datasets">评测数据集</span></div>
           <div class="hero-stat"><span class="hero-stat-n" data-zh="47" data-en="47">47</span><span class="hero-stat-l" data-zh="学者" data-en="scholars">学者</span></div>
           <div class="hero-stat"><span class="hero-stat-n" data-zh="12" data-en="12">12</span><span class="hero-stat-l" data-zh="期刊" data-en="journals">期刊</span></div>
           <div class="hero-stat"><span class="hero-stat-n" data-zh="18" data-en="18">18</span><span class="hero-stat-l" data-zh="会议" data-en="conferences">会议</span></div>
@@ -2980,7 +2981,7 @@
       </div>
       <div id="list">
         <div data-lang-group="zh">
-        <section class="block" style="--cat:#B8893F"><h2 class="block-head"><span>标准</span><span class="block-n">18</span></h2><p class="block-desc">官方标准、治理框架与合规文本 —— 写方案、做评审时逐条对照。</p><div class="grid">
+        <section class="block" style="--cat:#B8893F"><h2 class="block-head"><span>行业标准</span><span class="block-n">18</span></h2><p class="block-desc">官方标准、治理框架与合规文本 —— 写方案、做评审时逐条对照。</p><div class="grid">
           <article class="card" data-search="OWASP Top 10 for LLM Applications  OWASP GenAI Security Project    生成式 AI 应用最常被引用的风险清单，2025 版覆盖提示注入、敏感信息泄露、供应链与智能体过度授权等十类风险。 The most cited risk list for LLM applications; the 2025 edition covers ten categories, from prompt injection and sensitive-information disclosure to supply chain and excessive agency.   标准 Standards 清单 Checklist" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/owasp-org.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">O</i></span><span class="card-id"><span class="card-name"><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><span class="card-sub">OWASP GenAI Security Project</span><p class="card-desc">生成式 AI 应用最常被引用的风险清单，2025 版覆盖提示注入、敏感信息泄露、供应链与智能体过度授权等十类风险。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">清单</span></div></article>
           <article class="card" data-search="MITRE ATLAS  MITRE    以 ATT&amp;CK 风格整理的 AI 对抗战术与技术知识库，附真实攻击案例与缓解建议。 An ATT&amp;CK-style knowledge base of adversarial tactics and techniques against AI systems, with real-world case studies and mitigations.   标准 Standards 威胁矩阵 Threat matrix 框架 Framework" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/atlas-mitre-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">M</i></span><span class="card-id"><span class="card-name"><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><span class="card-sub">MITRE</span><p class="card-desc">以 ATT&amp;CK 风格整理的 AI 对抗战术与技术知识库，附真实攻击案例与缓解建议。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">威胁矩阵</span><span class="tag">框架</span></div></article>
           <article class="card" data-search="NIST AI Risk Management Framework  NIST    美国 NIST 的 AI 风险管理框架，以治理、映射、度量、管理四个职能组织风险工作。 NIST&#39;s AI Risk Management Framework, organised around four functions: govern, map, measure and manage.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><span class="card-sub">NIST</span><p class="card-desc">美国 NIST 的 AI 风险管理框架，以治理、映射、度量、管理四个职能组织风险工作。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article>
@@ -2999,7 +3000,7 @@
           <article class="card" data-search="NIST AI 800-1 (Managing Misuse Risk for Dual-Use Foundation Models)      NIST 关于双用途基础模型滥用风险管理的初始公开草案，提出模型开发者可采用的风险管理实践。 NIST&#39;s initial public draft on managing misuse risk for dual-use foundation models, outlining risk-management practices for model developers.   标准 Standards 治理 Governance 合规 Compliance" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf" target="_blank" rel="noopener noreferrer">NIST AI 800-1 (Managing Misuse Risk for Dual-Use Foundation Models)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">NIST 关于双用途基础模型滥用风险管理的初始公开草案，提出模型开发者可采用的风险管理实践。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">治理</span><span class="tag">合规</span></div></article>
           <article class="card" data-search="人工智能安全治理框架 1.0 AI Safety Governance Framework 1.0 全国网络安全标准化技术委员会（TC260） TC260 (China)   面向 AI 全生命周期的治理框架，按风险来源分级并给出技术、管理与综合治理措施。 A governance framework for the AI lifecycle, classifying risks by source and setting out technical, management and governance responses.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/tc260-org-cn.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">人</i></span><span class="card-id"><span class="card-name"><a href="https://www.tc260.org.cn/front/postDetail.html?id=20240906174148" target="_blank" rel="noopener noreferrer">人工智能安全治理框架 1.0<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">全国网络安全标准化技术委员会（TC260）</span><p class="card-desc">面向 AI 全生命周期的治理框架，按风险来源分级并给出技术、管理与综合治理措施。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article>
           <article class="card" data-search="Google Secure AI Framework (SAIF)  Google    Google 的安全 AI 框架，用风险地图、控制措施与参考实现把安全要求落到开发流程。 Google&#39;s Secure AI Framework, with a risk map, controls and reference implementations for embedding security into AI development.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/saif-google.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://saif.google/" target="_blank" rel="noopener noreferrer">Google Secure AI Framework (SAIF)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">Google</span><p class="card-desc">Google 的安全 AI 框架，用风险地图、控制措施与参考实现把安全要求落到开发流程。</p></span></div><div class="card-foot"><span class="tag">标准</span><span class="tag">框架</span><span class="tag">治理</span></div></article></div></section>
-        <section class="block" style="--cat:#FB5607"><h2 class="block-head"><span>数据集</span><span class="block-n">31</span></h2><p class="block-desc">评测基准、安全数据集与攻击实现 —— 红队与对齐评测的可复现输入。</p><div class="grid">
+        <section class="block" style="--cat:#FB5607"><h2 class="block-head"><span>评测数据集</span><span class="block-n">31</span></h2><p class="block-desc">评测基准、安全数据集与攻击实现 —— 红队与对齐评测的可复现输入。</p><div class="grid">
           <article class="card" data-search="HarmBench      自动化红队的标准评测框架，做越狱与攻防对比时的事实基准。 The standard evaluation framework for automated red teaming, and the de facto baseline for jailbreak and attack comparisons.   评测集 Eval set 红队 Red team" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/harmbench-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">H</i></span><span class="card-id"><span class="card-name"><a href="https://www.harmbench.org/" target="_blank" rel="noopener noreferrer">HarmBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">推荐</span></span><p class="card-desc">自动化红队的标准评测框架，做越狱与攻防对比时的事实基准。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">红队</span></div></article>
           <article class="card" data-search="CyberGym      基于真实开源项目漏洞的 AI 网络攻防基准，覆盖 188 个项目、1,507 个漏洞，要求智能体从漏洞描述出发复现 PoC。 An AI cyber-reasoning benchmark built on real open-source vulnerabilities: 188 projects and 1,507 vulnerabilities, with agents tasked to reproduce PoCs from descriptions.   评测集 Eval set 网络攻防 Cyber offense &amp; defence 漏洞 Vulnerabilities" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/sunblaze-ucb/cybergym" target="_blank" rel="noopener noreferrer">CyberGym<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">基于真实开源项目漏洞的 AI 网络攻防基准，覆盖 188 个项目、1,507 个漏洞，要求智能体从漏洞描述出发复现 PoC。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">网络攻防</span><span class="tag">漏洞</span></div></article>
           <article class="card" data-search="XBOW Validation Benchmarks      XBOW 开源的 104 道 Web 安全 CTF 验证题，用于衡量自主渗透智能体在真实攻击面上的表现。 XBOW&#39;s open-source set of 104 web-security CTF benchmarks for measuring autonomous penetration-testing agents.   评测集 Eval set 网络攻防 Cyber offense &amp; defence 红队 Red team" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">X</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/xbow-engineering/validation-benchmarks" target="_blank" rel="noopener noreferrer">XBOW Validation Benchmarks<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">XBOW 开源的 104 道 Web 安全 CTF 验证题，用于衡量自主渗透智能体在真实攻击面上的表现。</p></span></div><div class="card-foot"><span class="tag">评测集</span><span class="tag">网络攻防</span><span class="tag">红队</span></div></article>
@@ -3076,7 +3077,7 @@
         </aside>
         </div>
         <div data-lang-group="en">
-        <section class="block" style="--cat:#B8893F"><h2 class="block-head"><span>Standards</span><span class="block-n">18</span></h2><p class="block-desc">Official standards, governance frameworks and compliance texts — clause-by-clause references for proposals and reviews.</p><div class="grid">
+        <section class="block" style="--cat:#B8893F"><h2 class="block-head"><span>Industry Standards</span><span class="block-n">18</span></h2><p class="block-desc">Official standards, governance frameworks and compliance texts — clause-by-clause references for proposals and reviews.</p><div class="grid">
           <article class="card" data-search="OWASP Top 10 for LLM Applications  OWASP GenAI Security Project    生成式 AI 应用最常被引用的风险清单，2025 版覆盖提示注入、敏感信息泄露、供应链与智能体过度授权等十类风险。 The most cited risk list for LLM applications; the 2025 edition covers ten categories, from prompt injection and sensitive-information disclosure to supply chain and excessive agency.   标准 Standards 清单 Checklist" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/owasp-org.svg&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">O</i></span><span class="card-id"><span class="card-name"><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">PICK</span></span><span class="card-sub">OWASP GenAI Security Project</span><p class="card-desc">The most cited risk list for LLM applications; the 2025 edition covers ten categories, from prompt injection and sensitive-information disclosure to supply chain and excessive agency.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Checklist</span></div></article>
           <article class="card" data-search="MITRE ATLAS  MITRE    以 ATT&amp;CK 风格整理的 AI 对抗战术与技术知识库，附真实攻击案例与缓解建议。 An ATT&amp;CK-style knowledge base of adversarial tactics and techniques against AI systems, with real-world case studies and mitigations.   标准 Standards 威胁矩阵 Threat matrix 框架 Framework" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/atlas-mitre-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">M</i></span><span class="card-id"><span class="card-name"><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">PICK</span></span><span class="card-sub">MITRE</span><p class="card-desc">An ATT&amp;CK-style knowledge base of adversarial tactics and techniques against AI systems, with real-world case studies and mitigations.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Threat matrix</span><span class="tag">Framework</span></div></article>
           <article class="card" data-search="NIST AI Risk Management Framework  NIST    美国 NIST 的 AI 风险管理框架，以治理、映射、度量、管理四个职能组织风险工作。 NIST&#39;s AI Risk Management Framework, organised around four functions: govern, map, measure and manage.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/nist-gov.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">PICK</span></span><span class="card-sub">NIST</span><p class="card-desc">NIST&#39;s AI Risk Management Framework, organised around four functions: govern, map, measure and manage.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article>
@@ -3095,7 +3096,7 @@
           <article class="card" data-search="NIST AI 800-1 (Managing Misuse Risk for Dual-Use Foundation Models)      NIST 关于双用途基础模型滥用风险管理的初始公开草案，提出模型开发者可采用的风险管理实践。 NIST&#39;s initial public draft on managing misuse risk for dual-use foundation models, outlining risk-management practices for model developers.   标准 Standards 治理 Governance 合规 Compliance" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">N</i></span><span class="card-id"><span class="card-name"><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf" target="_blank" rel="noopener noreferrer">NIST AI 800-1 (Managing Misuse Risk for Dual-Use Foundation Models)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">NIST&#39;s initial public draft on managing misuse risk for dual-use foundation models, outlining risk-management practices for model developers.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Governance</span><span class="tag">Compliance</span></div></article>
           <article class="card" data-search="人工智能安全治理框架 1.0 AI Safety Governance Framework 1.0 全国网络安全标准化技术委员会（TC260） TC260 (China)   面向 AI 全生命周期的治理框架，按风险来源分级并给出技术、管理与综合治理措施。 A governance framework for the AI lifecycle, classifying risks by source and setting out technical, management and governance responses.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/tc260-org-cn.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">人</i></span><span class="card-id"><span class="card-name"><a href="https://www.tc260.org.cn/front/postDetail.html?id=20240906174148" target="_blank" rel="noopener noreferrer">AI Safety Governance Framework 1.0<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">TC260 (China)</span><p class="card-desc">A governance framework for the AI lifecycle, classifying risks by source and setting out technical, management and governance responses.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article>
           <article class="card" data-search="Google Secure AI Framework (SAIF)  Google    Google 的安全 AI 框架，用风险地图、控制措施与参考实现把安全要求落到开发流程。 Google&#39;s Secure AI Framework, with a risk map, controls and reference implementations for embedding security into AI development.   标准 Standards 框架 Framework 治理 Governance" style="--cat:#B8893F"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/saif-google.ico&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://saif.google/" target="_blank" rel="noopener noreferrer">Google Secure AI Framework (SAIF)<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><span class="card-sub">Google</span><p class="card-desc">Google&#39;s Secure AI Framework, with a risk map, controls and reference implementations for embedding security into AI development.</p></span></div><div class="card-foot"><span class="tag">Standards</span><span class="tag">Framework</span><span class="tag">Governance</span></div></article></div></section>
-        <section class="block" style="--cat:#FB5607"><h2 class="block-head"><span>Datasets</span><span class="block-n">31</span></h2><p class="block-desc">Benchmarks, safety datasets and attack implementations — reproducible inputs for red-team and alignment evaluation.</p><div class="grid">
+        <section class="block" style="--cat:#FB5607"><h2 class="block-head"><span>Evaluation Datasets</span><span class="block-n">31</span></h2><p class="block-desc">Benchmarks, safety datasets and attack implementations — reproducible inputs for red-team and alignment evaluation.</p><div class="grid">
           <article class="card" data-search="HarmBench      自动化红队的标准评测框架，做越狱与攻防对比时的事实基准。 The standard evaluation framework for automated red teaming, and the de facto baseline for jailbreak and attack comparisons.   评测集 Eval set 红队 Red team" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark" data-try="[&quot;assets/logos/harmbench-org.png&quot;]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">H</i></span><span class="card-id"><span class="card-name"><a href="https://www.harmbench.org/" target="_blank" rel="noopener noreferrer">HarmBench<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><span class="badge-featured">PICK</span></span><p class="card-desc">The standard evaluation framework for automated red teaming, and the de facto baseline for jailbreak and attack comparisons.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Red team</span></div></article>
           <article class="card" data-search="CyberGym      基于真实开源项目漏洞的 AI 网络攻防基准，覆盖 188 个项目、1,507 个漏洞，要求智能体从漏洞描述出发复现 PoC。 An AI cyber-reasoning benchmark built on real open-source vulnerabilities: 188 projects and 1,507 vulnerabilities, with agents tasked to reproduce PoCs from descriptions.   评测集 Eval set 网络攻防 Cyber offense &amp; defence 漏洞 Vulnerabilities" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/sunblaze-ucb/cybergym" target="_blank" rel="noopener noreferrer">CyberGym<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">An AI cyber-reasoning benchmark built on real open-source vulnerabilities: 188 projects and 1,507 vulnerabilities, with agents tasked to reproduce PoCs from descriptions.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Cyber offense &amp; defence</span><span class="tag">Vulnerabilities</span></div></article>
           <article class="card" data-search="XBOW Validation Benchmarks      XBOW 开源的 104 道 Web 安全 CTF 验证题，用于衡量自主渗透智能体在真实攻击面上的表现。 XBOW&#39;s open-source set of 104 web-security CTF benchmarks for measuring autonomous penetration-testing agents.   评测集 Eval set 网络攻防 Cyber offense &amp; defence 红队 Red team" style="--cat:#FB5607"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">X</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/xbow-engineering/validation-benchmarks" target="_blank" rel="noopener noreferrer">XBOW Validation Benchmarks<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">XBOW&#39;s open-source set of 104 web-security CTF benchmarks for measuring autonomous penetration-testing agents.</p></span></div><div class="card-foot"><span class="tag">Eval set</span><span class="tag">Cyber offense &amp; defence</span><span class="tag">Red team</span></div></article>
@@ -3252,12 +3253,12 @@
         </svg>
         <span class="footer-word">AI 安全百科</span>
       </a>
-      <p class="footer-tagline" data-zh="评测基准、攻击实现、标准框架与红队产品。" data-en="Benchmarks, attack implementations, standards and red-team products.">评测基准、攻击实现、标准框架与红队产品。</p>
+      <p class="footer-tagline" data-zh="行业标准、评测数据集、学者、期刊、会议与红队产品。" data-en="Industry standards, evaluation datasets, scholars, journals, conferences and red-team products.">行业标准、评测数据集、学者、期刊、会议与红队产品。</p>
     </div>
     <nav class="footer-col" aria-label="浏览 / Browse">
       <span class="footer-col-title" data-zh="浏览" data-en="Browse">浏览</span>
       <a href="#topics"><span data-zh="知识地图" data-en="Knowledge map">知识地图</span></a>
-      <a href="#all"><span data-zh="全部收录" data-en="All entries">全部收录</span></a>
+      <a href="open-data.html"><span data-zh="开放数据集" data-en="Open dataset">开放数据集</span></a>
       <a href="submit.html"><span data-zh="提交收录" data-en="Submit an entry">提交收录</span></a>
     </nav>
     <div class="footer-col">
@@ -3291,8 +3292,8 @@
 
 <!-- 首页没有 SPA：内容全部预渲染，浏览器只跑 page.js（主题 / 语言切换、logo、
      页脚日期）。entries.js 只用来读 updated 字段，不再参与渲染。 -->
-<script src="data/entries.js?v=20261211a"></script>
+<script src="data/entries.js?v=20261217c"></script>
 <script src="data/site-catalog.js?v=20261211a"></script>
-<script src="assets/page.js?v=20261217a"></script>
+<script src="assets/page.js?v=20261217c"></script>
 </body>
 </html>

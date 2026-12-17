@@ -26,7 +26,7 @@
 
   var TITLE_ZH = document.title;
   var TITLE_EN = (document.body && document.body.getAttribute('data-title-en')) ||
-    'AI Security Wiki｜Benchmarks, Attack Implementations & Datasets';
+    'AI Security Wiki｜Industry Standards, Evaluation Datasets, Scholars, Journals, Conferences & Red-team Products';
 
   /* img 由这里逐个候选往下试。不用内联 onerror，是为了不往 HTML 里塞 JS。 */
   function mountLogos() {
@@ -167,8 +167,8 @@
   }
 
   /* ── 窄屏导航菜单 ─────────────────────────────────────────
-     980px 以下顶栏只留图标，文字链接（知识地图 / 全部收录 /
-     两个主题入口）收进这张面板；点击外部、Esc 或选中链接后关闭。 */
+     980px 以下顶栏只留图标，文字链接（知识地图 / 开放数据集 /
+     主题入口）收进这张面板；点击外部、Esc 或选中链接后关闭。 */
   var navMenu = document.getElementById('nav-menu');
   var navMore = document.getElementById('nav-more');
   var navMq = window.matchMedia ? window.matchMedia('(min-width: 981px)') : null;

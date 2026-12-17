@@ -112,7 +112,7 @@ button, select, input { font: inherit; color: inherit; }
 }
 .nav-link svg { opacity: .8; }
 .nav-link:hover { color: #f6f1e4; background: rgba(255, 255, 255, .06); text-decoration: none; }
-/* 顶栏里的主题入口：用一枚小圆点与「知识地图 / 全部收录」区分 */
+/* 顶栏里的主题入口：用一枚小圆点与「知识地图 / 开放数据集」区分 */
 .nav-link-topic::before {
   content: '';
   width: 4px;
@@ -1472,7 +1472,8 @@ body.is-locked { overflow: hidden; }
 @media (max-width: 980px) {
   .nav-link { display: none; }
   .topic-page .nav-link,
-  .submit-page .nav-link { display: inline-flex; }
+  .submit-page .nav-link,
+  .open-data-page .nav-link { display: inline-flex; }
   .nav-more { display: inline-flex; }
 }
 
@@ -1521,7 +1522,8 @@ body.is-locked { overflow: hidden; }
   .home-page .topnav .nav-submit { display: none; }
   /* 主题页是独立文档，返回入口不能被窄屏一起藏掉 */
   .topic-page .nav-link,
-  .submit-page .nav-link { display: inline-flex; }
+  .submit-page .nav-link,
+  .open-data-page .nav-link { display: inline-flex; }
   .submit-form { padding: 1.1rem 1rem 1.2rem; }
   .hero { padding: 2rem 1.1rem 2.1rem; gap: 1.5rem; }
   .hero-kicker { font-size: .6rem; letter-spacing: .16em; }
@@ -1555,8 +1557,10 @@ body.is-locked { overflow: hidden; }
   .brand { gap: .45rem; }
   .brand-mark { width: 30px; height: 30px; }
   .topnav { gap: .15rem; }
-  .topic-page .nav-link { padding: .3rem .4rem; min-height: 30px; }
-  .topic-page .nav-link span {
+  .topic-page .nav-link,
+  .open-data-page .nav-link { padding: .3rem .4rem; min-height: 30px; }
+  .topic-page .nav-link span,
+  .open-data-page .nav-link span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1573,7 +1577,9 @@ body.is-locked { overflow: hidden; }
   .topic-page .topnav .nav-link,
   .topic-page .topnav a.icon-btn,
   .submit-page .topnav .nav-link,
-  .submit-page .topnav a.icon-btn { display: none; }
+  .submit-page .topnav a.icon-btn,
+  .open-data-page .topnav .nav-link,
+  .open-data-page .topnav a.icon-btn { display: none; }
 }
 
 /* ── 提交收录表单（submit.html） ────────────────────────────
@@ -1613,6 +1619,50 @@ textarea.form-input { resize: vertical; min-height: 84px; }
 .form-error[hidden] { display: none; }
 .form-actions { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin-top: 1.15rem; }
 .form-hint { font-size: .75rem; color: var(--text-muted); }
+
+/* ── 开放数据集（open-data.html） ───────────────────────────
+   结构同主题页：顶部面包屑与标题，下方概览统计、板块构成、
+   下载卡片、使用示例与许可说明。 */
+.open-data-page .page { max-width: 960px; }
+
+.open-section { margin-top: 2.3rem; }
+.open-section-title { display: flex; align-items: center; gap: .6rem; margin: 0 0 .45rem; font-size: 1.05rem; font-weight: 700; letter-spacing: .01em; }
+.open-section-title::before {
+  content: '';
+  width: 4px;
+  height: 1.05em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--accent) 100%);
+}
+.open-section-intro { margin: 0; max-width: 72ch; font-size: .875rem; line-height: 1.75; color: var(--text-muted); }
+
+.open-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: 1.2rem; }
+.open-stat { display: flex; flex-direction: column; gap: .3rem; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft); box-shadow: var(--shadow-card); }
+.open-stat b { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.open-stat span { font-size: .72rem; letter-spacing: .04em; color: var(--text-muted); }
+.open-stats + .open-section-title { margin-top: 1.7rem; }
+
+.open-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .55rem; margin-top: 1rem; }
+.open-sec { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .55rem .8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); font-size: .85rem; }
+.open-sec-n { flex: none; font-family: var(--font-mono); font-size: .78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.open-downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1rem; }
+.open-file { display: flex; flex-direction: column; gap: .55rem; padding: 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-soft); box-shadow: var(--shadow-card); }
+.open-file-kicker { margin: 0; font-family: var(--font-mono); font-size: .6rem; font-weight: 700; letter-spacing: .14em; color: var(--accent); }
+.open-file h3 { margin: 0; font-family: var(--font-mono); font-size: 1rem; font-weight: 700; }
+.open-file-desc { margin: 0; font-size: .84rem; line-height: 1.7; color: var(--text-muted); }
+.open-file .btn { align-self: flex-start; margin-top: .2rem; }
+
+.open-links { margin-top: .9rem; }
+
+.open-code { margin: .8rem 0 0; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); overflow-x: auto; font-family: var(--font-mono); font-size: .78rem; line-height: 1.7; color: var(--text); }
+.open-code code { font-size: inherit; white-space: pre; }
+
+@media (max-width: 640px) {
+  .open-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .open-downloads { grid-template-columns: minmax(0, 1fr); }
+  .open-file { padding: 1.05rem 1rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

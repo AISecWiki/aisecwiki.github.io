@@ -4135,5 +4135,53 @@ window.AISECPEDIA = {
       "name": "西风微雨 · Wester's blog",
       "url": "https://we5ter.github.io/"
     }
-  ]
+  ],
+  "source": {
+    "updated": "2026-12-17",
+    "entries": 224,
+    "sections": [
+      {
+        "key": "companies",
+        "zh": "AI 安全公司",
+        "en": "Companies",
+        "count": 41
+      },
+      {
+        "key": "opensource",
+        "zh": "开源项目",
+        "en": "Open Source",
+        "count": 44
+      },
+      {
+        "key": "articles",
+        "zh": "文章与专栏",
+        "en": "Articles",
+        "count": 18
+      },
+      {
+        "key": "resources",
+        "zh": "标准与数据集",
+        "en": "Standards & Datasets",
+        "count": 44
+      },
+      {
+        "key": "scholars",
+        "zh": "AI 安全学者",
+        "en": "Scholars",
+        "count": 47
+      },
+      {
+        "key": "journals",
+        "zh": "期刊",
+        "en": "Journals",
+        "count": 12
+      },
+      {
+        "key": "conferences",
+        "zh": "会议",
+        "en": "Conferences",
+        "count": 18
+      }
+    ]
+  }
 };

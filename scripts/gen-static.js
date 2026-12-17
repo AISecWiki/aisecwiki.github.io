@@ -31,6 +31,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const INDEX = path.join(ROOT, 'index.html');
+const OPEN_DATA = path.join(ROOT, 'open-data.html');
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const TOPICS_SRC = path.join(ROOT, 'data', 'topics.json');
 const CATALOG_SRC = path.join(ROOT, 'data', 'site-catalog.js');
@@ -169,7 +170,7 @@ function buildLd(ALL) {
     '@graph': [{
       '@type': 'ItemList',
       name: 'AI 安全百科',
-      description: '收录的 AI 安全标准、评测基准、数据集、攻击实现、学者、期刊与会议。',
+      description: '收录的 AI 安全行业标准、评测数据集（评测基准、安全数据集、攻击实现）、学者、期刊、会议与红队产品。',
       url: SITE,
       numberOfItems: items.length,
       itemListElement: items
@@ -193,6 +194,41 @@ function inject(file, name, content, indent) {
   return file.replace(re, function (_, start, _old, end) {
     return start + '\n' + content + '\n' + (indent == null ? '      ' : indent) + end;
   });
+}
+
+/* 开放数据集页（open-data.html）的概览：数字来自 AISecDB 快照的 source
+   元数据（完整数据集，不按首页板块过滤），每次构建按最新快照重写。 */
+function openDataOverview(D) {
+  const s = D.source;
+  if (!s) return '';
+  const updated = s.updated || D.updated || '';
+  const stat = function (v, zh, en) {
+    return '    <div class="open-stat"><b>' + esc(String(v)) + '</b>' +
+      '<span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span></div>';
+  };
+  const secs = s.sections.map(function (x) {
+    const zh = x.key === 'resources' ? '行业标准与评测数据集' : x.zh;
+    const en = x.key === 'resources' ? 'Industry Standards & Evaluation Datasets' : x.en;
+    return '    <div class="open-sec"><span data-zh="' + esc(zh) + '" data-en="' + esc(en) + '">' + esc(zh) + '</span>' +
+      '<span class="open-sec-n">' + x.count + '</span></div>';
+  }).join('\n');
+  const introZh = 'AISecDB 完整数据的板块与条目数；本站首页展示其中的行业标准、评测数据集、学者、期刊与会议，并补充红队产品等策展条目。';
+  const introEn = 'Sections and entry counts in the full AISecDB dataset. The homepage showcases its industry standards, evaluation datasets, scholars, journals and conferences, plus curated additions such as red-team products.';
+  return [
+    '  <section class="open-section" aria-label="数据集概览 / Dataset overview">',
+    '    <div class="open-stats">',
+    stat(s.entries, '条目总数', 'entries'),
+    stat(s.sections.length, '板块', 'sections'),
+    stat('MIT', '许可', 'license'),
+    stat(updated, '更新日期', 'updated'),
+    '    </div>',
+    '    <h2 class="open-section-title"><span data-zh="板块构成" data-en="Sections">板块构成</span></h2>',
+    '    <p class="open-section-intro"><span data-zh="' + esc(introZh) + '" data-en="' + esc(introEn) + '">' + esc(introZh) + '</span></p>',
+    '    <div class="open-sections">',
+    secs,
+    '    </div>',
+    '  </section>'
+  ].join('\n');
 }
 
 /* ── 知识地图（data/topics.json） ───────────────────────────── */
@@ -606,7 +642,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217a">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217c">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -634,7 +670,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '    <nav class="topnav">\n' +
 '      <a class="nav-link" href="../">\n' +
 '        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
-'        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>\n' +
+'        <span class="i18n-zh">首页</span><span class="i18n-en">Home</span>\n' +
 '      </a>\n' +
 '      <a class="nav-submit" href="../submit.html">\n' +
 '        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>\n' +
@@ -694,12 +730,12 @@ tocHtml + bookHtml +
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现、标准框架与红队产品。</span><span class="i18n-en">Benchmarks, attack implementations, standards and red-team products.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">行业标准、评测数据集、学者、期刊、会议与红队产品。</span><span class="i18n-en">Industry standards, evaluation datasets, scholars, journals, conferences and red-team products.</span></p>\n' +
 '    </div>\n' +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
 '      <a href="../#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>\n' +
-'      <a href="../"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>\n' +
+'      <a href="../open-data.html"><span class="i18n-zh">开放数据集</span><span class="i18n-en">Open dataset</span></a>\n' +
 '      <a href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
 '    </nav>\n' +
 '    <div class="footer-col">\n' +
@@ -723,7 +759,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217a"></script>\n' +
+'<script src="../assets/page.js?v=20261217c"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -757,7 +793,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217a">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217c">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -784,7 +820,7 @@ function bookShell(o) {
 '    <nav class="topnav">\n' +
 '      <a class="nav-link" href="' + P + '">\n' +
 '        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
-'        <span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span>\n' +
+'        <span class="i18n-zh">首页</span><span class="i18n-en">Home</span>\n' +
 '      </a>\n' +
 '      <a class="nav-submit" href="' + P + 'submit.html">\n' +
 '        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>\n' +
@@ -820,12 +856,12 @@ function bookShell(o) {
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">评测基准、攻击实现、标准框架与红队产品。</span><span class="i18n-en">Benchmarks, attack implementations, standards and red-team products.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">行业标准、评测数据集、学者、期刊、会议与红队产品。</span><span class="i18n-en">Industry standards, evaluation datasets, scholars, journals, conferences and red-team products.</span></p>\n' +
 '    </div>\n' +
 '    <nav class="footer-col" aria-label="Browse / 浏览">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">浏览</span><span class="i18n-en">Browse</span></span>\n' +
 '      <a href="' + P + '#topics"><span class="i18n-zh">知识地图</span><span class="i18n-en">Knowledge map</span></a>\n' +
-'      <a href="' + P + '"><span class="i18n-zh">全部收录</span><span class="i18n-en">All entries</span></a>\n' +
+'      <a href="' + P + 'open-data.html"><span class="i18n-zh">开放数据集</span><span class="i18n-en">Open dataset</span></a>\n' +
 '      <a href="' + P + 'submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
 '    </nav>\n' +
 '    <div class="footer-col">\n' +
@@ -848,7 +884,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217a"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217c"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1500,8 +1536,8 @@ function main() {
     };
     const heroStats = [
       heroStat(out.shown, '收录条目', 'entries', true),
-      heroStat(heroStandards, '标准', 'standards'),
-      heroStat(heroDatasets, '数据集', 'datasets'),
+      heroStat(heroStandards, '行业标准', 'industry standards'),
+      heroStat(heroDatasets, '评测数据集', 'evaluation datasets'),
       heroStat(heroScholars, '学者', 'scholars'),
       heroStat(heroJournals, '期刊', 'journals'),
       heroStat(heroConferences, '会议', 'conferences'),
@@ -1545,6 +1581,20 @@ function main() {
   }
 
   fs.writeFileSync(INDEX, html);
+
+  if (fs.existsSync(OPEN_DATA)) {
+    if (D.source) {
+      let od = fs.readFileSync(OPEN_DATA, 'utf8');
+      od = inject(od, 'OPENDATA', openDataOverview(D), '  ');
+      const odUpdated = D.source.updated || updated;
+      od = inject(od, 'OPENUPDATED',
+        '<span data-zh="更新于 ' + esc(odUpdated) + '" data-en="Updated ' + esc(odUpdated) + '">更新于 ' + esc(odUpdated) + '</span>',
+        '      ');
+      fs.writeFileSync(OPEN_DATA, od);
+    } else {
+      console.warn('  warn: entries.js 缺少 source 元数据，open-data.html 统计未更新');
+    }
+  }
 
   /* lastmod 跟着数据走，只前进不后退：日期往回走会让搜索引擎以为页面变旧了。
      第一个 <lastmod> 是首页的；主题页的 lastmod 在 PRERENDER:TOPICS 块里，

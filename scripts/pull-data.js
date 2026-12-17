@@ -141,12 +141,24 @@ function main() {
       return keep.has(e.section) && !EXCLUDE_URLS.has(e.url);
     });
     const dropped = D.entries.length - entries.length;
+    /* 完整数据集的统计留在快照里，开放数据集页面据此渲染总条数、板块构成与更新日期；
+       entries 只保留站点展示的板块，不把公司/开源/文章带上首页。 */
+    const sourceBySec = {};
+    D.entries.forEach(function (e) { sourceBySec[e.section] = (sourceBySec[e.section] || 0) + 1; });
+    const source = {
+      updated: D.updated || '',
+      entries: D.entries.length,
+      sections: D.sections.map(function (s) {
+        return { key: s.key, zh: s.zh || s.key, en: s.en || s.zh || s.key, count: sourceBySec[s.key] || 0 };
+      })
+    };
     const merged = {
       updated: D.updated || '',
       sections: sections,
       entries: entries,
       sponsors: extra.sponsors,
-      friends: extra.friends
+      friends: extra.friends,
+      source: source
     };
 
     const header = [

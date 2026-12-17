@@ -1,5 +1,5 @@
 # AI 安全百科
 
-评测基准、攻击实现与数据集
+行业标准、评测数据集、学者、期刊、会议与红队产品
 
-Benchmarks, Attack Implementations & Datasets
+Industry Standards, Evaluation Datasets, Scholars, Journals, Conferences & Red-team Products
