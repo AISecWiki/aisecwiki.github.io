@@ -405,7 +405,7 @@ button, select, input { font: inherit; color: inherit; }
 }
 .gh-stars[hidden] { display: none; }
 .gh-btn .gh-stars:not([hidden])::before,
-.footer-gh .gh-stars:not([hidden])::before { content: "★"; margin-right: .18rem; color: var(--gold); font-size: .62rem; }
+.oss-item .gh-stars:not([hidden])::before { content: "★"; margin-right: .18rem; color: var(--gold); font-size: .62rem; }
 
 /* ── 顶栏搜索 ──────────────────────────────────────────────
    固定挂在 masthead 下方的面板，只过滤预渲染好的卡片；
@@ -1522,7 +1522,7 @@ body.is-locked { overflow: hidden; }
   margin: 0 auto;
   padding: 3rem 1.25rem 2.4rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .9fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .72fr) minmax(0, 1.5fr) minmax(0, .78fr);
   gap: 2.6rem;
 }
 
@@ -1544,9 +1544,131 @@ body.is-locked { overflow: hidden; }
 }
 .footer-col a { display: block; width: fit-content; padding: .24rem 0; font-size: .8125rem; color: var(--footer-link); }
 .footer-col a:hover { color: var(--footer-accent); text-decoration: none; }
-.footer-col a.footer-gh { display: flex; align-items: center; gap: .45rem; }
-.footer-gh .gh-mark { flex: none; opacity: .78; }
-.footer-gh:hover .gh-mark { opacity: 1; }
+
+/* ── 页脚「开源项目」强调卡 ─────────────────────────────────
+   页脚其它栏目是发丝线链接列表，这一栏要承担引流，所以做成整张
+   浮起的面板：金色描边 + 暖金柔光 + 每个仓库一行小卡。深底在两套
+   主题里是同一套海军蓝，这里只按主题微调叠加亮度，不另起配色。 */
+.footer-oss { min-width: 0; }
+.oss-card {
+  position: relative;
+  isolation: isolate;
+  padding: .9rem 1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--footer-accent) 34%, transparent);
+  border-radius: calc(var(--radius) + 4px);
+  background:
+    radial-gradient(120% 92% at 0% 0%, rgb(230 197 129 / 15%) 0%, rgb(230 197 129 / 0%) 60%),
+    linear-gradient(168deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .022) 55%, rgba(255, 255, 255, .05) 100%);
+  box-shadow: 0 20px 44px -30px rgb(2 8 18 / 78%), inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+.oss-card::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  width: 46px;
+  height: 46px;
+  border-radius: 0 calc(var(--radius) + 4px) 0 12px;
+  background: linear-gradient(225deg, rgb(230 197 129 / 26%) 0%, rgb(230 197 129 / 0%) 70%);
+  pointer-events: none;
+}
+[data-theme="dark"] .oss-card {
+  border-color: color-mix(in srgb, var(--footer-accent) 44%, transparent);
+  background:
+    radial-gradient(120% 92% at 0% 0%, rgb(230 197 129 / 18%) 0%, rgb(230 197 129 / 0%) 60%),
+    linear-gradient(168deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .028) 55%, rgba(255, 255, 255, .06) 100%);
+}
+
+.oss-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .7rem; }
+.oss-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 7px;
+  background: linear-gradient(150deg, #ecd6a4 0%, #b8893f 100%);
+  color: #14120f;
+}
+.oss-title {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--footer-ink);
+}
+.oss-badge {
+  margin-left: auto;
+  padding: .16rem .5rem;
+  border: 1px solid color-mix(in srgb, var(--footer-accent) 38%, transparent);
+  border-radius: 999px;
+  background: rgb(230 197 129 / 12%);
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  letter-spacing: .04em;
+  color: var(--footer-accent);
+  white-space: nowrap;
+}
+
+.oss-list { display: grid; gap: .5rem; }
+.footer-oss a.oss-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: .55rem;
+  row-gap: .18rem;
+  width: auto;
+  padding: .5rem .6rem;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .035);
+  color: var(--footer-link);
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+.footer-oss a.oss-item:hover {
+  border-color: color-mix(in srgb, var(--footer-accent) 52%, transparent);
+  background: rgb(230 197 129 / 11%);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+/* 页脚是深底，全局的 --accent 蓝色描边几乎看不见，改用暖金 */
+.footer-oss .oss-item:focus-visible { outline: 2px solid var(--footer-accent); outline-offset: 2px; }
+.oss-name {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-width: 0;
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--footer-ink);
+}
+.oss-name .oss-ext { flex: none; opacity: 0; transition: opacity .16s ease; }
+.oss-item:hover .oss-name { color: var(--footer-accent); }
+.oss-item:hover .oss-name .oss-ext { opacity: .85; }
+.oss-stars {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--footer-accent);
+}
+.oss-desc {
+  grid-column: 1 / -1;
+  font-size: .72rem;
+  line-height: 1.62;
+  color: var(--footer-muted);
+}
+.oss-foot {
+  margin: .7rem 0 0;
+  font-size: .72rem;
+  line-height: 1.6;
+  color: var(--footer-muted);
+}
+.oss-foot a { display: inline; padding: 0; font-weight: 600; color: var(--footer-accent); }
+.oss-foot a:hover { text-decoration: underline; }
+/* 深页脚上 --gold 太暗，星标改用页脚自己的暖金 */
+.footer-oss .gh-stars:not([hidden])::before { color: var(--footer-accent); }
 
 .footer-bottom { position: relative; border-top: 1px solid var(--footer-line); }
 .footer-bottom-inner {
@@ -1895,6 +2017,8 @@ body.is-locked { overflow: hidden; }
   .hero-glow-a { right: -6%; }
   .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
   .footer-brandcol { grid-column: 1 / -1; }
+  /* 两列布局下让开源卡独占整行，保持它是页脚里最大的一块 */
+  .footer-oss { grid-column: 1 / -1; }
   .book-layout { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; margin-top: 1.2rem; }
   .book-side { position: static; }
   .book-side-nav { flex-direction: row; flex-wrap: wrap; border-left: 0; gap: .1rem .9rem; }
@@ -2014,6 +2138,8 @@ body.is-locked { overflow: hidden; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .footer-main { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 2.4rem .9rem 2rem; }
   .footer-bottom-inner { padding: 1rem .9rem 1.4rem; }
+  .oss-card { padding: .85rem .8rem .9rem; }
+  .oss-badge { margin-left: 0; }
 }
 
 /* 窄屏主题页：顶栏多一枚提交按钮和搜索图标，返回入口收成单个箭头，
@@ -2297,6 +2423,8 @@ textarea.form-input { resize: vertical; min-height: 84px; }
   .card::after { transition: none; }
   .topic-item { transition: none; }
   .topic-item:hover { transform: none; }
+  .oss-item { transition: none; }
+  .oss-item:hover { transform: none; }
   .btn { transition: none; }
   .btn svg { transition: none; }
   .brand-mark { transition: none; }

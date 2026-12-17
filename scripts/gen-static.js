@@ -41,6 +41,44 @@ const SITE = 'https://aisecwiki.github.io/';
 /* GitHub 仓库入口：org 已从 AISecpedia 改名为 AISecWiki（旧链接会被 301 到新址）。
    star 数由 page.js 从 api.github.com 拉取并本地缓存，构建期不写死。 */
 const GH_REPOS = { site: 'AISecWiki/aisecwiki.github.io', data: 'AISecWiki/AISecDB' };
+const OSS_EXT = '<svg class="oss-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+
+/* 页脚「开源项目」强调卡：整块做成浮起的面板，比其余发丝线栏目明显一档。
+   星标仍由 assets/page.js 按 data-gh-stars 拉 api.github.com，拉不到时只是
+   少一枚角标，行高与布局不变。P 是页面到站点根的相对前缀。 */
+function ossCardHtml(P) {
+  const rows = [
+    [GH_REPOS.site, 'aisecwiki.github.io',
+      '本站源码与全部收录数据：纯静态、零构建依赖，可以直接 fork 出一份自己的百科。',
+      'The site itself and every curated entry: fully static with no build step, ready to fork into your own wiki.'],
+    [GH_REPOS.data, 'AISecDB',
+      '站点背后的结构化数据集，覆盖标准、评测集、工具、学者、期刊与会议，以 MIT 许可开放复用。',
+      'The structured dataset behind the site — standards, benchmarks, tools, scholars, journals and conferences, open under MIT.'],
+    ['We5ter/Scanners-Box', 'Scanners-Box',
+      '本站作者维护的另一份开源安全工具矩阵，收录渗透、审计与 AI 智能体可调用的安全工具。',
+      'Another arsenal by this site’s author: a curated matrix of security tooling for testers, enterprises and AI agents.']
+  ];
+  return '    <div class="footer-col footer-oss">\n' +
+    '      <div class="oss-card">\n' +
+    '        <div class="oss-head">\n' +
+    '          <span class="oss-mark" aria-hidden="true">' + GH_ICON + '</span>\n' +
+    '          <span class="oss-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>\n' +
+    '          <span class="oss-badge"><span class="i18n-zh">3 个仓库</span><span class="i18n-en">3 repos</span></span>\n' +
+    '        </div>\n' +
+    '        <div class="oss-list">\n' +
+    rows.map(function (r) {
+      return '          <a class="oss-item" href="https://github.com/' + r[0] + '" target="_blank" rel="noopener noreferrer">\n' +
+        '            <span class="oss-name">' + r[1] + OSS_EXT + '</span>\n' +
+        '            <span class="gh-stars oss-stars" data-gh-stars="' + r[0] + '" hidden></span>\n' +
+        '            <span class="oss-desc"><span class="i18n-zh">' + r[2] + '</span><span class="i18n-en">' + r[3] + '</span></span>\n' +
+        '          </a>\n';
+    }).join('') +
+    '        </div>\n' +
+    '        <p class="oss-foot"><span class="i18n-zh">数据与页面全部公开，欢迎提 Issue 与 PR。</span><span class="i18n-en">Data and pages are public — issues and pull requests welcome.</span> <a href="' + P + 'open-data.html"><span class="i18n-zh">查看开放数据 →</span><span class="i18n-en">Open data →</span></a></p>\n' +
+    '      </div>\n' +
+    '    </div>\n';
+}
+
 const GH_ICON = '<svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>';
 
 /* entries.js 是 <script> 而不是 JSON（为了让 file:// 双击也能跑，见该文件头注释），
@@ -792,7 +830,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217j">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217k">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -890,12 +928,7 @@ tocHtml + bookHtml +
 '      <a href="../open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span></a>\n' +
 '      <a href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
 '    </nav>\n' +
-'    <div class="footer-col">\n' +
-'      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>\n' +
-'      <a class="footer-gh" href="https://github.com/' + GH_REPOS.site + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.site + '" hidden></span></a>\n' +
-'      <a class="footer-gh" href="https://github.com/' + GH_REPOS.data + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>AISecDB</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.data + '" hidden></span></a>\n' +
-'      <a class="footer-gh" href="https://github.com/We5ter/Scanners-Box" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>Scanners-Box</span><span class="gh-stars" data-gh-stars="We5ter/Scanners-Box" hidden></span></a>\n' +
-'    </div>\n' +
+    ossCardHtml('../') +
 '    <div class="footer-col">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
 '      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester\'s blog</a>\n' +
@@ -912,7 +945,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217j"></script>\n' +
+'<script src="../assets/page.js?v=20261217k"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -946,7 +979,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217j">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217k">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1017,12 +1050,7 @@ function bookShell(o) {
 '      <a href="' + P + 'open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span></a>\n' +
 '      <a href="' + P + 'submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span></a>\n' +
 '    </nav>\n' +
-'    <div class="footer-col">\n' +
-'      <span class="footer-col-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>\n' +
-'      <a class="footer-gh" href="https://github.com/' + GH_REPOS.site + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>aisecwiki.github.io</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.site + '" hidden></span></a>\n' +
-'      <a class="footer-gh" href="https://github.com/' + GH_REPOS.data + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>AISecDB</span><span class="gh-stars" data-gh-stars="' + GH_REPOS.data + '" hidden></span></a>\n' +
-'      <a class="footer-gh" href="https://github.com/We5ter/Scanners-Box" target="_blank" rel="noopener noreferrer">' + GH_ICON + '<span>Scanners-Box</span><span class="gh-stars" data-gh-stars="We5ter/Scanners-Box" hidden></span></a>\n' +
-'    </div>\n' +
+    ossCardHtml(P) +
 '    <div class="footer-col">\n' +
 '      <span class="footer-col-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>\n' +
 '      <a href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer">西风微雨 · Wester\'s blog</a>\n' +
@@ -1038,7 +1066,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217j"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217k"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
