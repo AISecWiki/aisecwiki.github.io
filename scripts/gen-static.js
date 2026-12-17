@@ -331,22 +331,45 @@ function validateRedirects(redirects, topics) {
   return { errs: errs, warns: [] };
 }
 
-/* 产品弹窗：首页与带产品卡的主题页共用同一套 DOM，脚本在 assets/page.js。
-   内容由卡片上的 data-product 填充，这里只保留空壳与可访问性属性。 */
+/* 详情弹窗：首页、主题页的产品简介与学者详情共用同一套 DOM，脚本在 assets/page.js。
+   内容由卡片上的 data-detail 填充；学者扩展字段的行先留在这里，值为空时由
+   page.js 整行隐藏。这里只保留空壳与可访问性属性。 */
 function modalHtml() {
-  return '<div class="modal" id="product-modal" hidden>\n' +
+  return '<div class="modal" id="detail-modal" hidden>\n' +
 '  <div class="modal-backdrop" data-modal-close></div>\n' +
-'  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" aria-describedby="product-modal-intro">\n' +
-'    <button class="modal-close" id="product-modal-close" type="button" aria-label="关闭 / Close">\n' +
+'  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" aria-describedby="detail-modal-intro">\n' +
+'    <button class="modal-close" id="detail-modal-close" type="button" aria-label="关闭 / Close">\n' +
 '      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>\n' +
 '    </button>\n' +
-'    <p class="modal-kicker" id="product-modal-kicker"></p>\n' +
-'    <h2 class="modal-title" id="product-modal-title"></h2>\n' +
-'    <p class="modal-vendor" id="product-modal-vendor"></p>\n' +
-'    <div class="modal-tags" id="product-modal-tags"></div>\n' +
-'    <p class="modal-intro" id="product-modal-intro"></p>\n' +
-'    <a class="modal-link" id="product-modal-link" href="#" target="_blank" rel="noopener noreferrer">\n' +
-'      <span class="i18n-zh">访问官方网站</span><span class="i18n-en">Visit official site</span>\n' +
+'    <p class="modal-kicker" id="detail-modal-kicker"></p>\n' +
+'    <h2 class="modal-title" id="detail-modal-title"></h2>\n' +
+'    <p class="modal-vendor" id="detail-modal-sub"></p>\n' +
+'    <div class="modal-tags" id="detail-modal-tags"></div>\n' +
+'    <p class="modal-intro" id="detail-modal-intro"></p>\n' +
+'    <dl class="modal-fields" id="detail-modal-fields">\n' +
+'      <div class="modal-field" id="detail-modal-affiliation-row" hidden>\n' +
+'        <dt><span class="i18n-zh">单位</span><span class="i18n-en">Affiliation</span></dt>\n' +
+'        <dd id="detail-modal-affiliation"></dd>\n' +
+'      </div>\n' +
+'      <div class="modal-field" id="detail-modal-role-row" hidden>\n' +
+'        <dt><span class="i18n-zh">职位</span><span class="i18n-en">Role</span></dt>\n' +
+'        <dd id="detail-modal-role"></dd>\n' +
+'      </div>\n' +
+'      <div class="modal-field" id="detail-modal-research-row" hidden>\n' +
+'        <dt><span class="i18n-zh">研究方向</span><span class="i18n-en">Research areas</span></dt>\n' +
+'        <dd id="detail-modal-research"></dd>\n' +
+'      </div>\n' +
+'      <div class="modal-field" id="detail-modal-highlights-row" hidden>\n' +
+'        <dt><span class="i18n-zh">代表性信息</span><span class="i18n-en">Highlights</span></dt>\n' +
+'        <dd id="detail-modal-highlights"></dd>\n' +
+'      </div>\n' +
+'      <div class="modal-field" id="detail-modal-region-row" hidden>\n' +
+'        <dt><span class="i18n-zh">地区</span><span class="i18n-en">Region</span></dt>\n' +
+'        <dd id="detail-modal-region"></dd>\n' +
+'      </div>\n' +
+'    </dl>\n' +
+'    <a class="modal-link" id="detail-modal-link" href="#" target="_blank" rel="noopener noreferrer">\n' +
+'      <span id="detail-modal-link-label"></span>\n' +
 '      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>\n' +
 '    </a>\n' +
 '  </div>\n' +
@@ -583,7 +606,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261216a">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217a">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -700,7 +723,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261216a"></script>\n' +
+'<script src="../assets/page.js?v=20261217a"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -734,7 +757,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261216a">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217a">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -825,7 +848,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261216a"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217a"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }

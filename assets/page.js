@@ -208,13 +208,13 @@
   if (searchInput) searchInput.addEventListener('input', function () { applySearch(searchInput.value); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (modalOpen()) { closeProductModal(); return; }
+      if (modalOpen()) { closeDetailModal(); return; }
       if (drawerOpen()) { setDrawer(false); return; }
       if (navMenuOpen()) { setNavMenu(false); return; }
       closeSearch();
       return;
     }
-    if (modalOpen()) trapFocus(e, productModalPanel);
+    if (modalOpen()) trapFocus(e, detailModalPanel);
     else if (drawerOpen()) trapFocus(e, wikiSide);
   });
   if (searchPanel && location.hash === '#search') openSearch(true);
@@ -266,7 +266,7 @@
 
   function isDrawerMode() { return !!(drawerMq && drawerMq.matches); }
   function drawerOpen() { return !!(wikiSide && wikiSide.classList.contains('is-open')); }
-  function modalOpen() { return !!(productModal && !productModal.hidden); }
+  function modalOpen() { return !!(detailModal && !detailModal.hidden); }
   function syncLock() {
     document.body.classList.toggle('is-locked', drawerOpen() || modalOpen());
   }
@@ -335,28 +335,63 @@
   if (drawerMq && drawerMq.addEventListener) drawerMq.addEventListener('change', syncDrawerA11y);
   syncDrawerA11y();
 
-  /* ── 产品简介弹窗 ──────────────────────────────────────────
-     卡片把本地化后的字段放在 data-product 里；弹窗只做 textContent 填充，
-     不拼 HTML。打开时锁滚动、焦点进弹窗，关闭时回到触发卡片。 */
-  var productModal = document.getElementById('product-modal');
-  var productModalPanel = productModal ? productModal.querySelector('.modal-panel') : null;
-  var productModalClose = document.getElementById('product-modal-close');
-  var productTrigger = null;
+  /* ── 详情弹窗（产品简介 / 学者详情） ────────────────────────
+     卡片把本地化后的字段放在 data-detail 里；弹窗只做 textContent 填充，
+     不拼 HTML。打开时锁滚动、焦点进弹窗，关闭时回到触发卡片。
+     扩展字段（单位 / 职位 / 研究方向 / 代表性信息）为空时整行隐藏。 */
+  var detailModal = document.getElementById('detail-modal');
+  var detailModalPanel = detailModal ? detailModal.querySelector('.modal-panel') : null;
+  var detailModalClose = document.getElementById('detail-modal-close');
+  var detailTrigger = null;
 
-  function openProductModal(card, trigger) {
-    if (!productModal) return;
+  function fillDetailRow(id, value) {
+    var row = document.getElementById('detail-modal-' + id + '-row');
+    var dd = document.getElementById('detail-modal-' + id);
+    if (!row || !dd) return;
+    dd.textContent = '';
+    var has = false;
+    if (Array.isArray(value)) {
+      var items = value.filter(function (x) { return typeof x === 'string' && x.trim(); });
+      has = items.length > 0;
+      if (has && id === 'highlights') {
+        var ul = document.createElement('ul');
+        ul.className = 'modal-highlight-list';
+        items.forEach(function (x) {
+          var li = document.createElement('li');
+          li.textContent = x;
+          ul.appendChild(li);
+        });
+        dd.appendChild(ul);
+      } else if (has) {
+        dd.textContent = items.join(lang === 'en' ? ', ' : '、');
+      }
+    } else {
+      var s = typeof value === 'string' ? value.trim() : '';
+      has = !!s;
+      dd.textContent = s;
+    }
+    row.hidden = !has;
+  }
+
+  function openDetailModal(card, trigger) {
+    if (!detailModal) return;
     var p;
-    try { p = JSON.parse(card.getAttribute('data-product') || '{}'); } catch (e) { return; }
+    try { p = JSON.parse(card.getAttribute('data-detail') || '{}'); } catch (e) { return; }
     if (!p || !p.name) return;
-    var kicker = document.getElementById('product-modal-kicker');
-    var title = document.getElementById('product-modal-title');
-    var vendor = document.getElementById('product-modal-vendor');
-    var tags = document.getElementById('product-modal-tags');
-    var intro = document.getElementById('product-modal-intro');
-    var link = document.getElementById('product-modal-link');
+    var kicker = document.getElementById('detail-modal-kicker');
+    var title = document.getElementById('detail-modal-title');
+    var sub = document.getElementById('detail-modal-sub');
+    var tags = document.getElementById('detail-modal-tags');
+    var intro = document.getElementById('detail-modal-intro');
+    var fields = document.getElementById('detail-modal-fields');
+    var link = document.getElementById('detail-modal-link');
+    var linkLabel = document.getElementById('detail-modal-link-label');
     if (kicker) kicker.textContent = p.kicker || '';
     if (title) title.textContent = p.name;
-    if (vendor) vendor.textContent = p.vendor || '';
+    if (sub) {
+      sub.textContent = p.sub || '';
+      sub.hidden = !p.sub;
+    }
     if (tags) {
       tags.textContent = '';
       (p.tags || []).forEach(function (g) {
@@ -365,35 +400,47 @@
         s.textContent = g;
         tags.appendChild(s);
       });
+      tags.hidden = !(p.tags && p.tags.length);
     }
-    if (intro) intro.textContent = p.intro || '';
+    if (intro) {
+      intro.textContent = p.intro || '';
+      intro.hidden = !p.intro;
+    }
+    var d = p.details || {};
+    fillDetailRow('affiliation', d.affiliation);
+    fillDetailRow('role', d.role);
+    fillDetailRow('research', d.research);
+    fillDetailRow('highlights', d.highlights);
+    fillDetailRow('region', d.region);
+    if (fields) fields.hidden = !fields.querySelector('.modal-field:not([hidden])');
     if (link) {
       link.href = p.url || '#';
-      link.setAttribute('aria-label', (lang === 'en' ? 'Visit the official site of ' : '访问 ') + p.name + (lang === 'en' ? '' : ' 官方网站'));
+      if (linkLabel) linkLabel.textContent = p.linkLabel || (lang === 'en' ? 'Visit website' : '访问主页');
+      link.setAttribute('aria-label', (p.linkLabel || (lang === 'en' ? 'Visit website' : '访问主页')) + ' · ' + p.name);
     }
-    productTrigger = trigger || card.querySelector('.card-hit');
-    productModal.hidden = false;
+    detailTrigger = trigger || card.querySelector('.card-hit');
+    detailModal.hidden = false;
     syncLock();
-    if (productModalClose) productModalClose.focus();
+    if (detailModalClose) detailModalClose.focus();
   }
 
-  function closeProductModal() {
-    if (!productModal || productModal.hidden) return;
-    productModal.hidden = true;
+  function closeDetailModal() {
+    if (!detailModal || detailModal.hidden) return;
+    detailModal.hidden = true;
     syncLock();
-    if (productTrigger && productTrigger.focus) productTrigger.focus();
-    productTrigger = null;
+    if (detailTrigger && detailTrigger.focus) detailTrigger.focus();
+    detailTrigger = null;
   }
 
-  document.querySelectorAll('.card-product').forEach(function (card) {
+  document.querySelectorAll('.card-product, .card-scholar').forEach(function (card) {
     var hit = card.querySelector('.card-hit');
     if (!hit) return;
-    hit.addEventListener('click', function () { openProductModal(card, hit); });
+    hit.addEventListener('click', function () { openDetailModal(card, hit); });
   });
-  if (productModalClose) productModalClose.addEventListener('click', closeProductModal);
-  if (productModal) {
-    productModal.querySelectorAll('[data-modal-close]').forEach(function (el) {
-      el.addEventListener('click', closeProductModal);
+  if (detailModalClose) detailModalClose.addEventListener('click', closeDetailModal);
+  if (detailModal) {
+    detailModal.querySelectorAll('[data-modal-close]').forEach(function (el) {
+      el.addEventListener('click', closeDetailModal);
     });
   }
 

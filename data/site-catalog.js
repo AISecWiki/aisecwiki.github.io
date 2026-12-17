@@ -12,7 +12,7 @@
  * 所有 URL 均为官方来源；产品简介依据官方产品页整理，未收录无法核实的信息。
  */
 window.AISECWIKI_CATALOG = {
-  "updated": "2026-12-11",
+  "updated": "2026-12-17",
   "sections": [
     {
       "key": "standards",

@@ -846,12 +846,17 @@ button, select, input { font: inherit; color: inherit; }
 .wiki-side-backdrop[hidden] { display: none; }
 body.is-locked { overflow: hidden; }
 
-/* ── 产品卡片与简介弹窗 ──────────────────────────────────── */
-.card-product { position: relative; cursor: pointer; }
-.card-product .card-name { color: var(--text); }
+/* ── 可点击卡片与详情弹窗（产品简介 / 学者详情） ─────────── */
+.card-product,
+.card-scholar { position: relative; cursor: pointer; }
+.card-product .card-name,
+.card-scholar .card-name { color: var(--text); }
 .card-product:hover .card-name,
-.card-product:focus-within .card-name { color: var(--accent); }
-.card-product:focus-within {
+.card-product:focus-within .card-name,
+.card-scholar:hover .card-name,
+.card-scholar:focus-within .card-name { color: var(--accent); }
+.card-product:focus-within,
+.card-scholar:focus-within {
   border-color: color-mix(in srgb, var(--cat, var(--accent)) 50%, var(--border));
   transform: translateY(-3px);
   box-shadow: var(--shadow-card-hover);
@@ -889,7 +894,8 @@ body.is-locked { overflow: hidden; }
   font-size: .64rem;
   color: var(--text-muted);
 }
-.card-product:hover .card-more { color: var(--accent); }
+.card-product:hover .card-more,
+.card-scholar:hover .card-more { color: var(--accent); }
 
 .modal {
   position: fixed;
@@ -941,8 +947,40 @@ body.is-locked { overflow: hidden; }
 .modal-title { margin: 0; padding-right: 2.2rem; font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
 .modal-vendor { margin: .3rem 0 0; font-size: .8125rem; color: var(--text-muted); }
 .modal-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .85rem; }
+.modal-tags[hidden] { display: none; }
 .modal-tags .tag { font-size: .6875rem; }
 .modal-intro { margin: 1rem 0 1.25rem; font-size: .9rem; line-height: 1.85; color: var(--text); }
+.modal-fields {
+  display: grid;
+  gap: .55rem;
+  margin: 0 0 1.25rem;
+  padding-top: .95rem;
+  border-top: 1px solid var(--border);
+}
+.modal-fields[hidden] { display: none; }
+.modal-field {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: .2rem .9rem;
+  align-items: baseline;
+}
+.modal-field[hidden] { display: none; }
+.modal-field dt {
+  font-family: var(--font-mono);
+  font-size: .64rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.modal-field dd {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.7;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.modal-highlight-list { margin: 0; padding-left: 1.05rem; display: grid; gap: .25rem; }
+.modal-highlight-list li { line-height: 1.65; }
 .modal-link {
   display: inline-flex;
   align-items: center;
@@ -1526,6 +1564,7 @@ body.is-locked { overflow: hidden; }
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  .modal-field { grid-template-columns: minmax(0, 1fr); gap: .05rem; }
 }
 
 /* 超窄屏（≤360px）：主题页保留面包屑与提交/语言/主题按钮，

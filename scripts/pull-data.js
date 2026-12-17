@@ -101,6 +101,16 @@ function validate(D) {
     if (e.status && ['featured', 'active', 'archived'].indexOf(e.status) < 0) {
       errs.push(e.name + ': status 只能是 featured / active / archived');
     }
+    ['affiliation', 'affiliation_en', 'role', 'role_en', 'bio', 'bio_en'].forEach(function (f) {
+      if (e[f] != null && (typeof e[f] !== 'string' || !e[f].trim())) {
+        errs.push(e.name + ': ' + f + ' 必须是非空字符串');
+      }
+    });
+    ['research', 'research_en', 'highlights', 'highlights_en'].forEach(function (f) {
+      if (e[f] != null && (!Array.isArray(e[f]) || e[f].some(function (v) { return typeof v !== 'string' || !v.trim(); }))) {
+        errs.push(e.name + ': ' + f + ' 必须是非空字符串数组');
+      }
+    });
   });
 
   if (skipped.length) errs.push('以下条目的 section 不存在，会被站点丢弃：' + skipped.join(', '));

@@ -45,6 +45,7 @@
     '运行时防护': 'Runtime protection', '模型评测': 'Model evaluation',
     '开源': 'Open source', 'Agent 安全': 'Agent security',
     'LLM 安全': 'LLM security', '隐私': 'Privacy', '智能体安全': 'Agent security',
+    '隐私计算': 'Privacy-preserving computation', '差分隐私': 'Differential privacy',
     '成员推断': 'Membership inference', '联邦学习': 'Federated learning',
     '数据安全': 'Data security', '深伪检测': 'Deepfake detection',
     '网络攻防': 'Cyber offense & defence', '后门': 'Backdoors',
@@ -85,6 +86,22 @@
     function t(zh, en) { return isEn() ? en : zh; }
 
     function tagLabel(g) { return isEn() ? (TAG_EN[g] || g) : g; }
+
+    /* 详情弹窗用的扩展字段：中英各一版，缺省回落另一种语言 */
+    function locField(e, key) {
+      var primary = isEn() ? e[key + '_en'] : e[key];
+      var fallback = isEn() ? e[key] : e[key + '_en'];
+      if (typeof primary === 'string' && primary.trim()) return primary;
+      return typeof fallback === 'string' ? fallback : '';
+    }
+    function locList(e, key) {
+      function clean(v) {
+        if (typeof v === 'string') v = [v];
+        return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string' && x.trim(); }) : [];
+      }
+      var primary = clean(isEn() ? e[key + '_en'] : e[key]);
+      return primary.length ? primary : clean(isEn() ? e[key] : e[key + '_en']);
+    }
 
     /* 条目名与发布方：中文条目在英文界面用 name_en / publisher_en，缺省回退原文 */
     function displayName(e) { return isEn() ? (e.name_en || e.name) : e.name; }
@@ -138,25 +155,31 @@
 
       /* data-search：中英双语的检索文本，由 page.js 的顶栏搜索在浏览器里
          过滤用。两种语言版本卡片带的是同一份文本，切换语言不影响命中。 */
+      var extraHay = [e.bio || '', e.bio_en || '', e.affiliation || '', e.affiliation_en || '',
+        e.role || '', e.role_en || ''
+      ].concat(e.research || [], e.research_en || [], e.highlights || [], e.highlights_en || [])
+        .filter(function (x) { return typeof x === 'string' && x.trim(); });
       var hay = [e.name, e.name_en || '', e.publisher || '', e.publisher_en || '', e.vendor || '',
         e.vendor_en || '', e.desc || '', e.desc_en || '', e.intro || '', e.intro_en || ''
       ].concat((e.tags || []).map(function (g) {
         return g + ' ' + (TAG_EN[g] || '');
-      })).join(' ');
+      })).concat(extraHay).join(' ');
 
       /* 产品卡片：整卡是一个打开弹窗的按钮。官方链接放在弹窗里，
          卡片本身不再嵌套 <a>，避免点击区域与可访问名称打架。 */
       if (e.kind === 'product') {
         var payload = {
+          type: 'product',
           name: nm,
-          vendor: vend(e),
+          sub: vend(e),
           url: e.url,
           kicker: t('AI 红队产品', 'AI red-team product'),
           tags: (e.tags || []).map(tagLabel),
-          intro: isEn() ? (e.intro_en || e.intro || desc(e)) : (e.intro || e.intro_en || desc(e))
+          intro: isEn() ? (e.intro_en || e.intro || desc(e)) : (e.intro || e.intro_en || desc(e)),
+          linkLabel: t('访问官方网站', 'Visit official site')
         };
         return '<article class="card card-product" data-search="' + esc(hay) +
-          '" data-product="' + esc(JSON.stringify(payload)) +
+          '" data-detail="' + esc(JSON.stringify(payload)) +
           '" style="--cat:' + esc(s.color || 'var(--accent)') + '">' +
           '<button class="card-hit" type="button" aria-haspopup="dialog" aria-label="' +
             esc(t('查看 ' + nm + ' 的简介', 'View the ' + nm + ' profile')) + '"></button>' +
@@ -170,6 +193,53 @@
           '</div>' +
           '<div class="card-foot">' + tags +
             '<span class="card-more">' + esc(t('查看简介', 'View profile')) +
+              '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+            '</span>' +
+          '</div>' +
+        '</article>';
+      }
+
+      /* 学者卡片：整卡打开详情弹窗，个人主页链接放在弹窗里。
+         数据里缺省的扩展字段（单位 / 职位 / 研究方向 / 代表性信息）传空值，
+         由弹窗按行隐藏，结构保留给后续数据扩容。 */
+      if (e.section === 'scholars') {
+        var aff = locField(e, 'affiliation');
+        var role = locField(e, 'role');
+        var sub = [aff, role].filter(Boolean).join(' · ');
+        var scholarPayload = {
+          type: 'scholar',
+          name: nm,
+          sub: sub,
+          url: e.url,
+          kicker: t('AI 安全学者', 'AI security scholar'),
+          tags: (e.tags || []).map(tagLabel),
+          intro: locField(e, 'bio') || desc(e),
+          linkLabel: t('访问个人主页', 'Visit homepage'),
+          details: {
+            affiliation: aff,
+            role: role,
+            research: locList(e, 'research'),
+            highlights: locList(e, 'highlights'),
+            region: e.region || ''
+          }
+        };
+        return '<article class="card card-scholar" data-search="' + esc(hay) +
+          '" data-detail="' + esc(JSON.stringify(scholarPayload)) +
+          '" style="--cat:' + esc(s.color || 'var(--accent)') + '">' +
+          '<button class="card-hit" type="button" aria-haspopup="dialog" aria-label="' +
+            esc(t('查看 ' + nm + ' 的详情', 'View details for ' + nm)) + '"></button>' +
+          '<div class="card-top">' +
+            markHtml(e, 'card-mark') +
+            '<span class="card-id">' +
+              '<span class="card-name">' + esc(nm) + featured +
+                (e.region ? '<span class="card-region">' + esc(e.region) + '</span>' : '') +
+              '</span>' +
+              (sub ? '<span class="card-sub">' + esc(sub) + '</span>' : '') +
+              '<p class="card-desc">' + esc(desc(e)) + '</p>' +
+            '</span>' +
+          '</div>' +
+          '<div class="card-foot">' + tags +
+            '<span class="card-more">' + esc(t('查看详情', 'View details')) +
               '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
             '</span>' +
           '</div>' +
