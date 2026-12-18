@@ -653,8 +653,74 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
+  /* 首页 hero 统计数字：进入视口时从 0 滚到目标值；减少动态效果时保持静态终值。
+     数字本身不带 data-zh/data-en，切换语言不会改写正在滚动的数值。 */
+  function animateHeroCounters() {
+    var nums = Array.prototype.slice.call(document.querySelectorAll('.hero-stat-n[data-count]'));
+    if (!nums.length) return;
+    var targetText = nums.map(function (el) { return el.getAttribute('data-count') || el.textContent; });
+    var targets = targetText.map(function (t) { var n = parseInt(t, 10); return isNaN(n) ? 0 : n; });
+    var settled = false;
+    function settle() {
+      if (settled) return;
+      settled = true;
+      nums.forEach(function (el, i) { el.textContent = targetText[i]; });
+    }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !window.requestAnimationFrame) { settle(); return; }
+    nums.forEach(function (el) { el.textContent = '0'; });
+    if (root.classList) root.classList.remove('hero-count-pending');
+    var started = false;
+    function run() {
+      if (started) return;
+      started = true;
+      var stagger = 70;
+      var duration = 1000;
+      var start = null;
+      function frame(now) {
+        if (settled) return;
+        if (start === null) start = now;
+        var elapsed = now - start;
+        var pending = false;
+        for (var i = 0; i < nums.length; i += 1) {
+          var local = elapsed - i * stagger;
+          if (local <= 0) {
+            nums[i].textContent = '0';
+            pending = true;
+          } else if (local >= duration) {
+            nums[i].textContent = targetText[i];
+          } else {
+            var eased = 1 - Math.pow(1 - local / duration, 3);
+            nums[i].textContent = String(Math.round(targets[i] * eased));
+            pending = true;
+          }
+        }
+        if (pending) window.requestAnimationFrame(frame);
+        else settle();
+      }
+      window.requestAnimationFrame(frame);
+      window.setTimeout(settle, duration + (nums.length - 1) * stagger + 250);
+    }
+    var stats = document.querySelector('.hero-stats');
+    if (!stats) { run(); return; }
+    var rect = stats.getBoundingClientRect();
+    var inView = rect.width > 0 && rect.bottom > 0 && rect.top < (window.innerHeight || document.documentElement.clientHeight);
+    if (inView || !('IntersectionObserver' in window)) { run(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i += 1) {
+        if (entries[i].isIntersecting) {
+          io.disconnect();
+          run();
+          break;
+        }
+      }
+    }, { threshold: 0.2 });
+    io.observe(stats);
+  }
+
   mountStars();
   mountLogos();
   applyLang();
   applyTheme();
+  animateHeroCounters();
 })();

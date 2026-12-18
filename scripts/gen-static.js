@@ -900,7 +900,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261218a">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261218b">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -1007,7 +1007,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261218a"></script>\n' +
+'<script src="../assets/page.js?v=20261218b"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1041,7 +1041,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261218a">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261218b">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1120,7 +1120,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261218a"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261218b"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1781,7 +1781,7 @@ function main() {
     html = inject(html, 'NAVMENU', navMenuLinks(info), '    ');
 
     /* Hero 右侧的收录概览：数字全部来自本次构建，不手写。
-       一个总数 + 七个板块，总数跨整行，其余按板块顺序排。 */
+       七个板块各一张配色卡，不再单列总数；data-sec 对应板块主题色。 */
     const heroStandards = R.ALL.filter(function (e) { return e.section === 'standards'; }).length;
     const heroDatasets = R.ALL.filter(function (e) { return e.section === 'datasets'; }).length;
     const heroCyberModels = R.ALL.filter(function (e) { return e.section === 'cyber-models'; }).length;
@@ -1792,20 +1792,19 @@ function main() {
     const heroTopics = TJ.topics.length;
     const heroFootZh = heroTopics + ' 个主题' + (updated ? ' · 更新于 ' + updated : '');
     const heroFootEn = heroTopics + (heroTopics === 1 ? ' topic' : ' topics') + (updated ? ' · Updated ' + updated : '');
-    const heroStat = function (n, zh, en, total) {
-      return '          <div class="hero-stat' + (total ? ' hero-stat--total' : '') + '">' +
-        '<span class="hero-stat-n" data-zh="' + n + '" data-en="' + n + '">' + n + '</span>' +
+    const heroStat = function (n, sec, zh, en) {
+      return '          <div class="hero-stat" data-sec="' + sec + '">' +
+        '<span class="hero-stat-n" data-count="' + n + '">' + n + '</span>' +
         '<span class="hero-stat-l" data-zh="' + zh + '" data-en="' + en + '">' + zh + '</span></div>';
     };
     const heroStats = [
-      heroStat(out.shown, '收录条目', 'entries', true),
-      heroStat(heroStandards, '行业标准与规范', 'industry standards & specifications'),
-      heroStat(heroDatasets, 'LLM评测数据集', 'LLM evaluation datasets'),
-      heroStat(heroCyberModels, '网络安全专用模型', 'cyber security models'),
-      heroStat(heroScholars, '学者', 'scholars'),
-      heroStat(heroJournals, '期刊', 'journals'),
-      heroStat(heroConferences, '会议', 'conferences'),
-      heroStat(heroProducts, 'AI 安全工具', 'AI security tools')
+      heroStat(heroStandards, 'standards', '行业标准与规范', 'industry standards & specifications'),
+      heroStat(heroDatasets, 'datasets', 'LLM评测数据集', 'LLM evaluation datasets'),
+      heroStat(heroCyberModels, 'cyber-models', '网络安全专用模型', 'cyber security models'),
+      heroStat(heroScholars, 'scholars', '学者', 'scholars'),
+      heroStat(heroJournals, 'journals', '期刊', 'journals'),
+      heroStat(heroConferences, 'conferences', '会议', 'conferences'),
+      heroStat(heroProducts, 'redteam', 'AI 安全工具', 'AI security tools')
     ].join('\n');
     html = inject(html, 'HEROSTATS', heroStats, '          ');
     html = inject(html, 'HEROFOOT',
