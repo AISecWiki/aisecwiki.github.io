@@ -1012,10 +1012,8 @@ button, select, input { font: inherit; color: inherit; }
 .wiki-side-close:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 .wiki-side .topics { margin: 1rem 0 0; }
 .wiki-side .topics-hint { margin: 0 0 .55rem .1rem; font-family: var(--font-mono); font-size: .64rem; color: var(--text-muted); }
-.wiki-side .topics-grid { display: flex; flex-direction: column; gap: .3rem; margin-top: 0; }
-.wiki-side .topic-row { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.wiki-side .topics-grid { display: flex; flex-direction: column; gap: .15rem; margin-top: 0; }
 .wiki-side .topic-item {
-  width: 100%;
   padding: .52rem .6rem .58rem;
   border-color: transparent;
   border-radius: 10px;
@@ -1044,30 +1042,6 @@ button, select, input { font: inherit; color: inherit; }
 .wiki-side .topic-item-top { gap: .35rem; }
 .wiki-side .topic-item-name { font-size: .84rem; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
 .wiki-side .topic-item-cnt { font-size: .64rem; }
-.wiki-side .topic-page {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-end;
-  gap: .28rem;
-  margin: .02rem .2rem 0 0;
-  padding: .1rem .48rem .12rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 4%, transparent);
-  font-family: var(--font-mono);
-  font-size: .66rem;
-  line-height: 1.45;
-  color: color-mix(in srgb, var(--accent) 75%, var(--text-muted));
-  transition: border-color .15s, background-color .15s, color .15s;
-}
-.wiki-side .topic-page:hover {
-  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--accent);
-  text-decoration: none;
-}
-.wiki-side .topic-page svg { flex: none; transition: transform .15s; }
-.wiki-side .topic-page:hover svg { transform: translate(1px, -1px); }
 .wiki-main { min-width: 0; }
 .wiki-layout .content { margin-top: 0; }
 /* 侧栏占了 276px，卡片列宽略收，仍保持三列而不是两张超宽卡 */
@@ -1351,29 +1325,6 @@ html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { d
   gap: .35rem 1rem;
   margin: 0 0 1rem;
 }
-.block-more {
-  display: inline-flex;
-  align-items: center;
-  gap: .3rem;
-  flex: none;
-  margin-left: auto;
-  padding: .16rem .6rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 5%, var(--bg-soft));
-  font-size: .75rem;
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
-  transition: border-color .15s, background-color .15s;
-}
-.block-more:hover {
-  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
-  background: color-mix(in srgb, var(--accent) 11%, var(--bg-soft));
-  text-decoration: none;
-}
-.block-more span { display: inline-block; transition: transform .15s; }
-.block-more:hover span { transform: translateX(2px); }
 
 .search-results[hidden] { display: none; }
 .search-results .block:last-child { margin-bottom: 1.4rem; }
@@ -2301,7 +2252,6 @@ html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { d
   .block-head::after { display: none; }
   .block-n { margin-right: 0; }
   .block-intro { gap: .3rem .65rem; margin-bottom: .85rem; }
-  .block-more { margin-left: 0; }
   .chapter-head-page { padding: .95rem .95rem .95rem 1.05rem; }
   .chapter-head-page::after { width: 72px; opacity: .4; }
   .chapter-title { font-size: 1.08rem; }
@@ -2598,12 +2548,8 @@ textarea.form-input { resize: vertical; min-height: 84px; }
   .oss-item:hover { transform: none; }
   .foot-link, .foot-link svg { transition: none; }
   .foot-link:hover svg, .foot-link:hover .foot-ext { transform: none; }
-  .block-more, .block-more span { transition: none; }
-  .block-more:hover span { transform: none; }
   .block-all, .block-all svg { transition: none; }
   .block-all:hover, .block-all:hover svg { transform: none; }
-  .topic-page, .topic-page svg { transition: none; }
-  .topic-page:hover svg { transform: none; }
   .btn { transition: none; }
   .btn svg { transition: none; }
   .brand-mark { transition: none; }

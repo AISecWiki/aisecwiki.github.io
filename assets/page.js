@@ -149,14 +149,6 @@
   });
   var homeDefault = homeSecs[0] || '';
   var homeActive = homeDefault;
-  var searchTopicLinks = {};
-  if (homeList) {
-    document.querySelectorAll('#topics .topic-row').forEach(function (row) {
-      var item = row.querySelector('.topic-item[data-section]');
-      var page = row.querySelector('.topic-page[href]');
-      if (item && page) searchTopicLinks[item.getAttribute('data-section')] = page.getAttribute('href');
-    });
-  }
 
   var searchEngine = null;
   var searchEngineFailed = false;
@@ -248,7 +240,7 @@
       clearSearchResults();
       return 0;
     }
-    var opts = { noSectionId: true, topicLinks: searchTopicLinks };
+    var opts = { noSectionId: true };
     searchResults.innerHTML =
       '<div data-lang-group="zh">' + engine.RZ.blocksHtml(matches, opts).html + '</div>' +
       '<div data-lang-group="en">' + engine.RE.blocksHtml(matches, opts).html + '</div>';

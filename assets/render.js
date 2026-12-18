@@ -299,16 +299,8 @@
           ? '<h2 class="block-head"><span>' + esc(isEn() ? s.en : s.zh) + '</span>' +
             '<span class="block-n">' + total + '</span></h2>'
           : '';
-        var more = topicLinks[s.key]
-          ? '<a class="block-more" href="' + esc(topicLinks[s.key]) + '">' +
-            (isEn() ? 'View topic page' : '查看主题页') +
-            ' <span aria-hidden="true">→</span></a>'
-          : '';
-        var intro = (!opts.noSectionHead && (blurb || more))
-          ? '<div class="block-intro">' +
-            (blurb ? '<p class="block-desc">' + esc(blurb) + '</p>' : '') +
-            more +
-            '</div>'
+        var intro = !opts.noSectionHead && blurb
+          ? '<div class="block-intro"><p class="block-desc">' + esc(blurb) + '</p></div>'
           : '';
         /* 板块内再分组（如 AI 安全工具的商用 / 开源）：每组一个小标题，
            卡片与排序逻辑不变，产品卡的弹窗入口也保持原样。 */
