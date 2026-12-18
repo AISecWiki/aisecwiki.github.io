@@ -764,7 +764,7 @@ button, select, input { font: inherit; color: inherit; }
 
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   border: 1px solid var(--hero-stat-border);
   border-radius: 12px;
@@ -791,6 +791,8 @@ button, select, input { font: inherit; color: inherit; }
   padding: .72rem .85rem .62rem;
   background: var(--hero-stat-total-bg);
 }
+/* 七个板块格：末格补满最后一行，避免露出网格底色 */
+.hero-stat:last-child { grid-column: 1 / -1; }
 .hero-stat--total .hero-stat-n { font-size: 2.4rem; color: var(--accent); }
 .hero-stat--total .hero-stat-l { letter-spacing: .12em; color: var(--hero-stat-label); }
 .hero-stat-n {
@@ -808,7 +810,9 @@ button, select, input { font: inherit; color: inherit; }
   text-transform: uppercase;
   color: var(--hero-stat-label);
   text-align: left;
+  overflow-wrap: break-word;
 }
+html[lang="en"] .hero-stat-l { letter-spacing: .07em; }
 
 .hero-panel-foot {
   margin: 0;
@@ -1236,6 +1240,7 @@ body.is-locked { overflow: hidden; }
 html[data-home-sec="datasets"] #list .block:not([data-sec="datasets"]),
 html[data-home-sec="standards"] #list .block:not([data-sec="standards"]),
 html[data-home-sec="redteam"] #list .block:not([data-sec="redteam"]),
+html[data-home-sec="cyber-models"] #list .block:not([data-sec="cyber-models"]),
 html[data-home-sec="scholars"] #list .block:not([data-sec="scholars"]),
 html[data-home-sec="journals"] #list .block:not([data-sec="journals"]),
 html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { display: none; }
@@ -2130,7 +2135,8 @@ html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { d
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-side { max-width: none; width: 100%; }
-  .hero-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-stat:last-child { grid-column: span 2; }
   .hero-stat-l { font-size: .56rem; letter-spacing: .05em; }
   .hero-orbit { top: -18%; right: -16%; width: 640px; opacity: .42; }
   .hero-glow-a { right: -6%; }

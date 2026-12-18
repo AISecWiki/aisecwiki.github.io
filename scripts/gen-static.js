@@ -54,8 +54,8 @@ function ossCardHtml(P) {
       '本站源码与全部收录数据：纯静态、零构建依赖，可以直接 fork 出一份自己的百科。',
       'The site itself and every curated entry: fully static with no build step, ready to fork into your own wiki.'],
     [GH_REPOS.data, 'AISecDB',
-      '站点背后的结构化数据集，覆盖标准、评测集、工具、学者、期刊与会议，以 MIT 许可开放复用。',
-      'The structured dataset behind the site — standards, benchmarks, tools, scholars, journals and conferences, open under MIT.'],
+      '站点背后的结构化数据集，覆盖标准、评测集、网络安全专用模型、工具、学者、期刊与会议，以 MIT 许可开放复用。',
+      'The structured dataset behind the site — standards, benchmarks, cyber security models, tools, scholars, journals and conferences, open under MIT.'],
     ['We5ter/Scanners-Box', 'Scanners-Box',
       '本站作者维护的另一份开源安全工具矩阵，收录渗透、审计与 AI 智能体可调用的安全工具。',
       'Another arsenal by this site’s author: a curated matrix of security tooling for testers, enterprises and AI agents.']
@@ -199,6 +199,7 @@ function esc(s) {
 const SCHEMA_TYPE = {
   standards: 'CreativeWork',
   datasets: 'Dataset',
+  'cyber-models': 'SoftwareApplication',
   scholars: 'Person',
   journals: 'Periodical',
   conferences: 'Event',
@@ -234,7 +235,7 @@ function buildLd(ALL) {
     if (d) node.description = d;
     if (e.publisher) node.publisher = { '@type': 'Organization', name: e.publisher };
     if (e.vendor) node.brand = { '@type': 'Brand', name: e.vendor };
-    if (e.section === 'redteam') node.applicationCategory = 'SecurityApplication';
+    if (e.section === 'redteam' || e.section === 'cyber-models') node.applicationCategory = 'SecurityApplication';
     /* tags 是图谱里的边：同一标签下的文章、标准、数据集因此互相关联 */
     if (e.tags && e.tags.length) node.knowsAbout = e.tags.slice();
     if (e.github) {
@@ -251,7 +252,7 @@ function buildLd(ALL) {
     '@graph': [{
       '@type': 'ItemList',
       name: 'AI 安全百科',
-      description: '收录的 AI 安全行业标准与规范、LLM评测数据集（评测基准、评测数据、攻击实现）、学者、期刊、会议与 AI 安全工具。',
+      description: '收录的 AI 安全行业标准与规范、LLM评测数据集（评测基准、评测数据、攻击实现）、网络安全专用模型、学者、期刊、会议与 AI 安全工具。',
       url: SITE,
       numberOfItems: items.length,
       itemListElement: items
@@ -590,6 +591,7 @@ const TOPIC_ACCENTS = {
   'eval-redteam': '#2c5f8a',
   'standards': '#8c6520',
   'redteam-products': '#a8443a',
+  'cyber-models': '#7b4b94',
   'scholars': '#5154a0',
   'journals': '#1f6b7d',
   'conferences': '#8a3f70',
@@ -655,6 +657,24 @@ const TOPIC_ART = {
             <circle cx="226" cy="40" r="2.6"/>
             <circle cx="248" cy="28" r="2.6"/>
             <circle cx="48" cy="42" r="2.6"/>
+          </g>
+        </svg>`,
+  'cyber-models': `
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <rect x="86" y="46" width="108" height="108" rx="18" opacity=".55"/>
+            <rect x="104" y="64" width="72" height="72" rx="10" opacity=".35"/>
+            <path d="M118 100l18 18 32-36" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M86 76H58M86 100H50M86 124H58M194 76h28M194 100h36M194 124h28" opacity=".55" stroke-linecap="round"/>
+            <path d="M110 46V26M140 46V18M170 46V26M110 154v20M140 154v28M170 154v20" opacity=".55" stroke-linecap="round"/>
+            <circle cx="50" cy="100" r="5" opacity=".7" fill="currentColor" stroke="none"/>
+            <circle cx="230" cy="100" r="5" opacity=".7" fill="currentColor" stroke="none"/>
+          </g>
+          <g fill="currentColor" opacity=".6">
+            <circle cx="40" cy="44" r="3"/>
+            <circle cx="242" cy="46" r="3"/>
+            <circle cx="46" cy="160" r="2.5"/>
+            <circle cx="236" cy="162" r="2.5"/>
           </g>
         </svg>`,
   'scholars': `
@@ -880,7 +900,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217p">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261218a">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -970,7 +990,7 @@ tocHtml + bookHtml +
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、网络安全专用模型、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, cyber security models, scholars, journals, conferences and AI security tools.</span></p>\n' +
 '    </div>\n' +
     footerSitemapHtml('../') +
     ossCardHtml('../') +
@@ -987,7 +1007,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217p"></script>\n' +
+'<script src="../assets/page.js?v=20261218a"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1021,7 +1041,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217p">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261218a">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1084,7 +1104,7 @@ function bookShell(o) {
 '        </svg>\n' +
 '        <span class="footer-word">AI 安全百科</span>\n' +
 '      </a>\n' +
-'      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, scholars, journals, conferences and AI security tools.</span></p>\n' +
+'      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、网络安全专用模型、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, cyber security models, scholars, journals, conferences and AI security tools.</span></p>\n' +
 '    </div>\n' +
     footerSitemapHtml(P) +
     ossCardHtml(P) +
@@ -1100,7 +1120,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217p"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261218a"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1761,9 +1781,10 @@ function main() {
     html = inject(html, 'NAVMENU', navMenuLinks(info), '    ');
 
     /* Hero 右侧的收录概览：数字全部来自本次构建，不手写。
-       一个总数 + 六个板块，总数跨整行，其余按板块顺序排。 */
+       一个总数 + 七个板块，总数跨整行，其余按板块顺序排。 */
     const heroStandards = R.ALL.filter(function (e) { return e.section === 'standards'; }).length;
     const heroDatasets = R.ALL.filter(function (e) { return e.section === 'datasets'; }).length;
+    const heroCyberModels = R.ALL.filter(function (e) { return e.section === 'cyber-models'; }).length;
     const heroScholars = R.ALL.filter(function (e) { return e.section === 'scholars'; }).length;
     const heroJournals = R.ALL.filter(function (e) { return e.section === 'journals'; }).length;
     const heroConferences = R.ALL.filter(function (e) { return e.section === 'conferences'; }).length;
@@ -1780,6 +1801,7 @@ function main() {
       heroStat(out.shown, '收录条目', 'entries', true),
       heroStat(heroStandards, '行业标准与规范', 'industry standards & specifications'),
       heroStat(heroDatasets, 'LLM评测数据集', 'LLM evaluation datasets'),
+      heroStat(heroCyberModels, '网络安全专用模型', 'cyber security models'),
       heroStat(heroScholars, '学者', 'scholars'),
       heroStat(heroJournals, '期刊', 'journals'),
       heroStat(heroConferences, '会议', 'conferences'),

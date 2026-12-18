@@ -55,7 +55,9 @@
     '代码安全': 'Code security', '供应链': 'Supply chain', '威胁情报': 'Threat intelligence',
     '日志分析': 'Log analysis', '逆向工程': 'Reverse engineering', '沙箱': 'Sandbox',
     '威胁分析': 'Threat analysis', '威胁建模': 'Threat modeling', '蜜罐': 'Honeypot',
-    '模糊测试': 'Fuzzing', '榜单': 'Leaderboard', '技术报告': 'Technical report'
+    '模糊测试': 'Fuzzing', '榜单': 'Leaderboard', '技术报告': 'Technical report',
+    '网络安全模型': 'Cyber security model', '漏洞挖掘': 'Vulnerability discovery',
+    '安全推理': 'Security reasoning'
   };
 
   function create(D, getState) {

@@ -12,7 +12,7 @@
  * 所有 URL 均为官方来源；产品简介依据官方产品页整理，未收录无法核实的信息。
  */
 window.AISECWIKI_CATALOG = {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "sections": [
     {
       "key": "standards",
@@ -829,20 +829,6 @@ window.AISECWIKI_CATALOG = {
       "intro": "Nebula 端到端运行安全研究：用户定义任务与范围，智能体在设定的审批约束下使用真实工具工作，直到拿到证据。它适用于 Web/API 评估、漏洞赏金和长期漏洞研究等场景。",
       "intro_en": "Nebula runs security research end to end: the user defines the engagement and scope, and agents work with real tools under set approvals until findings are backed by evidence. It suits web and API assessments, bug bounty programs and long-running vulnerability research.",
       "tags": ["AI 安全工具", "开源", "AI 渗透", "自主渗透智能体"],
-      "added": "2026-12-17"
-    },
-    {
-      "name": "SecGPT",
-      "section": "redteam",
-      "kind": "product",
-      "group": "open",
-      "url": "https://github.com/Clouditera/SecGPT",
-      "vendor": "Clouditera",
-      "desc": "面向网络安全的开源大模型系列，覆盖漏洞分析、日志与流量研判、异常检测与攻防推理。",
-      "desc_en": "An open cybersecurity-tuned LLM family for vulnerability analysis, log and traffic investigation, anomaly detection and attack/defence reasoning.",
-      "intro": "面向网络安全的开源大模型系列，覆盖漏洞分析、日志与流量研判、异常检测与攻防推理。",
-      "intro_en": "An open cybersecurity-tuned LLM family for vulnerability analysis, log and traffic investigation, anomaly detection and attack/defence reasoning.",
-      "tags": ["AI 安全工具", "开源", "模型安全", "威胁分析"],
       "added": "2026-12-17"
     },
     {

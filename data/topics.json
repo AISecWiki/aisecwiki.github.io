@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "topics": [
     {
       "key": "eval-redteam",
@@ -59,6 +59,21 @@
       ],
       "sections": [
         "redteam"
+      ]
+    },
+    {
+      "key": "cyber-models",
+      "zh": "网络安全专用模型",
+      "en": "Cyber security models",
+      "line_zh": "只做网络安全的大模型",
+      "line_en": "Large models built only for cybersecurity.",
+      "intro_zh": "网络安全专用模型不做通用问答，只围绕漏洞挖掘、利用验证、补丁生成、威胁情报与攻防推理训练和调优：一拨是厂商通过审核计划限量开放的闭源模型，一拨是可直接下载权重的开源模型。这一域统一收录模型本身，具体的安全产品与 Agent 工具放在「AI 安全工具」。",
+      "intro_en": "Cybersecurity models are trained or tuned for vulnerability discovery, exploit validation, patching, threat intelligence and attack/defence reasoning rather than general chat. Some are closed models released in limited numbers through vendor vetting programmes; others are open-weight downloads. Both live here; security products and agent tooling belong in AI security tools.",
+      "tags": [
+        "网络安全模型"
+      ],
+      "sections": [
+        "cyber-models"
       ]
     },
     {

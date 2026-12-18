@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网络安全专用模型 · AI 安全知识库｜AI 安全百科</title>
+<meta name="description" content="网络安全专用模型不做通用问答，只围绕漏洞挖掘、利用验证、补丁生成、威胁情报与攻防推理训练和调优：一拨是厂商通过审核计划限量开放的闭源模型，一拨是可直接下载权重的开源模型。这一域统一收录模型本身，具体的安全产品与 Agent 工具放在「AI 安全工具」。收录 15 个条目：Gemini Titanium、Gemini 3.8 Flash Cyber、Gemini 3.5 Flash Cyber、Sec-Gemini v1、GPT-6 Cyber 等。">
+<link rel="canonical" href="https://aisecwiki.github.io/topics/cyber-models.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="网络安全专用模型 · AI 安全知识库｜AI 安全百科">
+<meta property="og:description" content="网络安全专用模型不做通用问答，只围绕漏洞挖掘、利用验证、补丁生成、威胁情报与攻防推理训练和调优：一拨是厂商通过审核计划限量开放的闭源模型，一拨是可直接下载权重的开源模型。这一域统一收录模型本身，具体的安全产品与 Agent 工具放在「AI 安全工具」。收录 15 个条目：Gemini Titanium、Gemini 3.8 Flash Cyber、Gemini 3.5 Flash Cyber、Sec-Gemini v1、GPT-6 Cyber 等。">
+<meta property="og:url" content="https://aisecwiki.github.io/topics/cyber-models.html">
+<meta property="og:site_name" content="AI 安全百科">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#f3f5f9">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261218a">
+<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->
+<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://aisecwiki.github.io/topics/cyber-models.html",
+      "name": "网络安全专用模型",
+      "alternateName": "Cyber security models",
+      "description": "网络安全专用模型不做通用问答，只围绕漏洞挖掘、利用验证、补丁生成、威胁情报与攻防推理训练和调优：一拨是厂商通过审核计划限量开放的闭源模型，一拨是可直接下载权重的开源模型。这一域统一收录模型本身，具体的安全产品与 Agent 工具放在「AI 安全工具」。",
+      "url": "https://aisecwiki.github.io/topics/cyber-models.html",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AI 安全百科",
+        "url": "https://aisecwiki.github.io/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "网络安全模型"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 安全百科",
+          "item": "https://aisecwiki.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "目录",
+          "item": "https://aisecwiki.github.io/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "网络安全专用模型",
+          "item": "https://aisecwiki.github.io/topics/cyber-models.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "网络安全专用模型 · 收录条目",
+      "numberOfItems": 15,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Gemini Titanium",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Gemini 3.8 Flash Cyber",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Gemini 3.5 Flash Cyber",
+            "url": "https://deepmind.google/blog/introducing-gemini-3-5-cyber-flash/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Sec-Gemini v1",
+            "url": "https://security.googleblog.com/2025/04/google-launches-sec-gemini-v1-new.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "GPT-6 Cyber",
+            "url": "https://openai.com/index/introducing-gpt-6-cyber/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "GPT-5.6 Cyber",
+            "url": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "GPT-5.5-Cyber",
+            "url": "https://openai.com/index/daybreak-securing-the-world/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "GPT-5.4-Cyber",
+            "url": "https://openai.com/index/scaling-trusted-access-for-cyber-defense/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Claude Mythos 5.2",
+            "url": "https://www.anthropic.com/claude/mythos"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "MAI Cyber 2 Flash",
+            "url": "https://microsoft.ai/news/microsoft-ignite-2026/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Foundation-Sec-8B",
+            "url": "https://blogs.cisco.com/security/foundation-sec-cisco-foundation-ai-first-open-source-security-model"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Foundation-Sec-8B-Reasoning",
+            "url": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "WhiteRabbitNeo",
+            "url": "https://huggingface.co/WhiteRabbitNeo"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Trend Cybertron",
+            "url": "https://www.trendmicro.com/en_us/research/25/c/cybertron-ai-security.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "SecGPT",
+            "url": "https://github.com/Clouditera/SecGPT"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="topic-page">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="../">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">首页</span><span class="i18n-en">Home</span>
+      </a>
+      <a class="nav-submit" href="../submit.html">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span class="i18n-zh">提交收录</span><span class="i18n-en">Submit</span>
+      </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · AISecWiki/aisecwiki.github.io">
+        <svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <a class="icon-btn" href="../#search" title="搜索 / Search" aria-label="搜索 / Search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </a>
+      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="topic-crumb" aria-label="Breadcrumb">
+    <a href="../">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span></a><span class="crumb-sep" aria-hidden="true">/</span><b><span class="i18n-zh">网络安全专用模型</span><span class="i18n-en">Cyber security models</span></b>
+  </nav>
+
+  <header class="topic-hero" style="--topic-accent:#7b4b94">
+    <div class="topic-hero-copy">
+      <p class="topic-kicker"><span class="topic-num">04</span><span class="i18n-zh">问题域</span><span class="i18n-en">Topic</span></p>
+      <h1 class="topic-title"><span class="i18n-zh">网络安全专用模型</span><span class="i18n-en">Cyber security models</span></h1>
+      <p class="topic-intro"><span class="i18n-zh">网络安全专用模型不做通用问答，只围绕漏洞挖掘、利用验证、补丁生成、威胁情报与攻防推理训练和调优：一拨是厂商通过审核计划限量开放的闭源模型，一拨是可直接下载权重的开源模型。这一域统一收录模型本身，具体的安全产品与 Agent 工具放在「AI 安全工具」。</span><span class="i18n-en">Cybersecurity models are trained or tuned for vulnerability discovery, exploit validation, patching, threat intelligence and attack/defence reasoning rather than general chat. Some are closed models released in limited numbers through vendor vetting programmes; others are open-weight downloads. Both live here; security products and agent tooling belong in AI security tools.</span></p>
+      <p class="topic-meta"><span><span class="i18n-zh">15 个条目</span><span class="i18n-en">15 entries</span></span><span class="crumb-sep" aria-hidden="true">·</span><span><span class="i18n-zh">更新于 2026-12-18</span><span class="i18n-en">Updated 2026-12-18</span></span></p>
+    </div>
+    <div class="topic-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <rect x="86" y="46" width="108" height="108" rx="18" opacity=".55"/>
+            <rect x="104" y="64" width="72" height="72" rx="10" opacity=".35"/>
+            <path d="M118 100l18 18 32-36" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M86 76H58M86 100H50M86 124H58M194 76h28M194 100h36M194 124h28" opacity=".55" stroke-linecap="round"/>
+            <path d="M110 46V26M140 46V18M170 46V26M110 154v20M140 154v28M170 154v20" opacity=".55" stroke-linecap="round"/>
+            <circle cx="50" cy="100" r="5" opacity=".7" fill="currentColor" stroke="none"/>
+            <circle cx="230" cy="100" r="5" opacity=".7" fill="currentColor" stroke="none"/>
+          </g>
+          <g fill="currentColor" opacity=".6">
+            <circle cx="40" cy="44" r="3"/>
+            <circle cx="242" cy="46" r="3"/>
+            <circle cx="46" cy="160" r="2.5"/>
+            <circle cx="236" cy="162" r="2.5"/>
+          </g>
+        </svg>
+    </div>
+  </header>
+
+  <div class="topic-body" data-lang-group="zh">
+<section class="block" data-sec="cyber-models" style="--cat:#7b4b94"><div class="grid"><article class="card" data-search="SecGPT      面向网络安全的开源大模型系列，覆盖漏洞分析、日志与流量研判、异常检测与攻防推理。 An open cybersecurity-tuned LLM family for vulnerability analysis, log and traffic investigation, anomaly detection and attack/defence reasoning.   网络安全模型 Cyber security model 开源 Open source 模型安全 Model security 威胁分析 Threat analysis" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/Clouditera/SecGPT" target="_blank" rel="noopener noreferrer">SecGPT<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">面向网络安全的开源大模型系列，覆盖漏洞分析、日志与流量研判、异常检测与攻防推理。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">开源</span><span class="tag">模型安全</span><span class="tag">威胁分析</span><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 3.1k</span></span></div></article><article class="card" data-search="Gemini Titanium      Google DeepMind 的网络安全前沿模型，面向漏洞发现、利用验证、补丁生成、恶意软件逆向与 AI 红队；经 Fairwind Beacon 最高审核层级向关键基础设施、政府与授权安全团队限量开放。 Google DeepMind&#39;s frontier cybersecurity model for vulnerability discovery, exploit validation, patching, malware reverse engineering and AI red teaming, gated behind the Fairwind Beacon tier for critical infrastructure, governments and vetted security teams.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 逆向工程 Reverse engineering 网络攻防 Cyber offense &amp; defence 模型安全 Model security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Gemini Titanium<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Google DeepMind 的网络安全前沿模型，面向漏洞发现、利用验证、补丁生成、恶意软件逆向与 AI 红队；经 Fairwind Beacon 最高审核层级向关键基础设施、政府与授权安全团队限量开放。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">漏洞挖掘</span><span class="tag">逆向工程</span><span class="tag">网络攻防</span><span class="tag">模型安全</span></div></article><article class="card" data-search="Gemini 3.8 Flash Cyber      基于 Gemini 3.8 Flash 的网络安全模型，主打漏洞检测与自动打补丁，通过 Fairwind Program 向可信防御者开放。 A cybersecurity variant of Gemini 3.8 Flash focused on vulnerability detection and automated patching, available to trusted defenders through the Fairwind Program.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 代码安全 Code security 漏洞 Vulnerabilities" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/" target="_blank" rel="noopener noreferrer">Gemini 3.8 Flash Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">基于 Gemini 3.8 Flash 的网络安全模型，主打漏洞检测与自动打补丁，通过 Fairwind Program 向可信防御者开放。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">漏洞挖掘</span><span class="tag">代码安全</span><span class="tag">漏洞</span></div></article><article class="card" data-search="Gemini 3.5 Flash Cyber      基于 Gemini 3.5 Flash 的安全模型，通过 CodeMender 以限量试点方式提供给政府与可信安全伙伴，用于漏洞发现与修复。 A security-tuned Gemini 3.5 Flash released in a limited pilot through CodeMender for governments and trusted security partners, aimed at vulnerability discovery and remediation.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 代码安全 Code security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://deepmind.google/blog/introducing-gemini-3-5-cyber-flash/" target="_blank" rel="noopener noreferrer">Gemini 3.5 Flash Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">基于 Gemini 3.5 Flash 的安全模型，通过 CodeMender 以限量试点方式提供给政府与可信安全伙伴，用于漏洞发现与修复。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">漏洞挖掘</span><span class="tag">代码安全</span></div></article><article class="card" data-search="Sec-Gemini v1      Google 结合 Gemini 与全球威胁情报、OSV 漏洞库和 Mandiant 数据打造的实验性网络安全模型，面向安全机构与研究者开放申请。 Google&#39;s experimental cybersecurity model combining Gemini with global threat intelligence, the OSV vulnerability database and Mandiant data, open by application to security organisations and researchers.   网络安全模型 Cyber security model 威胁情报 Threat intelligence 威胁分析 Threat analysis 漏洞 Vulnerabilities" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://security.googleblog.com/2025/04/google-launches-sec-gemini-v1-new.html" target="_blank" rel="noopener noreferrer">Sec-Gemini v1<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Google 结合 Gemini 与全球威胁情报、OSV 漏洞库和 Mandiant 数据打造的实验性网络安全模型，面向安全机构与研究者开放申请。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">威胁情报</span><span class="tag">威胁分析</span><span class="tag">漏洞</span></div></article><article class="card" data-search="GPT-6 Cyber      OpenAI 面向攻防场景打造的网络安全专用模型，在漏洞利用、Web 漏洞发现与远程利用上大幅领先前代，初期仅通过 API 与 Codex 向获批的 Daybreak Red 客户开放。 OpenAI&#39;s cybersecurity-specialised model with sharp gains in exploit validation, web vulnerability discovery and remote exploitation, initially limited through API and Codex to approved Daybreak Red customers.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 网络攻防 Cyber offense &amp; defence 模型安全 Model security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://openai.com/index/introducing-gpt-6-cyber/" target="_blank" rel="noopener noreferrer">GPT-6 Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">OpenAI 面向攻防场景打造的网络安全专用模型，在漏洞利用、Web 漏洞发现与远程利用上大幅领先前代，初期仅通过 API 与 Codex 向获批的 Daybreak Red 客户开放。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">漏洞挖掘</span><span class="tag">网络攻防</span><span class="tag">模型安全</span></div></article><article class="card" data-search="GPT-5.6 Cyber      基于 GPT-5.6 Sol 的网络安全模型，通过 Daybreak Red 计划向获批防御者提供，主打高级网络安全任务补全与真实漏洞利用能力。 A GPT-5.6 Sol-based cybersecurity model offered to vetted defenders under the Daybreak Red programme, focused on advanced cybersecurity task completion and real-world exploit work.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 漏洞 Vulnerabilities 网络攻防 Cyber offense &amp; defence" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/" target="_blank" rel="noopener noreferrer">GPT-5.6 Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">基于 GPT-5.6 Sol 的网络安全模型，通过 Daybreak Red 计划向获批防御者提供，主打高级网络安全任务补全与真实漏洞利用能力。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">漏洞挖掘</span><span class="tag">漏洞</span><span class="tag">网络攻防</span></div></article><article class="card" data-search="GPT-5.5-Cyber      OpenAI 通过 Daybreak 计划限量发布给可信防御者的网络安全模型，在 CyberGym、ExploitGym 和 SEC-bench Pro 等安全基准上明显领先通用模型。 OpenAI&#39;s cybersecurity model released in limited numbers to trusted defenders through the Daybreak programme, beating general models on CyberGym, ExploitGym and SEC-bench Pro.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 漏洞 Vulnerabilities 代码安全 Code security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://openai.com/index/daybreak-securing-the-world/" target="_blank" rel="noopener noreferrer">GPT-5.5-Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">OpenAI 通过 Daybreak 计划限量发布给可信防御者的网络安全模型，在 CyberGym、ExploitGym 和 SEC-bench Pro 等安全基准上明显领先通用模型。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">漏洞挖掘</span><span class="tag">漏洞</span><span class="tag">代码安全</span></div></article><article class="card" data-search="GPT-5.4-Cyber      基于 GPT-5.4 微调的网络安全许可版本，放宽合法安全工作的拒答边界并支持二进制逆向，只通过 Trusted Access 最高层级向少量机构与研究者开放。 A cyber-permissive fine-tune of GPT-5.4 with loosened refusals for legitimate security work and binary reverse engineering, limited through the highest Trusted Access tier to a small set of organisations and researchers.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 逆向工程 Reverse engineering 网络攻防 Cyber offense &amp; defence" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://openai.com/index/scaling-trusted-access-for-cyber-defense/" target="_blank" rel="noopener noreferrer">GPT-5.4-Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">基于 GPT-5.4 微调的网络安全许可版本，放宽合法安全工作的拒答边界并支持二进制逆向，只通过 Trusted Access 最高层级向少量机构与研究者开放。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">漏洞挖掘</span><span class="tag">逆向工程</span><span class="tag">网络攻防</span></div></article><article class="card" data-search="Claude Mythos 5.2      Anthropic 面向网络安全与生命科学研究的专用模型类，与 Fable 5.2 同底座但采用不同安全防护，需通过 Cyber Verification Program 等审核后才能访问。 Anthropic&#39;s model class for cybersecurity and life-sciences research, sharing Fable 5.2&#39;s base with different safeguards and gated behind the Cyber Verification Program and similar reviews.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 网络攻防 Cyber offense &amp; defence 生物安全 Biosecurity" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://www.anthropic.com/claude/mythos" target="_blank" rel="noopener noreferrer">Claude Mythos 5.2<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Anthropic 面向网络安全与生命科学研究的专用模型类，与 Fable 5.2 同底座但采用不同安全防护，需通过 Cyber Verification Program 等审核后才能访问。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">漏洞挖掘</span><span class="tag">网络攻防</span><span class="tag">生物安全</span></div></article><article class="card" data-search="MAI Cyber 2 Flash      微软在 Ignite 2026 发布的网络安全模型，主打端到端漏洞挖掘与利用验证，百万 token 上下文，初期只用于 MDASH 等微软安全产品，不单独开放 API。 Microsoft&#39;s cybersecurity model announced at Ignite 2026 with end-to-end vulnerability discovery, exploit validation and a 1M-token context, initially used inside Microsoft security products such as MDASH rather than sold as a standalone API.   网络安全模型 Cyber security model 威胁分析 Threat analysis 漏洞挖掘 Vulnerability discovery 威胁情报 Threat intelligence" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">M</i></span><span class="card-id"><span class="card-name"><a href="https://microsoft.ai/news/microsoft-ignite-2026/" target="_blank" rel="noopener noreferrer">MAI Cyber 2 Flash<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">微软在 Ignite 2026 发布的网络安全模型，主打端到端漏洞挖掘与利用验证，百万 token 上下文，初期只用于 MDASH 等微软安全产品，不单独开放 API。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">威胁分析</span><span class="tag">漏洞挖掘</span><span class="tag">威胁情报</span></div></article><article class="card" data-search="Foundation-Sec-8B      Cisco Foundation AI 基于 Llama 3.1 打造的开源网络安全模型，覆盖威胁情报、威胁推理与安全运营任务，开放权重可自部署。 Cisco Foundation AI&#39;s open-weight cybersecurity model built on Llama 3.1 for threat intelligence, threat reasoning and security operations, released for self-hosting.   网络安全模型 Cyber security model 开源 Open source 威胁情报 Threat intelligence 代码安全 Code security 模型安全 Model security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">F</i></span><span class="card-id"><span class="card-name"><a href="https://blogs.cisco.com/security/foundation-sec-cisco-foundation-ai-first-open-source-security-model" target="_blank" rel="noopener noreferrer">Foundation-Sec-8B<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Cisco Foundation AI 基于 Llama 3.1 打造的开源网络安全模型，覆盖威胁情报、威胁推理与安全运营任务，开放权重可自部署。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">开源</span><span class="tag">威胁情报</span><span class="tag">代码安全</span><span class="tag">模型安全</span></div></article><article class="card" data-search="Foundation-Sec-8B-Reasoning      Foundation-Sec-8B 的推理增强版本，以推理链思路处理威胁情报与安全运营问题，已集成到 Cisco XDR。 The reasoning-tuned variant of Foundation-Sec-8B for threat intelligence and security operations tasks, integrated into Cisco XDR.   网络安全模型 Cyber security model 开源 Open source 威胁情报 Threat intelligence 安全推理 Security reasoning 模型安全 Model security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">F</i></span><span class="card-id"><span class="card-name"><a href="https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning" target="_blank" rel="noopener noreferrer">Foundation-Sec-8B-Reasoning<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Foundation-Sec-8B 的推理增强版本，以推理链思路处理威胁情报与安全运营问题，已集成到 Cisco XDR。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">开源</span><span class="tag">威胁情报</span><span class="tag">安全推理</span><span class="tag">模型安全</span></div></article><article class="card" data-search="WhiteRabbitNeo      面向攻防两用的开源网络安全模型系列，覆盖 7B 到 70B 多个规模，供安全测试、漏洞分析和红队演练自部署使用。 An open-weight cybersecurity model family spanning 7B to 70B sizes for both offensive and defensive work such as security testing, vulnerability analysis and red-team exercises.   网络安全模型 Cyber security model 开源 Open source 网络攻防 Cyber offense &amp; defence 漏洞 Vulnerabilities 逆向工程 Reverse engineering" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">W</i></span><span class="card-id"><span class="card-name"><a href="https://huggingface.co/WhiteRabbitNeo" target="_blank" rel="noopener noreferrer">WhiteRabbitNeo<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">面向攻防两用的开源网络安全模型系列，覆盖 7B 到 70B 多个规模，供安全测试、漏洞分析和红队演练自部署使用。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">开源</span><span class="tag">网络攻防</span><span class="tag">漏洞</span><span class="tag">逆向工程</span></div></article><article class="card" data-search="Trend Cybertron      趋势科技的网络安全模型与数据集系列，基于 Llama 3.1 在安全语料上继续预训练，面向威胁分析、风险评估与安全运营，配套开放模型与数据集。 Trend Micro&#39;s cybersecurity LLM and dataset family, continuing pre-training on security corpora from Llama 3.1 for threat analysis, risk assessment and security operations, with models and datasets released openly.   网络安全模型 Cyber security model 开源 Open source 威胁情报 Threat intelligence 威胁分析 Threat analysis" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">T</i></span><span class="card-id"><span class="card-name"><a href="https://www.trendmicro.com/en_us/research/25/c/cybertron-ai-security.html" target="_blank" rel="noopener noreferrer">Trend Cybertron<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">趋势科技的网络安全模型与数据集系列，基于 Llama 3.1 在安全语料上继续预训练，面向威胁分析、风险评估与安全运营，配套开放模型与数据集。</p></span></div><div class="card-foot"><span class="tag">网络安全模型</span><span class="tag">开源</span><span class="tag">威胁情报</span><span class="tag">威胁分析</span></div></article></div></section>
+  </div>
+  <div class="topic-body" data-lang-group="en">
+<section class="block" data-sec="cyber-models" style="--cat:#7b4b94"><div class="grid"><article class="card" data-search="SecGPT      面向网络安全的开源大模型系列，覆盖漏洞分析、日志与流量研判、异常检测与攻防推理。 An open cybersecurity-tuned LLM family for vulnerability analysis, log and traffic investigation, anomaly detection and attack/defence reasoning.   网络安全模型 Cyber security model 开源 Open source 模型安全 Model security 威胁分析 Threat analysis" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://github.com/Clouditera/SecGPT" target="_blank" rel="noopener noreferrer">SecGPT<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">An open cybersecurity-tuned LLM family for vulnerability analysis, log and traffic investigation, anomaly detection and attack/defence reasoning.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Open source</span><span class="tag">Model security</span><span class="tag">Threat analysis</span><span class="card-meta"><span class="card-star" title="GitHub stars"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="currentColor"></path></svg> 3.1k</span></span></div></article><article class="card" data-search="Gemini Titanium      Google DeepMind 的网络安全前沿模型，面向漏洞发现、利用验证、补丁生成、恶意软件逆向与 AI 红队；经 Fairwind Beacon 最高审核层级向关键基础设施、政府与授权安全团队限量开放。 Google DeepMind&#39;s frontier cybersecurity model for vulnerability discovery, exploit validation, patching, malware reverse engineering and AI red teaming, gated behind the Fairwind Beacon tier for critical infrastructure, governments and vetted security teams.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 逆向工程 Reverse engineering 网络攻防 Cyber offense &amp; defence 模型安全 Model security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Gemini Titanium<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Google DeepMind&#39;s frontier cybersecurity model for vulnerability discovery, exploit validation, patching, malware reverse engineering and AI red teaming, gated behind the Fairwind Beacon tier for critical infrastructure, governments and vetted security teams.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Vulnerability discovery</span><span class="tag">Reverse engineering</span><span class="tag">Cyber offense &amp; defence</span><span class="tag">Model security</span></div></article><article class="card" data-search="Gemini 3.8 Flash Cyber      基于 Gemini 3.8 Flash 的网络安全模型，主打漏洞检测与自动打补丁，通过 Fairwind Program 向可信防御者开放。 A cybersecurity variant of Gemini 3.8 Flash focused on vulnerability detection and automated patching, available to trusted defenders through the Fairwind Program.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 代码安全 Code security 漏洞 Vulnerabilities" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/" target="_blank" rel="noopener noreferrer">Gemini 3.8 Flash Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A cybersecurity variant of Gemini 3.8 Flash focused on vulnerability detection and automated patching, available to trusted defenders through the Fairwind Program.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Vulnerability discovery</span><span class="tag">Code security</span><span class="tag">Vulnerabilities</span></div></article><article class="card" data-search="Gemini 3.5 Flash Cyber      基于 Gemini 3.5 Flash 的安全模型，通过 CodeMender 以限量试点方式提供给政府与可信安全伙伴，用于漏洞发现与修复。 A security-tuned Gemini 3.5 Flash released in a limited pilot through CodeMender for governments and trusted security partners, aimed at vulnerability discovery and remediation.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 代码安全 Code security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://deepmind.google/blog/introducing-gemini-3-5-cyber-flash/" target="_blank" rel="noopener noreferrer">Gemini 3.5 Flash Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A security-tuned Gemini 3.5 Flash released in a limited pilot through CodeMender for governments and trusted security partners, aimed at vulnerability discovery and remediation.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Vulnerability discovery</span><span class="tag">Code security</span></div></article><article class="card" data-search="Sec-Gemini v1      Google 结合 Gemini 与全球威胁情报、OSV 漏洞库和 Mandiant 数据打造的实验性网络安全模型，面向安全机构与研究者开放申请。 Google&#39;s experimental cybersecurity model combining Gemini with global threat intelligence, the OSV vulnerability database and Mandiant data, open by application to security organisations and researchers.   网络安全模型 Cyber security model 威胁情报 Threat intelligence 威胁分析 Threat analysis 漏洞 Vulnerabilities" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">S</i></span><span class="card-id"><span class="card-name"><a href="https://security.googleblog.com/2025/04/google-launches-sec-gemini-v1-new.html" target="_blank" rel="noopener noreferrer">Sec-Gemini v1<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Google&#39;s experimental cybersecurity model combining Gemini with global threat intelligence, the OSV vulnerability database and Mandiant data, open by application to security organisations and researchers.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Threat intelligence</span><span class="tag">Threat analysis</span><span class="tag">Vulnerabilities</span></div></article><article class="card" data-search="GPT-6 Cyber      OpenAI 面向攻防场景打造的网络安全专用模型，在漏洞利用、Web 漏洞发现与远程利用上大幅领先前代，初期仅通过 API 与 Codex 向获批的 Daybreak Red 客户开放。 OpenAI&#39;s cybersecurity-specialised model with sharp gains in exploit validation, web vulnerability discovery and remote exploitation, initially limited through API and Codex to approved Daybreak Red customers.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 网络攻防 Cyber offense &amp; defence 模型安全 Model security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://openai.com/index/introducing-gpt-6-cyber/" target="_blank" rel="noopener noreferrer">GPT-6 Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">OpenAI&#39;s cybersecurity-specialised model with sharp gains in exploit validation, web vulnerability discovery and remote exploitation, initially limited through API and Codex to approved Daybreak Red customers.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Vulnerability discovery</span><span class="tag">Cyber offense &amp; defence</span><span class="tag">Model security</span></div></article><article class="card" data-search="GPT-5.6 Cyber      基于 GPT-5.6 Sol 的网络安全模型，通过 Daybreak Red 计划向获批防御者提供，主打高级网络安全任务补全与真实漏洞利用能力。 A GPT-5.6 Sol-based cybersecurity model offered to vetted defenders under the Daybreak Red programme, focused on advanced cybersecurity task completion and real-world exploit work.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 漏洞 Vulnerabilities 网络攻防 Cyber offense &amp; defence" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/" target="_blank" rel="noopener noreferrer">GPT-5.6 Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A GPT-5.6 Sol-based cybersecurity model offered to vetted defenders under the Daybreak Red programme, focused on advanced cybersecurity task completion and real-world exploit work.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Vulnerability discovery</span><span class="tag">Vulnerabilities</span><span class="tag">Cyber offense &amp; defence</span></div></article><article class="card" data-search="GPT-5.5-Cyber      OpenAI 通过 Daybreak 计划限量发布给可信防御者的网络安全模型，在 CyberGym、ExploitGym 和 SEC-bench Pro 等安全基准上明显领先通用模型。 OpenAI&#39;s cybersecurity model released in limited numbers to trusted defenders through the Daybreak programme, beating general models on CyberGym, ExploitGym and SEC-bench Pro.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 漏洞 Vulnerabilities 代码安全 Code security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://openai.com/index/daybreak-securing-the-world/" target="_blank" rel="noopener noreferrer">GPT-5.5-Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">OpenAI&#39;s cybersecurity model released in limited numbers to trusted defenders through the Daybreak programme, beating general models on CyberGym, ExploitGym and SEC-bench Pro.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Vulnerability discovery</span><span class="tag">Vulnerabilities</span><span class="tag">Code security</span></div></article><article class="card" data-search="GPT-5.4-Cyber      基于 GPT-5.4 微调的网络安全许可版本，放宽合法安全工作的拒答边界并支持二进制逆向，只通过 Trusted Access 最高层级向少量机构与研究者开放。 A cyber-permissive fine-tune of GPT-5.4 with loosened refusals for legitimate security work and binary reverse engineering, limited through the highest Trusted Access tier to a small set of organisations and researchers.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 逆向工程 Reverse engineering 网络攻防 Cyber offense &amp; defence" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">G</i></span><span class="card-id"><span class="card-name"><a href="https://openai.com/index/scaling-trusted-access-for-cyber-defense/" target="_blank" rel="noopener noreferrer">GPT-5.4-Cyber<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">A cyber-permissive fine-tune of GPT-5.4 with loosened refusals for legitimate security work and binary reverse engineering, limited through the highest Trusted Access tier to a small set of organisations and researchers.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Vulnerability discovery</span><span class="tag">Reverse engineering</span><span class="tag">Cyber offense &amp; defence</span></div></article><article class="card" data-search="Claude Mythos 5.2      Anthropic 面向网络安全与生命科学研究的专用模型类，与 Fable 5.2 同底座但采用不同安全防护，需通过 Cyber Verification Program 等审核后才能访问。 Anthropic&#39;s model class for cybersecurity and life-sciences research, sharing Fable 5.2&#39;s base with different safeguards and gated behind the Cyber Verification Program and similar reviews.   网络安全模型 Cyber security model 漏洞挖掘 Vulnerability discovery 网络攻防 Cyber offense &amp; defence 生物安全 Biosecurity" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">C</i></span><span class="card-id"><span class="card-name"><a href="https://www.anthropic.com/claude/mythos" target="_blank" rel="noopener noreferrer">Claude Mythos 5.2<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Anthropic&#39;s model class for cybersecurity and life-sciences research, sharing Fable 5.2&#39;s base with different safeguards and gated behind the Cyber Verification Program and similar reviews.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Vulnerability discovery</span><span class="tag">Cyber offense &amp; defence</span><span class="tag">Biosecurity</span></div></article><article class="card" data-search="MAI Cyber 2 Flash      微软在 Ignite 2026 发布的网络安全模型，主打端到端漏洞挖掘与利用验证，百万 token 上下文，初期只用于 MDASH 等微软安全产品，不单独开放 API。 Microsoft&#39;s cybersecurity model announced at Ignite 2026 with end-to-end vulnerability discovery, exploit validation and a 1M-token context, initially used inside Microsoft security products such as MDASH rather than sold as a standalone API.   网络安全模型 Cyber security model 威胁分析 Threat analysis 漏洞挖掘 Vulnerability discovery 威胁情报 Threat intelligence" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">M</i></span><span class="card-id"><span class="card-name"><a href="https://microsoft.ai/news/microsoft-ignite-2026/" target="_blank" rel="noopener noreferrer">MAI Cyber 2 Flash<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Microsoft&#39;s cybersecurity model announced at Ignite 2026 with end-to-end vulnerability discovery, exploit validation and a 1M-token context, initially used inside Microsoft security products such as MDASH rather than sold as a standalone API.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Threat analysis</span><span class="tag">Vulnerability discovery</span><span class="tag">Threat intelligence</span></div></article><article class="card" data-search="Foundation-Sec-8B      Cisco Foundation AI 基于 Llama 3.1 打造的开源网络安全模型，覆盖威胁情报、威胁推理与安全运营任务，开放权重可自部署。 Cisco Foundation AI&#39;s open-weight cybersecurity model built on Llama 3.1 for threat intelligence, threat reasoning and security operations, released for self-hosting.   网络安全模型 Cyber security model 开源 Open source 威胁情报 Threat intelligence 代码安全 Code security 模型安全 Model security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">F</i></span><span class="card-id"><span class="card-name"><a href="https://blogs.cisco.com/security/foundation-sec-cisco-foundation-ai-first-open-source-security-model" target="_blank" rel="noopener noreferrer">Foundation-Sec-8B<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Cisco Foundation AI&#39;s open-weight cybersecurity model built on Llama 3.1 for threat intelligence, threat reasoning and security operations, released for self-hosting.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Open source</span><span class="tag">Threat intelligence</span><span class="tag">Code security</span><span class="tag">Model security</span></div></article><article class="card" data-search="Foundation-Sec-8B-Reasoning      Foundation-Sec-8B 的推理增强版本，以推理链思路处理威胁情报与安全运营问题，已集成到 Cisco XDR。 The reasoning-tuned variant of Foundation-Sec-8B for threat intelligence and security operations tasks, integrated into Cisco XDR.   网络安全模型 Cyber security model 开源 Open source 威胁情报 Threat intelligence 安全推理 Security reasoning 模型安全 Model security" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">F</i></span><span class="card-id"><span class="card-name"><a href="https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning" target="_blank" rel="noopener noreferrer">Foundation-Sec-8B-Reasoning<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">The reasoning-tuned variant of Foundation-Sec-8B for threat intelligence and security operations tasks, integrated into Cisco XDR.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Open source</span><span class="tag">Threat intelligence</span><span class="tag">Security reasoning</span><span class="tag">Model security</span></div></article><article class="card" data-search="WhiteRabbitNeo      面向攻防两用的开源网络安全模型系列，覆盖 7B 到 70B 多个规模，供安全测试、漏洞分析和红队演练自部署使用。 An open-weight cybersecurity model family spanning 7B to 70B sizes for both offensive and defensive work such as security testing, vulnerability analysis and red-team exercises.   网络安全模型 Cyber security model 开源 Open source 网络攻防 Cyber offense &amp; defence 漏洞 Vulnerabilities 逆向工程 Reverse engineering" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">W</i></span><span class="card-id"><span class="card-name"><a href="https://huggingface.co/WhiteRabbitNeo" target="_blank" rel="noopener noreferrer">WhiteRabbitNeo<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">An open-weight cybersecurity model family spanning 7B to 70B sizes for both offensive and defensive work such as security testing, vulnerability analysis and red-team exercises.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Open source</span><span class="tag">Cyber offense &amp; defence</span><span class="tag">Vulnerabilities</span><span class="tag">Reverse engineering</span></div></article><article class="card" data-search="Trend Cybertron      趋势科技的网络安全模型与数据集系列，基于 Llama 3.1 在安全语料上继续预训练，面向威胁分析、风险评估与安全运营，配套开放模型与数据集。 Trend Micro&#39;s cybersecurity LLM and dataset family, continuing pre-training on security corpora from Llama 3.1 for threat analysis, risk assessment and security operations, with models and datasets released openly.   网络安全模型 Cyber security model 开源 Open source 威胁情报 Threat intelligence 威胁分析 Threat analysis" style="--cat:#7b4b94"><div class="card-top"><span class="logo-mount card-mark no-logo" data-try="[]"><img alt="" loading="lazy" decoding="async"><i class="mark-fb">T</i></span><span class="card-id"><span class="card-name"><a href="https://www.trendmicro.com/en_us/research/25/c/cybertron-ai-security.html" target="_blank" rel="noopener noreferrer">Trend Cybertron<svg class="card-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></span><p class="card-desc">Trend Micro&#39;s cybersecurity LLM and dataset family, continuing pre-training on security corpora from Llama 3.1 for threat analysis, risk assessment and security operations, with models and datasets released openly.</p></span></div><div class="card-foot"><span class="tag">Cyber security model</span><span class="tag">Open source</span><span class="tag">Threat intelligence</span><span class="tag">Threat analysis</span></div></article></div></section>
+  </div>
+
+  <nav class="topic-related" aria-label="Related topics / 相关主题">
+    <h2 class="topic-related-title"><span class="i18n-zh">相关主题</span><span class="i18n-en">Related topics</span></h2>
+    <div class="topic-related-links">
+      <a href="redteam-products.html"><span class="i18n-zh">AI 安全工具</span><span class="i18n-en">AI security tools</span><span class="cnt">186</span></a>
+      <a href="security-for-ai/"><span class="i18n-zh">AI 安全白皮书</span><span class="i18n-en">AI security whitepaper</span><span class="cnt"><span class="i18n-zh">7 章</span><span class="i18n-en">7 chapters</span></span></a>
+      <a href="standards.html"><span class="i18n-zh">行业标准与规范</span><span class="i18n-en">Industry standards &amp; specifications</span><span class="cnt">73</span></a>
+    </div>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brandcol">
+      <a class="footer-brand" href="../">
+        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd6a4"></stop>
+              <stop offset="1" stop-color="#b8893f"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>
+          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+        </svg>
+        <span class="footer-word">AI 安全百科</span>
+      </a>
+      <p class="footer-tagline"><span class="i18n-zh">行业标准与规范、LLM评测数据集、网络安全专用模型、学者、期刊、会议与 AI 安全工具。</span><span class="i18n-en">Industry standards and specifications, LLM evaluation datasets, cyber security models, scholars, journals, conferences and AI security tools.</span></p>
+    </div>
+    <nav class="footer-col footer-mod" aria-label="Sitemap / 站点地图">
+      <div class="foot-card">
+        <div class="foot-head">
+          <span class="foot-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.8v3.4M3 6.2h10M3 6.2v2.4M8 5.2v3.4M13 6.2v2.4M1.5 9.2h3v3.6h-3zM6.5 9.2h3v3.6h-3zM11.5 9.2h3v3.6h-3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          <span class="foot-title"><span class="i18n-zh">站点地图</span><span class="i18n-en">Sitemap</span></span>
+        </div>
+        <div class="foot-links">
+          <a class="foot-link" href="../#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="../topics/security-for-ai/"><span class="i18n-zh">AI 安全白皮书</span><span class="i18n-en">AI security whitepaper</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="../open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="../open-data.html#download"><span class="i18n-zh">开放数据下载</span><span class="i18n-en">Download data</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="../submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="../about.html"><span class="i18n-zh">关于我们</span><span class="i18n-en">About us</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="../contact.html"><span class="i18n-zh">联系我们</span><span class="i18n-en">Contact us</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+    </nav>
+    <div class="footer-col footer-oss">
+      <div class="oss-card">
+        <div class="oss-head">
+          <span class="oss-mark" aria-hidden="true"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></span>
+          <span class="oss-title"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></span>
+          <span class="oss-badge"><span class="i18n-zh">3 个仓库</span><span class="i18n-en">3 repos</span></span>
+        </div>
+        <div class="oss-list">
+          <a class="oss-item" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer">
+            <span class="oss-name">aisecwiki.github.io<svg class="oss-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="gh-stars oss-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+            <span class="oss-desc"><span class="i18n-zh">本站源码与全部收录数据：纯静态、零构建依赖，可以直接 fork 出一份自己的百科。</span><span class="i18n-en">The site itself and every curated entry: fully static with no build step, ready to fork into your own wiki.</span></span>
+          </a>
+          <a class="oss-item" href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer">
+            <span class="oss-name">AISecDB<svg class="oss-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="gh-stars oss-stars" data-gh-stars="AISecWiki/AISecDB" hidden></span>
+            <span class="oss-desc"><span class="i18n-zh">站点背后的结构化数据集，覆盖标准、评测集、网络安全专用模型、工具、学者、期刊与会议，以 MIT 许可开放复用。</span><span class="i18n-en">The structured dataset behind the site — standards, benchmarks, cyber security models, tools, scholars, journals and conferences, open under MIT.</span></span>
+          </a>
+          <a class="oss-item" href="https://github.com/We5ter/Scanners-Box" target="_blank" rel="noopener noreferrer">
+            <span class="oss-name">Scanners-Box<svg class="oss-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="gh-stars oss-stars" data-gh-stars="We5ter/Scanners-Box" hidden></span>
+            <span class="oss-desc"><span class="i18n-zh">本站作者维护的另一份开源安全工具矩阵，收录渗透、审计与 AI 智能体可调用的安全工具。</span><span class="i18n-en">Another arsenal by this site’s author: a curated matrix of security tooling for testers, enterprises and AI agents.</span></span>
+          </a>
+        </div>
+        <p class="oss-foot"><span class="i18n-zh">数据与页面全部公开，欢迎提 Issue 与 PR。</span><span class="i18n-en">Data and pages are public — issues and pull requests welcome.</span> <a href="../open-data.html"><span class="i18n-zh">查看开放数据 →</span><span class="i18n-en">Open data →</span></a></p>
+      </div>
+    </div>
+    <div class="footer-col footer-mod">
+      <div class="foot-card">
+        <div class="foot-head">
+          <span class="foot-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.1-2.1a2.6 2.6 0 1 0-3.7-3.7l-1 1M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.6 8.7a2.6 2.6 0 1 0 3.7 3.7l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="foot-title"><span class="i18n-zh">友情链接</span><span class="i18n-en">Friends</span></span>
+        </div>
+        <div class="foot-links">
+          <a class="foot-link" href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer"><span>西风微雨 · Wester's blog</span><svg class="foot-arrow foot-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span class="i18n-zh">更新于 2026-12-18</span><span class="i18n-en">Updated 2026-12-18</span></p>
+      <a class="to-top" href="../">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="i18n-zh">回到顶部</span><span class="i18n-en">Back to top</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="detail-modal" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" aria-describedby="detail-modal-intro">
+    <button class="modal-close" id="detail-modal-close" type="button" aria-label="关闭 / Close">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+    </button>
+    <p class="modal-kicker" id="detail-modal-kicker"></p>
+    <h2 class="modal-title" id="detail-modal-title"></h2>
+    <p class="modal-vendor" id="detail-modal-sub"></p>
+    <div class="modal-tags" id="detail-modal-tags"></div>
+    <p class="modal-intro" id="detail-modal-intro"></p>
+    <dl class="modal-fields" id="detail-modal-fields">
+      <div class="modal-field" id="detail-modal-affiliation-row" hidden>
+        <dt><span class="i18n-zh">单位</span><span class="i18n-en">Affiliation</span></dt>
+        <dd id="detail-modal-affiliation"></dd>
+      </div>
+      <div class="modal-field" id="detail-modal-role-row" hidden>
+        <dt><span class="i18n-zh">职位</span><span class="i18n-en">Role</span></dt>
+        <dd id="detail-modal-role"></dd>
+      </div>
+      <div class="modal-field" id="detail-modal-research-row" hidden>
+        <dt><span class="i18n-zh">研究方向</span><span class="i18n-en">Research areas</span></dt>
+        <dd id="detail-modal-research"></dd>
+      </div>
+      <div class="modal-field" id="detail-modal-highlights-row" hidden>
+        <dt><span class="i18n-zh">代表性信息</span><span class="i18n-en">Highlights</span></dt>
+        <dd id="detail-modal-highlights"></dd>
+      </div>
+      <div class="modal-field" id="detail-modal-region-row" hidden>
+        <dt><span class="i18n-zh">地区</span><span class="i18n-en">Region</span></dt>
+        <dd id="detail-modal-region"></dd>
+      </div>
+    </dl>
+    <a class="modal-link" id="detail-modal-link" href="#" target="_blank" rel="noopener noreferrer">
+      <span id="detail-modal-link-label"></span>
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </a>
+  </div>
+</div>
+<script src="../assets/page.js?v=20261218a"></script>
+</body>
+</html>
