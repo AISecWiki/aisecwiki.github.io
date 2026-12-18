@@ -2151,7 +2151,9 @@ html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { d
   .nav-link { display: none; }
   .topic-page .nav-link,
   .submit-page .nav-link,
-  .open-data-page .nav-link { display: inline-flex; }
+  .open-data-page .nav-link,
+  .about-page .nav-link,
+  .contact-page .nav-link { display: inline-flex; }
   .nav-more { display: inline-flex; }
 }
 
@@ -2223,7 +2225,9 @@ html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { d
   /* 主题页是独立文档，返回入口不能被窄屏一起藏掉 */
   .topic-page .nav-link,
   .submit-page .nav-link,
-  .open-data-page .nav-link { display: inline-flex; }
+  .open-data-page .nav-link,
+  .about-page .nav-link,
+  .contact-page .nav-link { display: inline-flex; }
   .submit-form { padding: 1.1rem 1rem 1.2rem; }
   .hero { padding: 2rem 1.1rem 2.1rem; gap: 1.5rem; }
   .hero-kicker { font-size: .6rem; letter-spacing: .16em; }
@@ -2271,8 +2275,12 @@ html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { d
   .brand-mark { width: 30px; height: 30px; }
   .topnav { gap: .15rem; }
   .topic-page .nav-link,
+  .about-page .nav-link,
+  .contact-page .nav-link,
   .open-data-page .nav-link { padding: .3rem .4rem; min-height: 30px; }
   .topic-page .nav-link span,
+  .about-page .nav-link span,
+  .contact-page .nav-link span,
   .open-data-page .nav-link span {
     position: absolute;
     width: 1px;
@@ -2292,7 +2300,11 @@ html[data-home-sec="conferences"] #list .block:not([data-sec="conferences"]) { d
   .submit-page .topnav .nav-link,
   .submit-page .topnav a.icon-btn,
   .open-data-page .topnav .nav-link,
-  .open-data-page .topnav a.icon-btn { display: none; }
+  .open-data-page .topnav a.icon-btn,
+  .about-page .topnav .nav-link,
+  .about-page .topnav a.icon-btn,
+  .contact-page .topnav .nav-link,
+  .contact-page .topnav a.icon-btn { display: none; }
 }
 
 /* ── 提交收录表单（submit.html） ────────────────────────────
@@ -2512,6 +2524,16 @@ textarea.form-input { resize: vertical; min-height: 84px; }
 
 .open-code { margin: .8rem 0 0; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); overflow-x: auto; font-family: var(--font-mono); font-size: .78rem; line-height: 1.7; color: var(--text); }
 .open-code code { font-size: inherit; white-space: pre; }
+
+/* ── 关于我们 / 联系我们（about.html / contact.html） ─────── */
+.about-page, .about-page .topic-hero { --topic-accent: var(--accent); }
+.contact-page, .contact-page .topic-hero { --topic-accent: var(--teal); }
+.doc-copy { max-width: 72ch; margin-top: .2rem; }
+.doc-copy p { margin: 0; font-size: .875rem; line-height: 1.75; color: var(--text-muted); }
+.doc-copy p + p { margin-top: .65rem; }
+.doc-copy strong { font-weight: 600; color: var(--text); }
+.doc-copy a { text-decoration: underline; text-underline-offset: 2px; }
+.doc-copy code { padding: .05rem .3rem; border: 1px solid var(--border); border-radius: 5px; background: var(--bg-soft); }
 
 @media (max-width: 640px) {
   .open-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

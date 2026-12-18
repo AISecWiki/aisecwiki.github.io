@@ -99,8 +99,12 @@ function footerSitemapHtml(P) {
     '        </div>\n' +
     '        <div class="foot-links">\n' +
     '          <a class="foot-link" href="' + P + '#topics"><span class="i18n-zh">目录</span><span class="i18n-en">Directory</span>' + FOOT_ARROW + '</a>\n' +
+    '          <a class="foot-link" href="' + P + 'topics/security-for-ai/"><span class="i18n-zh">AI 安全白皮书</span><span class="i18n-en">AI security whitepaper</span>' + FOOT_ARROW + '</a>\n' +
     '          <a class="foot-link" href="' + P + 'open-data.html"><span class="i18n-zh">开放数据</span><span class="i18n-en">Open data</span>' + FOOT_ARROW + '</a>\n' +
+    '          <a class="foot-link" href="' + P + 'open-data.html#download"><span class="i18n-zh">开放数据下载</span><span class="i18n-en">Download data</span>' + FOOT_ARROW + '</a>\n' +
     '          <a class="foot-link" href="' + P + 'submit.html"><span class="i18n-zh">提交收录</span><span class="i18n-en">Submit an entry</span>' + FOOT_ARROW + '</a>\n' +
+    '          <a class="foot-link" href="' + P + 'about.html"><span class="i18n-zh">关于我们</span><span class="i18n-en">About us</span>' + FOOT_ARROW + '</a>\n' +
+    '          <a class="foot-link" href="' + P + 'contact.html"><span class="i18n-zh">联系我们</span><span class="i18n-en">Contact us</span>' + FOOT_ARROW + '</a>\n' +
     '        </div>\n' +
     '      </div>\n' +
     '    </nav>\n';
@@ -876,7 +880,7 @@ function buildTopicPage(D, TJ, info, idx, RZ, RE) {
 '<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="../assets/style.css?v=20261217o">\n' +
+'<link rel="stylesheet" href="../assets/style.css?v=20261217p">\n' +
 '<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 ../assets/page.js。 -->\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>\n' +
@@ -983,7 +987,7 @@ tocHtml + bookHtml +
 '  </div>\n' +
 '</footer>\n\n' +
 modalHtml() + '\n' +
-'<script src="../assets/page.js?v=20261217o"></script>\n' +
+'<script src="../assets/page.js?v=20261217p"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }
@@ -1017,7 +1021,7 @@ function bookShell(o) {
 '<link rel="icon" type="image/svg+xml" href="' + P + 'assets/favicon.svg">\n' +
 '<link rel="icon" type="image/png" sizes="32x32" href="' + P + 'assets/logo-32.png">\n' +
 '<link rel="apple-touch-icon" href="' + P + 'assets/apple-touch-icon.png">\n' +
-'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217o">\n' +
+'<link rel="stylesheet" href="' + P + 'assets/style.css?v=20261217p">\n' +
 '<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>\n' +
 '<script type="application/ld+json">\n' + JSON.stringify(o.ld, null, 2) + '\n</script>\n' +
 '</head>\n' +
@@ -1096,7 +1100,7 @@ function bookShell(o) {
 '    </div>\n' +
 '  </div>\n' +
 '</footer>\n\n' +
-'<script src="' + P + 'assets/page.js?v=20261217o"></script>\n' +
+'<script src="' + P + 'assets/page.js?v=20261217p"></script>\n' +
 '</body>\n' +
 '</html>\n';
 }

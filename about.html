@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于我们｜AI 安全百科</title>
+<meta name="description" content="关于 AI 安全百科（AI Security Wiki / AISecWiki）：开放、双语的 AI 安全知识索引，数据来自以 MIT 许可开放的 AISecDB，由社区共同维护。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="关于我们｜AI 安全百科">
+<meta property="og:description" content="AI 安全百科（AISecWiki）是开放、双语的 AI 安全知识索引；AISecDB 数据以 MIT 许可开放，由社区共同维护。">
+<meta property="og:url" content="https://aisecwiki.github.io/about.html">
+<meta property="og:site_name" content="AI 安全百科">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aisecwiki.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="关于我们｜AI 安全百科">
+<meta name="twitter:description" content="AI 安全百科（AISecWiki）是开放、双语的 AI 安全知识索引；AISecDB 数据以 MIT 许可开放，由社区共同维护。">
+<meta name="twitter:image" content="https://aisecwiki.github.io/assets/og.png">
+<meta name="theme-color" content="#f3f6fb">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://aisecwiki.github.io/about.html">
+<link rel="stylesheet" href="assets/style.css?v=20261217p">
+<!-- 主题/语言在首帧前落位，避免暗色用户看到白闪。切换逻辑在 assets/page.js。 -->
+<script>try{var r=document.documentElement,s=localStorage,t=s.getItem("aisecpedia-theme");if(t)r.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");var l=s.getItem("aisecpedia-lang");if(l==="en")r.setAttribute("data-lang","en"),r.lang="en"}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "name": "关于我们",
+      "alternateName": "About us",
+      "description": "AI 安全百科（AI Security Wiki / AISecWiki）是开放、双语的 AI 安全知识索引；AISecDB 数据以 MIT 许可开放，由社区共同维护。",
+      "url": "https://aisecwiki.github.io/about.html",
+      "inLanguage": ["zh-CN", "en"],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AI 安全百科",
+        "url": "https://aisecwiki.github.io/"
+      },
+      "about": {
+        "@type": "Organization",
+        "name": "AI 安全百科",
+        "alternateName": ["AISecWiki", "AI Security Wiki"],
+        "url": "https://aisecwiki.github.io/",
+        "sameAs": ["https://github.com/AISecWiki"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 安全百科",
+          "item": "https://aisecwiki.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "关于我们",
+          "item": "https://aisecwiki.github.io/about.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<!-- 静态文档（data-zh/data-en 由 page.js 换文本），所以不带 topic-page 类；
+     data-title-en 让 page.js 在英文模式下换掉本文档的标题。 -->
+<body class="about-page" data-title-en="About us｜AI Security Wiki">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd6a4"></stop>
+            <stop offset="1" stop-color="#b8893f"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"></rect>
+        <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+        <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-word">AI 安全百科</span>
+        <span class="brand-tag">AI Security Wiki</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="./">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-zh="首页" data-en="Home">首页</span>
+      </a>
+      <a class="nav-submit" href="submit.html">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span data-zh="提交收录" data-en="Submit">提交收录</span>
+      </a>
+      <a class="gh-btn" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer" title="GitHub · aisecwiki.github.io">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span class="gh-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+      </a>
+      <a class="icon-btn" href="./#search" title="搜索 / Search" aria-label="搜索 / Search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </a>
+      <button class="icon-btn" id="lang-toggle" type="button" title="Switch language / 切换语言">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode / 切换暗色模式" aria-label="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="topic-crumb" aria-label="Breadcrumb">
+    <a href="./">AI 安全百科</a><span class="crumb-sep" aria-hidden="true">/</span><b><span data-zh="关于我们" data-en="About us">关于我们</span></b>
+  </nav>
+
+  <header class="topic-hero">
+    <div class="topic-hero-copy">
+      <p class="topic-kicker">ABOUT · AI SECURITY WIKI</p>
+      <h1 class="topic-title"><span data-zh="关于我们" data-en="About us">关于我们</span></h1>
+      <p class="open-slogan"><span data-zh="面向全行业的 AI 安全知识索引" data-en="A curated, open index for AI security">面向全行业的 AI 安全知识索引</span></p>
+      <p class="open-values">
+        <span data-zh="开放数据" data-en="Open data">开放数据</span>
+        <span data-zh="双语收录" data-en="Bilingual">双语收录</span>
+        <span data-zh="来源可溯源" data-en="Verifiable sources">来源可溯源</span>
+      </p>
+      <p class="topic-meta"><span data-zh="AISecWiki · AISecDB · MIT 许可" data-en="AISecWiki · AISecDB · MIT license">AISecWiki · AISecDB · MIT 许可</span></p>
+    </div>
+    <div class="topic-hero-art" aria-hidden="true">
+      <svg viewBox="0 0 280 200" fill="none">
+        <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 62c34-14 72-12 100 6v92c-28-18-66-20-100-6V62z" opacity=".65"/>
+          <path d="M240 62c-34-14-72-12-100 6v92c28-18 66-20 100-6V62z" opacity=".45"/>
+          <path d="M140 68v92" opacity=".4"/>
+          <path d="M62 88c22-6 44-4 62 4M62 110c22-6 44-4 62 4M156 92c18-8 40-10 62-4M156 114c18-8 40-10 62-4" opacity=".35"/>
+          <path d="M206 34l18 18M230 44l-6 6" opacity=".55"/>
+          <circle cx="236" cy="42" r="16" opacity=".55"/>
+          <path d="M229 42l5 5 9-10" opacity=".8"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="48" cy="42" r="3" opacity=".45"/>
+          <circle cx="24" cy="150" r="3" opacity=".4"/>
+          <circle cx="256" cy="150" r="3" opacity=".4"/>
+          <circle cx="190" cy="176" r="2.6" opacity=".35"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <section class="open-section" aria-label="站点简介 / About the site">
+    <h2 class="open-section-title"><span data-zh="站点简介" data-en="About the site">站点简介</span></h2>
+    <div class="doc-copy">
+      <p><span data-zh="AI 安全百科（AI Security Wiki，简称 AISecWiki）是一个开放、双语的 AI 安全知识索引，收录行业标准与规范、LLM评测数据集（评测基准、评测数据、攻击实现）、AI 安全学者、期刊、会议与 AI 安全工具。" data-en="AI Security Wiki (AISecWiki) is an open, bilingual knowledge index for AI security. It collects industry standards and specifications, LLM evaluation datasets (benchmarks, evaluation data, attack implementations), AI security scholars, journals, conferences and AI security tools.">AI 安全百科（AI Security Wiki，简称 AISecWiki）是一个开放、双语的 AI 安全知识索引，收录行业标准与规范、LLM评测数据集（评测基准、评测数据、攻击实现）、AI 安全学者、期刊、会议与 AI 安全工具。</span></p>
+      <p><span data-zh="每条记录都指向可核实的来源，并按统一字段整理为结构化数据，方便检索、引用与二次复用；站内内容以中文与英文双语呈现，可通过顶部的语言按钮随时切换。" data-en="Every entry points to a verifiable source and is organized as structured data with consistent fields, making it easy to search, cite and reuse. Content is presented in both Chinese and English and can be switched at any time with the language button in the header.">每条记录都指向可核实的来源，并按统一字段整理为结构化数据，方便检索、引用与二次复用；站内内容以中文与英文双语呈现，可通过顶部的语言按钮随时切换。</span></p>
+      <p><span data-zh="站点当前收录的板块与条目数量会随数据更新而变化，最新统计可在首页目录与开放数据页查看。" data-en="Section and entry counts change as the data is updated; the latest numbers are available in the homepage directory and on the open data page.">站点当前收录的板块与条目数量会随数据更新而变化，最新统计可在首页目录与开放数据页查看。</span></p>
+    </div>
+  </section>
+
+  <section class="open-section" aria-label="AISecDB 与开放许可 / AISecDB and open license">
+    <h2 class="open-section-title"><span data-zh="AISecDB 与开放许可" data-en="AISecDB and open license">AISecDB 与开放许可</span></h2>
+    <div class="doc-copy">
+      <p><span data-zh="AISecDB 是站点背后的结构化数据集，覆盖行业标准、评测集、工具、学者、期刊与会议，以 MIT 许可开放复用：个人与商业产品均可免费使用、修改与再分发，只需保留版权与许可声明。" data-en="AISecDB is the structured dataset behind the site, covering standards, benchmarks, tools, scholars, journals and conferences, and is open for reuse under the MIT license: free to use, modify and redistribute in personal and commercial products, provided the copyright and permission notice are kept.">AISecDB 是站点背后的结构化数据集，覆盖行业标准、评测集、工具、学者、期刊与会议，以 MIT 许可开放复用：个人与商业产品均可免费使用、修改与再分发，只需保留版权与许可声明。</span></p>
+      <p><span data-zh="完整数据集（含站内未展示的原始板块）与 schema.json 托管在 GitHub 仓库的 main 分支，可直接下载 entries.json 与 schema.json；整份数据为标准 JSON，便于程序读取、校验与接入。" data-en="The complete dataset (including raw sections not shown on the site) and schema.json live on the main branch of the GitHub repository, so entries.json and schema.json can be downloaded directly. Everything is plain JSON, ready to read, validate and integrate.">完整数据集（含站内未展示的原始板块）与 schema.json 托管在 GitHub 仓库的 main 分支，可直接下载 entries.json 与 schema.json；整份数据为标准 JSON，便于程序读取、校验与接入。</span></p>
+    </div>
+    <div class="topic-related-links open-links">
+      <a href="open-data.html"><span data-zh="开放数据" data-en="Open data">开放数据</span></a>
+      <a href="open-data.html#download"><span data-zh="下载 entries.json 与 schema.json" data-en="Download entries.json &amp; schema.json">下载 entries.json 与 schema.json</span></a>
+      <a href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer">GitHub · AISecWiki/AISecDB</a>
+      <a href="https://github.com/AISecWiki/AISecDB/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span data-zh="MIT 许可全文" data-en="MIT license text">MIT 许可全文</span></a>
+    </div>
+  </section>
+
+  <section class="open-section" aria-label="社区维护与参与 / Community and contributing">
+    <h2 class="open-section-title"><span data-zh="社区维护与参与" data-en="Community and contributing">社区维护与参与</span></h2>
+    <div class="open-downloads">
+      <article class="open-file">
+        <p class="open-file-kicker">GET INVOLVED</p>
+        <h3><span data-zh="参与收录与反馈" data-en="Contribute entries and feedback">参与收录与反馈</span></h3>
+        <p class="open-file-desc"><span data-zh="推荐新的标准、评测数据集、学者、期刊、会议或工具，可以使用「提交收录」页生成预填好的 GitHub Issue；发现问题或有改进建议，欢迎通过「联系我们」页反馈。" data-en="To suggest a new standard, evaluation dataset, scholar, journal, conference or tool, use the Submit an entry page to open a pre-filled GitHub issue. For corrections or suggestions, reach us through the Contact us page.">推荐新的标准、评测数据集、学者、期刊、会议或工具，可以使用「提交收录」页生成预填好的 GitHub Issue；发现问题或有改进建议，欢迎通过「联系我们」页反馈。</span></p>
+        <a class="btn btn-primary" href="submit.html">
+          <span data-zh="提交收录" data-en="Submit an entry">提交收录</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <a class="btn btn-ghost" href="contact.html">
+          <span data-zh="联系我们" data-en="Contact us">联系我们</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </article>
+      <article class="open-file">
+        <p class="open-file-kicker">OPEN SOURCE</p>
+        <h3><span data-zh="代码与数据开源" data-en="Open source code and data">代码与数据开源</span></h3>
+        <p class="open-file-desc"><span data-zh="站点页面与全部收录数据托管在 GitHub 的 AISecWiki 组织下，由社区共同维护；页面与数据全部公开，欢迎提 Issue 与 PR。站点为纯静态页面，可以直接 fork 出自己的百科。" data-en="The site pages and all curated data are hosted under the AISecWiki organization on GitHub and maintained by the community. Pages and data are public — issues and pull requests are welcome. The site is fully static, ready to fork into your own wiki.">站点页面与全部收录数据托管在 GitHub 的 AISecWiki 组织下，由社区共同维护；页面与数据全部公开，欢迎提 Issue 与 PR。站点为纯静态页面，可以直接 fork 出自己的百科。</span></p>
+        <div class="topic-related-links open-links">
+          <a href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer">aisecwiki.github.io</a>
+          <a href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer">AISecDB</a>
+          <a href="https://github.com/AISecWiki" target="_blank" rel="noopener noreferrer">AISecWiki</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brandcol">
+      <a class="footer-brand" href="./">
+        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd6a4"></stop>
+              <stop offset="1" stop-color="#b8893f"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#footerGrad)"></rect>
+          <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"></path>
+          <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"></path>
+        </svg>
+        <span class="footer-word">AI 安全百科</span>
+      </a>
+      <p class="footer-tagline" data-zh="行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。" data-en="Industry standards and specifications, LLM evaluation datasets, scholars, journals, conferences and AI security tools.">行业标准与规范、LLM评测数据集、学者、期刊、会议与 AI 安全工具。</p>
+    </div>
+    <nav class="footer-col footer-mod" aria-label="站点地图 / Sitemap">
+      <div class="foot-card">
+        <div class="foot-head">
+          <span class="foot-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.8v3.4M3 6.2h10M3 6.2v2.4M8 5.2v3.4M13 6.2v2.4M1.5 9.2h3v3.6h-3zM6.5 9.2h3v3.6h-3zM11.5 9.2h3v3.6h-3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          <span class="foot-title" data-zh="站点地图" data-en="Sitemap">站点地图</span>
+        </div>
+        <div class="foot-links">
+          <a class="foot-link" href="./#topics"><span data-zh="目录" data-en="Directory">目录</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="topics/security-for-ai/"><span data-zh="AI 安全白皮书" data-en="AI security whitepaper">AI 安全白皮书</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="open-data.html"><span data-zh="开放数据" data-en="Open data">开放数据</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="open-data.html#download"><span data-zh="开放数据下载" data-en="Download data">开放数据下载</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="submit.html"><span data-zh="提交收录" data-en="Submit an entry">提交收录</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="about.html"><span data-zh="关于我们" data-en="About us">关于我们</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <a class="foot-link" href="contact.html"><span data-zh="联系我们" data-en="Contact us">联系我们</span><svg class="foot-arrow" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+    </nav>
+    <div class="footer-col footer-oss">
+      <div class="oss-card">
+        <div class="oss-head">
+          <span class="oss-mark" aria-hidden="true"><svg class="gh-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></span>
+          <span class="oss-title" data-zh="开源项目" data-en="Open source">开源项目</span>
+          <span class="oss-badge" data-zh="3 个仓库" data-en="3 repos">3 个仓库</span>
+        </div>
+        <div class="oss-list">
+          <a class="oss-item" href="https://github.com/AISecWiki/aisecwiki.github.io" target="_blank" rel="noopener noreferrer">
+            <span class="oss-name">aisecwiki.github.io<svg class="oss-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="gh-stars oss-stars" data-gh-stars="AISecWiki/aisecwiki.github.io" hidden></span>
+            <span class="oss-desc" data-zh="本站源码与全部收录数据：纯静态、零构建依赖，可以直接 fork 出一份自己的百科。" data-en="The site itself and every curated entry: fully static with no build step, ready to fork into your own wiki.">本站源码与全部收录数据：纯静态、零构建依赖，可以直接 fork 出一份自己的百科。</span>
+          </a>
+          <a class="oss-item" href="https://github.com/AISecWiki/AISecDB" target="_blank" rel="noopener noreferrer">
+            <span class="oss-name">AISecDB<svg class="oss-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="gh-stars oss-stars" data-gh-stars="AISecWiki/AISecDB" hidden></span>
+            <span class="oss-desc" data-zh="站点背后的结构化数据集，覆盖标准、评测集、工具、学者、期刊与会议，以 MIT 许可开放复用。" data-en="The structured dataset behind the site — standards, benchmarks, tools, scholars, journals and conferences, open under MIT.">站点背后的结构化数据集，覆盖标准、评测集、工具、学者、期刊与会议，以 MIT 许可开放复用。</span>
+          </a>
+          <a class="oss-item" href="https://github.com/We5ter/Scanners-Box" target="_blank" rel="noopener noreferrer">
+            <span class="oss-name">Scanners-Box<svg class="oss-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="gh-stars oss-stars" data-gh-stars="We5ter/Scanners-Box" hidden></span>
+            <span class="oss-desc" data-zh="本站作者维护的另一份开源安全工具矩阵，收录渗透、审计与 AI 智能体可调用的安全工具。" data-en="Another arsenal by this site’s author: a curated matrix of security tooling for testers, enterprises and AI agents.">本站作者维护的另一份开源安全工具矩阵，收录渗透、审计与 AI 智能体可调用的安全工具。</span>
+          </a>
+        </div>
+        <p class="oss-foot"><span data-zh="数据与页面全部公开，欢迎提 Issue 与 PR。" data-en="Data and pages are public — issues and pull requests welcome.">数据与页面全部公开，欢迎提 Issue 与 PR。</span> <a href="open-data.html"><span data-zh="查看开放数据 →" data-en="Open data →">查看开放数据 →</span></a></p>
+      </div>
+    </div>
+    <div class="footer-col footer-mod">
+      <div class="foot-card">
+        <div class="foot-head">
+          <span class="foot-mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.1-2.1a2.6 2.6 0 1 0-3.7-3.7l-1 1M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.6 8.7a2.6 2.6 0 1 0 3.7 3.7l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="foot-title" data-zh="友情链接" data-en="Friends">友情链接</span>
+        </div>
+        <div class="foot-links">
+          <a class="foot-link" href="https://we5ter.github.io/" target="_blank" rel="noopener noreferrer"><span>西风微雨 · Wester's blog</span><svg class="foot-arrow foot-ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">© 2026 AI 安全百科<span aria-hidden="true"> · </span><span data-zh="关于我们" data-en="About us">关于我们</span></p>
+      <button type="button" class="to-top" id="to-top">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3.5M3.8 7.2L8 3.2l4.2 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-zh="回到顶部" data-en="Back to top">回到顶部</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/page.js?v=20261217p"></script>
+</body>
+</html>
